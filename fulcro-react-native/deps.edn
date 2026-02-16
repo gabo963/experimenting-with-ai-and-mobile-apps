@@ -1,0 +1,5 @@
+{:paths ["src/main" "src/test"]
+ :deps  {org.clojure/clojurescript {:mvn/version "1.11.132"}
+         com.fulcrologic/fulcro    {:mvn/version "3.7.10"}
+         edn-query-language/eql    {:mvn/version "2021.07.18"}
+         com.cognitect/transit-cljs {:mvn/version "0.8.280"}}}

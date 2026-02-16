@@ -1,0 +1,8 @@
+node_modules/
+/app/
+.shadow-cljs/
+.expo/
+.cpcache/
+target/
+*.js.map
+.DS_Store

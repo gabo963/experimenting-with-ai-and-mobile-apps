@@ -1,0 +1,15 @@
+{:source-paths ["src/main" "src/test"]
+
+ :dependencies [[com.fulcrologic/fulcro "3.7.10"]
+                [edn-query-language/eql "2021.07.18"]
+                [com.cognitect/transit-cljs "0.8.280"]
+                [binaryage/devtools "1.0.7"]]
+
+ :builds
+ {:app
+  {:target    :react-native
+   :init-fn   app.client/init
+   :output-dir "app"
+   :compiler-options {:infer-externs :auto}
+   :devtools  {:autoload true
+               :reload-strategy :full}}}}
