@@ -1,0 +1,25 @@
+# Swift/Xcode build artifacts
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserdata
+xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# Build products
+build/
+Build/
+*.app
+*.ipa
+
+# Xcode temporary files
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Playgrounds
+timeline.xctimeline
+playground.xcworkspace
