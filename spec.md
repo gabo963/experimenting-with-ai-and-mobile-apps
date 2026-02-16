@@ -130,6 +130,7 @@ Represents a template for automatically creating transactions on a schedule.
 - Start date (date, required)
 - End date (date, optional)
 - Status (active or paused)
+- Last processed date (date, system-managed, optional)
 
 **Behavior:**
 - App automatically creates transactions on specified dates
@@ -177,13 +178,14 @@ Allows users to type a single line of text that the app parses into transaction 
 | `[amount] [category-keyword] at [merchant]` | `$45 groceries at Walmart` | amount: 45, category: Groceries, merchant: Walmart, account: default |
 | `[amount] [merchant]` | `$15 uber` | amount: 15, merchant: Uber, category: inferred from merchant history, account: default |
 | `[category-keyword] [amount]` | `coffee 5.50` | amount: 5.50, category: Dining Out, account: default |
-| `[amount] [category-keyword] from [account-name]` | `rent 1200 from checking` | amount: 1200, category: Housing, account: Checking |
+| `[category-keyword] [amount] from [account-name]` | `rent 1200 from checking` | amount: 1200, category: Housing, account: Checking |
 
 **Parsing Rules:**
 - Extract numeric amount (with or without currency symbol like $, €, £)
 - Match known category keywords against user's category list (case-insensitive)
   - Examples: "groceries" → Groceries, "uber" → Transport, "coffee" → Dining Out, "rent" → Housing
 - Match known merchant names from user's transaction history (case-insensitive)
+- For `[amount] [merchant]` pattern: if merchant has no history match, leave merchant populated and require user to choose category on confirmation screen before save
 - Match known account names if mentioned (case-insensitive)
 - Any unrecognized text goes into note field
 - Always show confirmation screen with pre-filled fields before saving
@@ -194,6 +196,7 @@ Allows users to type a single line of text that the app parses into transaction 
 - User-created categories use their full name as keyword
 - Partial matches allowed (e.g., "groc" matches "Groceries")
 - If multiple categories match, pick most frequently used
+- If multiple categories have equal usage frequency, pick the first match alphabetically
 
 #### Split Entry
 
@@ -278,6 +281,8 @@ Automates regular income entries like paychecks.
 - App checks recurring rules on every launch
 - Creates income transaction automatically on specified date
 - If app wasn't opened on the scheduled date, creates ALL missed entries on next launch
+- Track last processed date per recurring rule; only create entries after that date
+- Update rule's last processed date only after successful transaction creation
 - Shows summary notification of what was auto-created (e.g., "Created 2 recurring income entries: Salary $3000 on Jan 31, Salary $3000 on Feb 28")
 
 **Editing:**
@@ -877,6 +882,8 @@ These guidelines describe structural requirements, not visual design.
 - On every app launch, check all active recurring rules
 - For each rule, calculate which transactions should have been created since last launch
 - Create all missed transactions automatically
+- Track last processed date per recurring rule; only create entries after that date
+- Update rule's last processed date only after successful transaction creation
 - Show summary notification: "Created [count] recurring transactions: [list]"
 
 **Example:**

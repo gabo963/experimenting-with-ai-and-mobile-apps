@@ -375,11 +375,11 @@ Critical Path: Task 1 → F1/F2
 
 > 2 review agents run in PARALLEL. ALL must APPROVE. Rejection → fix → re-run.
 
-- [ ] F1. **Plan Compliance Audit** — `deep`
+- [x] F1. **Plan Compliance Audit** — `deep`
   Read the plan end-to-end. For each "Must Have": verify it exists in spec.md (grep for key terms). For each "Must NOT Have": search spec.md for forbidden patterns — reject with line number if found. Check all evidence files exist in .sisyphus/evidence/. Compare deliverable against plan requirements.
   Output: `Must Have [N/N] | Must NOT Have [N/N] | Evidence [N/N] | VERDICT: APPROVE/REJECT`
 
-- [ ] F2. **Spec Quality Review** — `deep`
+- [x] F2. **Spec Quality Review** — `deep`
   Read spec.md cover to cover. Verify: every feature has edge case coverage, data model entities are consistent with feature descriptions, no internal contradictions, no technology references, out-of-scope list has ≥15 items, structured shorthand grammar has exact patterns (not vague "parses text"), split transaction behavior is clearly defined, credit card payment-as-transfer is documented, budget behavior is unambiguous. Flag any section a developer would need to ask a clarifying question about.
   Output: `Sections [N/N complete] | Consistency [PASS/FAIL] | Ambiguities [N found] | VERDICT: APPROVE/REJECT`
 

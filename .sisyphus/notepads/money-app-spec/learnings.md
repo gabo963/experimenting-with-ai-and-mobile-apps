@@ -54,3 +54,69 @@
 - Single currency chosen at setup, immutable
 - No backup/restore (accepted risk for simplicity)
 
+## [2026-02-16] F1: Plan Compliance Audit
+
+**Audit target**: `/Users/gabrielsarmiento/Projects/experimentation/spec.md`
+
+**Result**: APPROVE
+
+**Checklist results**:
+- Must Have items: 18/18 verified against plan requirements
+- Must NOT Have guardrails: 3/3 verified (no technology refs, no NLP/AI terms, no platform-specific share terms)
+- Evidence files: 6/6 present in `/Users/gabrielsarmiento/Projects/experimentation/.sisyphus/evidence/`
+
+**Evidence files confirmed**:
+- task-1-file-exists.txt
+- task-1-sections-check.txt
+- task-1-no-tech-refs.txt
+- task-1-out-of-scope-count.txt
+- task-1-no-forbidden-terms.txt
+- task-1-grammar-patterns.txt
+
+**Notes**:
+- Spec remains product-focused and technology-agnostic for implementation parity across stacks.
+- Required domain semantics are explicitly present, including transfer treatment for credit card payments and category-only split transactions.
+
+## [2026-02-16] Task F2: Spec Quality Review
+
+**Verdict**: REJECT (Ambiguities Found: 4, Internal Consistency: PASS with one pattern-level inconsistency)
+
+**Coverage check**:
+- Read full spec (`spec.md`) end-to-end (1,019 lines)
+- Reviewed 12/12 critical quality sections from F2 checklist
+- Out-of-scope count verified: 30 items (>=15 required)
+
+**Blocking ambiguities/inconsistencies**:
+1. Structured shorthand pattern mismatch: pattern says `[amount] [category-keyword] from [account-name]` but example is `rent 1200 from checking` (category then amount). This creates parser implementation divergence.
+2. Shorthand category inference fallback unspecified for `[amount] [merchant]` when merchant is not in history; category is required but unresolved behavior is not defined.
+3. Category keyword tie-break unspecified: if multiple categories partially match and have equal usage frequency, no deterministic selection rule is defined.
+4. Recurring catch-up idempotency unspecified: spec says create missed entries on launch but does not define duplicate prevention mechanism when app launches repeatedly after missed periods.
+
+**Consistent critical decisions confirmed**:
+- Credit card payments are transfers, not expenses
+- Transfers excluded from spending analytics and budgets
+- Split line items must sum to transaction total and count toward category budgets
+- Opening balance is initial state, not income
+- No budget rollover; calendar month only
+
+## [2026-02-16] F1: Plan Compliance Audit (Appendix)
+
+- Revalidated `spec.md` against plan Must Have items: 18/18 present.
+- Revalidated Must NOT Have guardrails requested in F1: 3/3 clean.
+- Revalidated required evidence artifacts: 6/6 present in `.sisyphus/evidence/`.
+
+## [2026-02-16] Task F2 Follow-up: Ambiguity Fix Validation
+
+**Change set applied to `spec.md`**:
+- Resolved shorthand pattern/example mismatch by aligning pattern to category-first form: `[category-keyword] [amount] from [account-name]`
+- Added explicit fallback for `[amount] [merchant]` when merchant has no history: user must choose category on confirmation screen
+- Added deterministic category tie-break: equal frequency resolves alphabetically
+- Added recurring catch-up idempotency rule: track last processed date per recurring rule and update only after successful creation
+- Added `Last processed date` attribute to Recurring Rule data model to keep model/behavior consistency
+
+**Re-review outcome**:
+- Full spec re-read complete (1026 lines)
+- Internal consistency restored for the four previously flagged items
+- Ambiguities remaining from prior review for those four items: 0
+- Out-of-scope count re-verified: 30 (>=15 required)
+
