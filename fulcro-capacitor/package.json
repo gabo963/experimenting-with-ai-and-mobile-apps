@@ -1,0 +1,29 @@
+{
+  "name": "money-minder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal money management mobile app built with Fulcro + Capacitor",
+  "scripts": {
+    "dev": "npx shadow-cljs watch main",
+    "release": "npx shadow-cljs release main",
+    "cap:sync": "npx cap sync",
+    "cap:ios": "npx cap open ios",
+    "cap:android": "npx cap open android",
+    "build:mobile": "npm run release && npm run cap:sync"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/preferences": "^6.0.3",
+    "@capacitor/share": "^6.0.3",
+    "@capacitor/app": "^6.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "chart.js": "^4.4.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/ios": "^6.2.0",
+    "shadow-cljs": "^2.28.20"
+  }
+}

@@ -1,0 +1,22 @@
+# Build output
+resources/public/js/main/
+target/
+.shadow-cljs/
+.cpcache/
+
+# Node
+node_modules/
+
+# Capacitor native projects
+android/
+ios/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.nrepl-port
+
+# OS
+.DS_Store
+Thumbs.db

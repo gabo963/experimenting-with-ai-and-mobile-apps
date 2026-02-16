@@ -1,0 +1,13 @@
+{
+  "appId": "com.moneyminder.app",
+  "appName": "Money Minder",
+  "webDir": "resources/public",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "Preferences": {
+      "group": "MoneyMinderData"
+    }
+  }
+}
