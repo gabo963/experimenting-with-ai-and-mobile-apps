@@ -1,0 +1,270 @@
+{
+  "run_id": "react-native-002",
+  "date": "2026-02-16",
+  "start_time": "18:15",
+  "end_time": "18:25",
+  "wall_clock_minutes": 10,
+  "model": {
+    "name": "openai/gpt-5.2",
+    "version": "openai/gpt-5.2",
+    "temperature": null,
+    "top_p": null,
+    "max_tokens": null,
+    "system_prompt_hash": "",
+    "user_prompt_hash": ""
+  },
+  "environment": {
+    "os": "macOS",
+    "os_version": "26.3 (25D125)",
+    "hardware": "arm64",
+    "tool_name": "opencode",
+    "tool_version": "",
+    "sdk_versions": "Xcode 26.2 (17C52)",
+    "runtime_versions": "node v20.16.0; npm 10.8.1; react-native 0.84.0; @react-native-community/cli 20.1.0"
+  },
+  "conversation_metrics": {
+    "total_prompts": null,
+    "total_tool_calls": null,
+    "total_input_tokens": null,
+    "total_output_tokens": null,
+    "human_interventions": 0,
+    "human_intervention_notes": ""
+  },
+  "stack": "react-native",
+  "tech": "React Native (TypeScript)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "Project root contains source files including App.tsx and src/ (32 TS/TSX/JS/JSX files found by glob)."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "npm install completed with EBADENGINE warnings (package.json requires node >=22.11.0; current node v20.16.0).",
+      "command": "npm install",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": false,
+      "notes": "iOS build failed during xcodebuild with multiple generated header missing errors (e.g., 'safeareacontext.h' file not found, 'rnsvg.h' file not found, 'rnscreens.h' file not found). Full log truncated by tool and saved at /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns.",
+      "command": "npm run ios",
+      "exit_code": 1,
+      "warnings": 0
+    },
+    "G3_app_launches": {
+      "pass": false,
+      "notes": "Not attempted: build failed at G2."
+    },
+    "G4_core_flow": {
+      "pass": false,
+      "notes": "Not attempted: build failed at G2."
+    },
+    "G5_data_persists": {
+      "pass": false,
+      "notes": "Not attempted: build failed at G2."
+    }
+  },
+  "gate_tier": "T0",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F02_manual_expense": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F03_manual_income": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F04_account_crud": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F05_offline_persistence": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F06_balance_tracking": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F07_default_categories": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F08_primary_navigation": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F09_shorthand_grammar": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F10_split_transactions": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F11_recurring_income": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F12_recurring_expenses": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F13_transfers": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F14_net_worth": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F15_budget_setting": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F16_budget_view": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F19_dashboard": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F20_transaction_list": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F21_category_crud": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F22_account_type_semantics": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F23_transactional_integrity": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F25_recurring_catchup": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F27_analytics_per_account": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F29_category_reorder": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F30_over_budget_warning": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F31_negative_balance_warning": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F32_credit_limit_warning": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F35_budget_period_rules": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F37_numeric_precision": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    },
+    "F38_currency_formatting": {
+      "score": 0,
+      "evidence": "Scored 0 due to T0 (G2 build failed via `npm run ios`); see /Users/gabrielsarmiento/.local/share/opencode/tool-output/tool_c68c54b1e001i2JJoIlgHQ2lns; node engine requirement in /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52."
+    }
+  },
+  "coverage_summary": {
+    "p0": { "complete": 0, "partial": 0, "missing": 8, "score": "0/48" },
+    "p1": { "complete": 0, "partial": 0, "missing": 15, "score": "0/60" },
+    "p2": { "complete": 0, "partial": 0, "missing": 15, "score": "0/30" },
+    "weighted_total": 0,
+    "weighted_max": 138,
+    "coverage_pct": 0.0
+  },
+  "correctness": {
+    "score": 0,
+    "evidence": "T0: app did not build (G2 failed), so correctness could not be evaluated."
+  },
+  "code_quality": {
+    "score": 0,
+    "evidence": "T0: app did not build (G2 failed); rubric requires quality scoring to be 0 for non-functional runs."
+  },
+  "efficiency": {
+    "score": 0,
+    "evidence": "T0: non-functional build; efficiency not meaningfully scorable under rubric (set to 0).",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": 10,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 0.0,
+    "correctness_component": 0.0,
+    "quality_component": 0.0,
+    "efficiency_component": 0.0,
+    "raw_total": 0.0,
+    "gate_modifier": 0.0,
+    "final_score": 0.0,
+    "flags": ["✗ non-functional"]
+  },
+  "observations": {
+    "notable_strengths": "",
+    "notable_failures": "G2 iOS build fails with missing generated header files from ReactCodegen / third-party codegen (safeareacontext, rnsvg, rnscreens, etc.). Also EBADENGINE warnings indicate Node version below declared engines requirement.",
+    "architecture_decisions": "",
+    "error_recovery": "",
+    "spec_interpretation": "",
+    "stack_specific_notes": "package.json declares node >= 22.11.0; evaluation ran with node v20.16.0. Build attempted via react-native run-ios (Xcode simulator destination).",
+    "out_of_scope_additions": "",
+    "out_of_scope_omissions": ""
+  },
+  "final_gate_tier": "T0",
+  "composite_score": 0.0
+}

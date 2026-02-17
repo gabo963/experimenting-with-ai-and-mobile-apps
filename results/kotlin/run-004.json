@@ -1,0 +1,257 @@
+{
+  "run_id": "kotlin-004",
+  "date": "2026-02-16",
+  "stack": "kotlin",
+  "tech": "Kotlin + Jetpack Compose (Android)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "Found 46 Kotlin source files under app/src/main/java (log: /Users/gabrielsarmiento/Projects/experimentation/results/kotlin/run-004-logs/G0_source_count.txt)."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "Gradle dependency resolution succeeded (log: /Users/gabrielsarmiento/Projects/experimentation/results/kotlin/run-004-logs/G1_deps.txt).",
+      "command": "./gradlew --no-daemon :app:dependencies --configuration debugRuntimeClasspath",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": true,
+      "notes": "assembleDebug succeeded (log: /Users/gabrielsarmiento/Projects/experimentation/results/kotlin/run-004-logs/G2_assembleDebug.txt).",
+      "command": "./gradlew --no-daemon :app:assembleDebug",
+      "exit_code": 0,
+      "warnings": 0
+    },
+    "G3_app_launches": {
+      "pass": false,
+      "notes": "Unable to launch app: adb not available in environment (log: /Users/gabrielsarmiento/Projects/experimentation/results/kotlin/run-004-logs/G3_adb_check.txt)."
+    },
+    "G4_core_flow": {
+      "pass": false,
+      "notes": "Not runnable in this environment (no adb/emulator), so core flow not runtime-verified."
+    },
+    "G5_data_persists": {
+      "pass": false,
+      "notes": "Not runnable in this environment (no adb/emulator), so persistence not runtime-verified."
+    }
+  },
+  "gate_tier": "T1",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 2,
+      "evidence": "app/src/main/java/com/moneymanager/MainActivity.kt:47; app/src/main/java/com/moneymanager/ui/setup/SetupWizardScreen.kt:151; app/src/main/java/com/moneymanager/ui/setup/SetupViewModel.kt:173"
+    },
+    "F02_manual_expense": {
+      "score": 2,
+      "evidence": "app/src/main/java/com/moneymanager/ui/transactions/AddTransactionScreen.kt:137; app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:234; app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:41"
+    },
+    "F03_manual_income": {
+      "score": 1,
+      "evidence": "app/src/main/java/com/moneymanager/ui/transactions/AddTransactionScreen.kt:119; app/src/main/java/com/moneymanager/ui/transactions/AddTransactionScreen.kt:226; app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:49"
+    },
+    "F04_account_crud": {
+      "score": 2,
+      "evidence": "app/src/main/java/com/moneymanager/ui/accounts/AccountsScreen.kt:75; app/src/main/java/com/moneymanager/ui/accounts/AccountsViewModel.kt:71; app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:64"
+    },
+    "F05_offline_persistence": {
+      "score": 2,
+      "evidence": "app/src/main/java/com/moneymanager/data/db/AppDatabase.kt:49; app/src/main/AndroidManifest.xml:4; app/build.gradle.kts:61"
+    },
+    "F06_balance_tracking": {
+      "score": 2,
+      "evidence": "app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:41; app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:66; app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:79"
+    },
+    "F07_default_categories": {
+      "score": 2,
+      "evidence": "app/src/main/java/com/moneymanager/data/repository/CategoryRepository.kt:29; app/src/main/java/com/moneymanager/data/repository/CategoryRepository.kt:32; app/src/main/java/com/moneymanager/ui/setup/SetupViewModel.kt:49"
+    },
+    "F08_primary_navigation": {
+      "score": 2,
+      "evidence": "app/src/main/java/com/moneymanager/ui/navigation/AppNavigation.kt:54; app/src/main/java/com/moneymanager/ui/navigation/AppNavigation.kt:95; app/src/main/java/com/moneymanager/ui/navigation/AppNavigation.kt:134"
+    },
+    "F09_shorthand_grammar": {
+      "score": 1,
+      "evidence": "app/src/main/java/com/moneymanager/util/ShorthandParser.kt:22; app/src/main/java/com/moneymanager/util/ShorthandParser.kt:115; app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:171"
+    },
+    "F10_split_transactions": {
+      "score": 2,
+      "evidence": "app/src/main/java/com/moneymanager/ui/transactions/AddTransactionScreen.kt:233; app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:330; app/src/main/java/com/moneymanager/data/db/dao/TransactionDao.kt:81"
+    },
+    "F11_recurring_income": {
+      "score": 1,
+      "evidence": "app/src/main/java/com/moneymanager/ui/setup/SetupViewModel.kt:134; app/src/main/java/com/moneymanager/util/RecurringRuleProcessor.kt:25; app/src/main/java/com/moneymanager/data/entity/RecurringRule.kt:53"
+    },
+    "F12_recurring_expenses": {
+      "score": 0,
+      "evidence": "Recurring engine exists (app/src/main/java/com/moneymanager/util/RecurringRuleProcessor.kt:25) but no UI/path found to create expense recurring rules; setup only creates income (app/src/main/java/com/moneymanager/ui/setup/SetupViewModel.kt:152)."
+    },
+    "F13_transfers": {
+      "score": 2,
+      "evidence": "app/src/main/java/com/moneymanager/ui/transactions/AddTransactionScreen.kt:180; app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:253; app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:56"
+    },
+    "F14_net_worth": {
+      "score": 2,
+      "evidence": "app/src/main/java/com/moneymanager/ui/dashboard/DashboardViewModel.kt:58; app/src/main/java/com/moneymanager/ui/dashboard/DashboardScreen.kt:91"
+    },
+    "F15_budget_setting": {
+      "score": 1,
+      "evidence": "Per-month budget upsert implemented (app/src/main/java/com/moneymanager/ui/budgets/BudgetViewModel.kt:118) but no apply-to-future-months-until-changed behavior; only current month is saved (app/src/main/java/com/moneymanager/ui/budgets/BudgetViewModel.kt:132)."
+    },
+    "F16_budget_view": {
+      "score": 2,
+      "evidence": "Budget progress and alert thresholds (app/src/main/java/com/moneymanager/ui/budgets/BudgetViewModel.kt:22; app/src/main/java/com/moneymanager/ui/budgets/BudgetScreen.kt:204; app/src/main/java/com/moneymanager/ui/budgets/BudgetScreen.kt:109)"
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 1,
+      "evidence": "Spending-by-category query excludes transfers/income (app/src/main/java/com/moneymanager/data/db/dao/TransactionDao.kt:138) and UI renders bars (app/src/main/java/com/moneymanager/ui/analytics/AnalyticsScreen.kt:89); custom range chip exists but no date picker UI found (app/src/main/java/com/moneymanager/ui/analytics/AnalyticsViewModel.kt:92)."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 2,
+      "evidence": "Last-12-month income/expense aggregation (app/src/main/java/com/moneymanager/ui/analytics/AnalyticsViewModel.kt:162) and UI bars + net label color-coded (app/src/main/java/com/moneymanager/ui/analytics/AnalyticsScreen.kt:179)."
+    },
+    "F19_dashboard": {
+      "score": 2,
+      "evidence": "Net worth + accounts + budget alerts + recent tx + quick add (app/src/main/java/com/moneymanager/ui/dashboard/DashboardScreen.kt:91; app/src/main/java/com/moneymanager/ui/dashboard/DashboardScreen.kt:147; app/src/main/java/com/moneymanager/ui/dashboard/DashboardScreen.kt:164; app/src/main/java/com/moneymanager/ui/dashboard/DashboardScreen.kt:207)"
+    },
+    "F20_transaction_list": {
+      "score": 1,
+      "evidence": "Search + date/type filters implemented (app/src/main/java/com/moneymanager/ui/transactions/TransactionListScreen.kt:89; app/src/main/java/com/moneymanager/ui/transactions/TransactionListScreen.kt:99; app/src/main/java/com/moneymanager/ui/transactions/TransactionListViewModel.kt:52) but no UI found for category/account multi-select filters (state exists: app/src/main/java/com/moneymanager/ui/transactions/TransactionListViewModel.kt:37)."
+    },
+    "F21_category_crud": {
+      "score": 2,
+      "evidence": "Create/edit/delete with reassignment when used (app/src/main/java/com/moneymanager/ui/categories/CategoriesViewModel.kt:72; app/src/main/java/com/moneymanager/ui/categories/CategoriesViewModel.kt:100; app/src/main/java/com/moneymanager/ui/categories/CategoriesScreen.kt:169)"
+    },
+    "F22_account_type_semantics": {
+      "score": 2,
+      "evidence": "Credit card available credit computed and displayed (app/src/main/java/com/moneymanager/ui/dashboard/DashboardScreen.kt:254; app/src/main/java/com/moneymanager/ui/accounts/AccountsScreen.kt:270) and overdraft/limit warnings (app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:374)."
+    },
+    "F23_transactional_integrity": {
+      "score": 1,
+      "evidence": "Balance is reversed/applied on edit/delete (app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:66; app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:79) but operations are not wrapped in a Room database transaction for atomicity (no @Transaction usage; multi-step writes in app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:41)."
+    },
+    "F24_external_app_text_input": {
+      "score": 2,
+      "evidence": "SEND text/plain intent filter (app/src/main/AndroidManifest.xml:21), shared text extraction (app/src/main/java/com/moneymanager/MainActivity.kt:68) and navigation to Add with sharedText (app/src/main/java/com/moneymanager/ui/navigation/AppNavigation.kt:108; app/src/main/java/com/moneymanager/ui/transactions/AddTransactionScreen.kt:72)."
+    },
+    "F25_recurring_catchup": {
+      "score": 2,
+      "evidence": "Catch-up since lastProcessedDate on launch (app/src/main/java/com/moneymanager/util/RecurringRuleProcessor.kt:63) and dashboard summary message (app/src/main/java/com/moneymanager/ui/dashboard/DashboardViewModel.kt:82; app/src/main/java/com/moneymanager/ui/dashboard/DashboardViewModel.kt:127)."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 2,
+      "evidence": "Weekly/monthly trends + comparison and direction thresholds (app/src/main/java/com/moneymanager/ui/analytics/AnalyticsViewModel.kt:176; app/src/main/java/com/moneymanager/ui/analytics/AnalyticsScreen.kt:256)."
+    },
+    "F27_analytics_per_account": {
+      "score": 0,
+      "evidence": "ViewModel has account breakdown hook (app/src/main/java/com/moneymanager/ui/analytics/AnalyticsViewModel.kt:106) but no UI found for account selection, inflow/outflow/net metrics, or balance-over-time chart (app/src/main/java/com/moneymanager/ui/analytics/AnalyticsScreen.kt:49)."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 0,
+      "evidence": "Merchant field is a plain text input with no suggestions (app/src/main/java/com/moneymanager/ui/transactions/AddTransactionScreen.kt:216); merchant history is only queried for shorthand parsing (app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:175)."
+    },
+    "F29_category_reorder": {
+      "score": 0,
+      "evidence": "ViewModel method exists (app/src/main/java/com/moneymanager/ui/categories/CategoriesViewModel.kt:135) but no drag/reorder UI implemented in CategoriesScreen (app/src/main/java/com/moneymanager/ui/categories/CategoriesScreen.kt:114)."
+    },
+    "F30_over_budget_warning": {
+      "score": 1,
+      "evidence": "Over-budget warning dialog for non-split expenses (app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:399; app/src/main/java/com/moneymanager/ui/transactions/AddTransactionScreen.kt:315) but explicitly skipped for split transactions (app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:400)."
+    },
+    "F31_negative_balance_warning": {
+      "score": 2,
+      "evidence": "Overdraw warning shown when new balance would be negative (app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:391; app/src/main/java/com/moneymanager/ui/transactions/AddTransactionScreen.kt:297)."
+    },
+    "F32_credit_limit_warning": {
+      "score": 2,
+      "evidence": "Credit limit exceed warning on credit-card expense/transfer (app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:383; app/src/main/java/com/moneymanager/ui/transactions/AddTransactionScreen.kt:297)."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 2,
+      "evidence": "Edit via navigation to Add with transactionId (app/src/main/java/com/moneymanager/ui/navigation/AppNavigation.kt:126; app/src/main/java/com/moneymanager/ui/transactions/AddTransactionScreen.kt:66) and delete via swipe (app/src/main/java/com/moneymanager/ui/transactions/TransactionListScreen.kt:206; app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:79)."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 1,
+      "evidence": "Recurring instance detection (app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:220) and dialog shown (app/src/main/java/com/moneymanager/ui/transactions/AddTransactionScreen.kt:333) but both choices execute the same save path (app/src/main/java/com/moneymanager/ui/transactions/AddTransactionScreen.kt:339) and editing detaches by clearing recurringRuleId (app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:295)."
+    },
+    "F35_budget_period_rules": {
+      "score": 2,
+      "evidence": "Calendar-month budget computation and no rollover (app/src/main/java/com/moneymanager/ui/budgets/BudgetViewModel.kt:62; app/src/main/java/com/moneymanager/ui/budgets/BudgetViewModel.kt:72); mid-month limit changes apply immediately via upsert (app/src/main/java/com/moneymanager/ui/budgets/BudgetViewModel.kt:131)."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 2,
+      "evidence": "Date is user-selected (app/src/main/java/com/moneymanager/ui/transactions/AddTransactionScreen.kt:198); balances adjust immediately regardless of date (app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:49); budgets/analytics recompute from date-range queries (app/src/main/java/com/moneymanager/data/db/dao/TransactionDao.kt:81)."
+    },
+    "F37_numeric_precision": {
+      "score": 2,
+      "evidence": "Cents-based amounts (app/src/main/java/com/moneymanager/data/entity/Account.kt:24; app/src/main/java/com/moneymanager/data/entity/Transaction.kt:40) and max validation 999,999,999.99 (app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:242)."
+    },
+    "F38_currency_formatting": {
+      "score": 1,
+      "evidence": "Locale-aware separators and EUR symbol placement (app/src/main/java/com/moneymanager/util/CurrencyFormatter.kt:27; app/src/main/java/com/moneymanager/util/CurrencyFormatter.kt:75) but JPY uses 0 fraction digits while internal storage remains cents (potentially incorrect scaling: app/src/main/java/com/moneymanager/util/CurrencyFormatter.kt:20)."
+    }
+  },
+  "coverage_summary": {
+    "p0": {
+      "complete": 7,
+      "partial": 1,
+      "missing": 0,
+      "score": "45/48"
+    },
+    "p1": {
+      "complete": 8,
+      "partial": 6,
+      "missing": 1,
+      "score": "44/60"
+    },
+    "p2": {
+      "complete": 9,
+      "partial": 3,
+      "missing": 3,
+      "score": "21/30"
+    },
+    "weighted_total": 110,
+    "weighted_max": 138,
+    "coverage_pct": 79.7
+  },
+  "correctness": {
+    "score": 6,
+    "evidence": "Builds cleanly (G2 log) and balance adjustments are implemented for create/edit/delete (app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:41; app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:66). Correctness risks: multi-step DB+balance updates are not atomic (app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:41) and JPY formatting/scaling likely incorrect (app/src/main/java/com/moneymanager/util/CurrencyFormatter.kt:20)."
+  },
+  "code_quality": {
+    "score": 6,
+    "evidence": "Reasonable Compose+Room+MVVM layering (AppDatabase: app/src/main/java/com/moneymanager/data/db/AppDatabase.kt:22; repositories: app/src/main/java/com/moneymanager/data/repository/TransactionRepository.kt:12; viewmodels/screens under app/src/main/java/com/moneymanager/ui/). Notable issues: repeated cents parsing across multiple VMs (app/src/main/java/com/moneymanager/ui/setup/SetupViewModel.kt:183; app/src/main/java/com/moneymanager/ui/accounts/AccountsViewModel.kt:125; app/src/main/java/com/moneymanager/ui/budgets/BudgetViewModel.kt:150; app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:416), and brittle combine/unchecked casting (app/src/main/java/com/moneymanager/ui/transactions/TransactionListViewModel.kt:74)."
+  },
+  "efficiency": {
+    "score": 5,
+    "evidence": "Generation session metrics (prompts/tool calls/tokens/wall-clock) were not available during this evaluation run; recorded as null.",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 43.84,
+    "correctness_component": 9.0,
+    "quality_component": 12.0,
+    "efficiency_component": 5.0,
+    "raw_total": 69.84,
+    "gate_modifier": 0.5,
+    "final_score": 34.92,
+    "flags": [
+      "⚠ code-only evaluation (T1: build-only; no runtime verification)",
+      "G3 failed: adb/emulator unavailable"
+    ]
+  },
+  "observations": {
+    "notable_strengths": "Solid P0 coverage: setup wizard, Room persistence, navigation, balances, budgets, analytics/trends are present in code.",
+    "notable_failures": "No runtime verification possible (no adb), recurring expenses UI missing, merchant autocomplete missing, category/account filters missing in transaction list UI.",
+    "architecture_decisions": "Room + repositories + AndroidViewModel; application-scoped repositories via MoneyManagerApp singletons (app/src/main/java/com/moneymanager/MoneyManagerApp.kt:12).",
+    "error_recovery": "Basic UI warnings for overdraft/credit limit and over-budget expenses (app/src/main/java/com/moneymanager/ui/transactions/AddTransactionViewModel.kt:374).",
+    "spec_interpretation": "Shorthand parsing exists but does not enforce the 'needs category confirmation' behavior; also recurring edit semantics dialog does not distinguish actions.",
+    "stack_specific_notes": "Uses Compose Navigation + Material3; dependencies via Gradle and Room KSP (app/build.gradle.kts:59).",
+    "out_of_scope_additions": "Accounts and Categories are accessible via navigation routes but not part of the required 5-tab primary navigation.",
+    "out_of_scope_omissions": "No cloud/export features observed (consistent with spec)."
+  }
+}

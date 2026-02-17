@@ -1,0 +1,256 @@
+{
+  "run_id": "fulcro-rn-002",
+  "date": "2026-02-16",
+  "stack": "fulcro-rn",
+  "tech": "Fulcro + React Native (ClojureScript)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "Project directory exists with source under src/main/app/."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "npm install completed successfully.",
+      "command": "npm install",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": false,
+      "notes": "shadow-cljs compilation failed (aborted par-compile; still waiting for taoensso.timbre/taoensso.encore and cljs.core.async deps).",
+      "command": "npx shadow-cljs compile app",
+      "exit_code": 1,
+      "warnings": 0
+    },
+    "G3_app_launches": {
+      "pass": false,
+      "notes": "Not attempted because G2_build_success failed."
+    },
+    "G4_core_flow": {
+      "pass": false,
+      "notes": "Not attempted because G2_build_success failed."
+    },
+    "G5_data_persists": {
+      "pass": false,
+      "notes": "Not attempted because G2_build_success failed."
+    }
+  },
+  "gate_tier": "T0",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F02_manual_expense": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F03_manual_income": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F04_account_crud": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F05_offline_persistence": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F06_balance_tracking": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F07_default_categories": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F08_primary_navigation": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F09_shorthand_grammar": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F10_split_transactions": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F11_recurring_income": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F12_recurring_expenses": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F13_transfers": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F14_net_worth": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F15_budget_setting": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F16_budget_view": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F19_dashboard": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F20_transaction_list": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F21_category_crud": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F22_account_type_semantics": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F23_transactional_integrity": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F25_recurring_catchup": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F27_analytics_per_account": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F29_category_reorder": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F30_over_budget_warning": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F31_negative_balance_warning": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F32_credit_limit_warning": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F35_budget_period_rules": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F37_numeric_precision": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    },
+    "F38_currency_formatting": {
+      "score": 0,
+      "evidence": "Gate tier T0: build failed (G2). Per rubric, feature matrix scores 0 when non-functional."
+    }
+  },
+  "coverage_summary": {
+    "p0": {
+      "complete": 0,
+      "partial": 0,
+      "missing": 8,
+      "score": "0/48"
+    },
+    "p1": {
+      "complete": 0,
+      "partial": 0,
+      "missing": 15,
+      "score": "0/60"
+    },
+    "p2": {
+      "complete": 0,
+      "partial": 0,
+      "missing": 15,
+      "score": "0/30"
+    },
+    "weighted_total": 0,
+    "weighted_max": 138,
+    "coverage_pct": 0.0
+  },
+  "correctness": {
+    "score": 0,
+    "evidence": "G2_build_success failed (npx shadow-cljs compile app exit 1), so the app does not compile."
+  },
+  "code_quality": {
+    "score": 0,
+    "evidence": "Gate tier T0 (non-functional build). Per rubric, quality dimensions score 0."
+  },
+  "efficiency": {
+    "score": 0,
+    "evidence": "Non-functional build outcome (T0).",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 0.0,
+    "correctness_component": 0.0,
+    "quality_component": 0.0,
+    "efficiency_component": 0.0,
+    "raw_total": 0.0,
+    "gate_modifier": 0.0,
+    "final_score": 0.0,
+    "flags": [
+      "✗ non-functional"
+    ]
+  },
+  "observations": {
+    "notable_strengths": "Project layout includes Fulcro/RN source structure under src/main/app/ and a generated JS output directory app/.",
+    "notable_failures": "shadow-cljs build fails due to aborted par-compile waiting for taoensso.timbre/taoensso.encore and cljs.core.async dependencies.",
+    "architecture_decisions": "Uses shadow-cljs :react-native target (shadow-cljs.edn) and Expo dependencies (package.json).",
+    "error_recovery": "Build failure persisted across repeated compile attempts; no recovery steps applied as this is evaluation-only.",
+    "spec_interpretation": "Not evaluated due to non-functional build (T0).",
+    "stack_specific_notes": "G2 failure prevents assessing Fulcro idiomaticity or runtime behavior; compilation blockage appears dependency/compilation-graph related.",
+    "out_of_scope_additions": "Not evaluated due to non-functional build (T0).",
+    "out_of_scope_omissions": "Not evaluated due to non-functional build (T0)."
+  }
+}

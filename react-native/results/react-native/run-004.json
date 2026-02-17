@@ -1,0 +1,254 @@
+{
+  "run_id": "react-native-004",
+  "date": "2026-02-16",
+  "stack": "react-native",
+  "tech": "React Native (TypeScript)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "Project contains React Native sources (e.g. App.tsx, src/navigation/AppNavigator.tsx, src/store/useStore.ts)."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "npm install completed; warnings about unsupported engine (package.json requires node >= 22.11.0; environment node v20.16.0).",
+      "command": "npm install",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": false,
+      "notes": "iOS build failed: missing modulemap for RCTSwiftUI (xcodebuild exit 65). Android build also failed (gradle toolchain NoSuchFieldError IBM_SEMERU) and adb not found.",
+      "command": "npm run ios",
+      "exit_code": 65,
+      "warnings": 0
+    },
+    "G3_app_launches": {
+      "pass": false,
+      "notes": "Not verified; build failed (G2)."
+    },
+    "G4_core_flow": {
+      "pass": false,
+      "notes": "Not verified; app did not build/run (G2)."
+    },
+    "G5_data_persists": {
+      "pass": false,
+      "notes": "Not verified; app did not build/run (G2)."
+    }
+  },
+  "gate_tier": "T0",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 2,
+      "evidence": "src/navigation/AppNavigator.tsx:91; src/screens/Setup/SetupScreen.tsx:80; src/screens/Setup/SetupScreen.tsx:89; src/store/useStore.ts:137"
+    },
+    "F02_manual_expense": {
+      "score": 1,
+      "evidence": "src/screens/Add/AddScreen.tsx:280; src/screens/Add/AddScreen.tsx:768; src/screens/Add/AddScreen.tsx:511; src/store/useStore.ts:275"
+    },
+    "F03_manual_income": {
+      "score": 1,
+      "evidence": "src/screens/Add/AddScreen.tsx:290; src/screens/Add/AddScreen.tsx:973; src/screens/Add/AddScreen.tsx:586; src/store/useStore.ts:275"
+    },
+    "F04_account_crud": {
+      "score": 2,
+      "evidence": "src/screens/Setup/SetupScreen.tsx:110; src/screens/Dashboard/DashboardScreen.tsx:132; src/screens/Accounts/AccountFormScreen.tsx:50; src/screens/Accounts/AccountDetailScreen.tsx:71; src/screens/Add/AddScreen.tsx:234"
+    },
+    "F05_offline_persistence": {
+      "score": 2,
+      "evidence": "src/store/storage.ts:1; src/store/useStore.ts:107; src/store/useStore.ts:598"
+    },
+    "F06_balance_tracking": {
+      "score": 1,
+      "evidence": "src/store/useStore.ts:275; src/store/useStore.ts:303; src/store/useStore.ts:377"
+    },
+    "F07_default_categories": {
+      "score": 2,
+      "evidence": "src/data/defaultCategories.ts:4"
+    },
+    "F08_primary_navigation": {
+      "score": 2,
+      "evidence": "src/navigation/AppNavigator.tsx:33; src/navigation/AppNavigator.tsx:39; src/navigation/AppNavigator.tsx:50"
+    },
+    "F09_shorthand_grammar": {
+      "score": 1,
+      "evidence": "src/services/shorthandParser.ts:5; src/screens/Add/AddScreen.tsx:397"
+    },
+    "F10_split_transactions": {
+      "score": 2,
+      "evidence": "src/screens/Add/AddScreen.tsx:411; src/screens/Add/AddScreen.tsx:538; src/screens/Add/AddScreen.tsx:552; src/store/useStore.ts:479"
+    },
+    "F11_recurring_income": {
+      "score": 2,
+      "evidence": "src/screens/Setup/SetupScreen.tsx:333; src/navigation/AppNavigator.tsx:71; src/store/useStore.ts:528; src/screens/RecurringRules/RecurringRulesListScreen.tsx:57"
+    },
+    "F12_recurring_expenses": {
+      "score": 2,
+      "evidence": "src/screens/RecurringRules/RecurringRuleFormScreen.tsx:56; src/navigation/AppNavigator.tsx:71; src/store/useStore.ts:528; src/screens/RecurringRules/RecurringRulesListScreen.tsx:57"
+    },
+    "F13_transfers": {
+      "score": 2,
+      "evidence": "src/screens/Add/AddScreen.tsx:616; src/store/useStore.ts:283; src/screens/Analytics/AnalyticsScreen.tsx:344; src/store/useStore.ts:479"
+    },
+    "F14_net_worth": {
+      "score": 1,
+      "evidence": "src/store/useStore.ts:585; src/screens/Dashboard/DashboardScreen.tsx:34; src/store/useStore.ts:275; src/screens/Add/AddScreen.tsx:479"
+    },
+    "F15_budget_setting": {
+      "score": 2,
+      "evidence": "src/screens/Budgets/BudgetFormScreen.tsx:77; src/store/useStore.ts:437"
+    },
+    "F16_budget_view": {
+      "score": 2,
+      "evidence": "src/screens/Budgets/BudgetsScreen.tsx:73; src/screens/Budgets/BudgetsScreen.tsx:31; src/screens/Budgets/BudgetsScreen.tsx:111"
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 1,
+      "evidence": "src/screens/Analytics/AnalyticsScreen.tsx:237; src/screens/Analytics/AnalyticsScreen.tsx:252"
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 1,
+      "evidence": "src/screens/Analytics/AnalyticsScreen.tsx:328; src/screens/Analytics/AnalyticsScreen.tsx:344; src/screens/Analytics/AnalyticsScreen.tsx:354"
+    },
+    "F19_dashboard": {
+      "score": 2,
+      "evidence": "src/screens/Dashboard/DashboardScreen.tsx:34; src/screens/Dashboard/DashboardScreen.tsx:66; src/screens/Dashboard/DashboardScreen.tsx:50; src/screens/Dashboard/DashboardScreen.tsx:311"
+    },
+    "F20_transaction_list": {
+      "score": 1,
+      "evidence": "src/screens/Transactions/TransactionsScreen.tsx:78; src/screens/Transactions/TransactionsScreen.tsx:203; src/screens/Transactions/TransactionsScreen.tsx:318"
+    },
+    "F21_category_crud": {
+      "score": 2,
+      "evidence": "src/screens/Categories/CategoryFormScreen.tsx:68; src/screens/Categories/CategoryFormScreen.tsx:97; src/screens/Categories/CategoryReassignScreen.tsx:39; src/store/useStore.ts:179"
+    },
+    "F22_account_type_semantics": {
+      "score": 1,
+      "evidence": "src/screens/Dashboard/DashboardScreen.tsx:156; src/screens/Add/AddScreen.tsx:479; src/screens/Add/AddScreen.tsx:493; src/store/useStore.ts:275"
+    },
+    "F23_transactional_integrity": {
+      "score": 1,
+      "evidence": "src/store/useStore.ts:275; src/store/useStore.ts:308; src/store/storage.ts:43"
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "android/app/src/main/AndroidManifest.xml:14; ios/MoneyApp/Info.plist:4; src/types/index.ts:110"
+    },
+    "F25_recurring_catchup": {
+      "score": 2,
+      "evidence": "src/navigation/AppNavigator.tsx:71; src/store/useStore.ts:528; src/store/useStore.ts:602"
+    },
+    "F26_analytics_spending_trends": {
+      "score": 1,
+      "evidence": "src/screens/Analytics/AnalyticsScreen.tsx:454; src/screens/Analytics/AnalyticsScreen.tsx:485"
+    },
+    "F27_analytics_per_account": {
+      "score": 1,
+      "evidence": "src/screens/Analytics/AnalyticsScreen.tsx:602; src/screens/Analytics/AnalyticsScreen.tsx:625"
+    },
+    "F28_merchant_autocomplete": {
+      "score": 2,
+      "evidence": "src/screens/Add/AddScreen.tsx:253; src/screens/Add/AddScreen.tsx:311; src/screens/Add/AddScreen.tsx:830"
+    },
+    "F29_category_reorder": {
+      "score": 0,
+      "evidence": "src/store/useStore.ts:233; src/screens/Add/AddScreen.tsx:239"
+    },
+    "F30_over_budget_warning": {
+      "score": 2,
+      "evidence": "src/screens/Add/AddScreen.tsx:450; src/screens/Add/AddScreen.tsx:456"
+    },
+    "F31_negative_balance_warning": {
+      "score": 2,
+      "evidence": "src/screens/Add/AddScreen.tsx:492; src/screens/Add/AddScreen.tsx:493"
+    },
+    "F32_credit_limit_warning": {
+      "score": 2,
+      "evidence": "src/screens/Add/AddScreen.tsx:479; src/screens/Add/AddScreen.tsx:480"
+    },
+    "F33_transaction_edit_delete": {
+      "score": 2,
+      "evidence": "src/screens/Transactions/TransactionsScreen.tsx:123; src/screens/Transactions/TransactionDetailScreen.tsx:45; src/store/useStore.ts:303"
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 1,
+      "evidence": "src/screens/Transactions/TransactionFormScreen.tsx:105; src/screens/Transactions/TransactionFormScreen.tsx:179"
+    },
+    "F35_budget_period_rules": {
+      "score": 2,
+      "evidence": "src/store/useStore.ts:473; src/utils/dates.ts:62"
+    },
+    "F36_future_backdated_transactions": {
+      "score": 1,
+      "evidence": "src/screens/Transactions/TransactionFormScreen.tsx:62; src/screens/Transactions/TransactionFormScreen.tsx:334; src/store/useStore.ts:275"
+    },
+    "F37_numeric_precision": {
+      "score": 1,
+      "evidence": "src/types/index.ts:22; src/utils/currency.ts:64; src/screens/Add/AddScreen.tsx:690"
+    },
+    "F38_currency_formatting": {
+      "score": 2,
+      "evidence": "src/utils/currency.ts:11; src/utils/currency.ts:95"
+    }
+  },
+  "coverage_summary": {
+    "p0": {
+      "complete": 5,
+      "partial": 3,
+      "missing": 0,
+      "score": "39/48"
+    },
+    "p1": {
+      "complete": 8,
+      "partial": 7,
+      "missing": 0,
+      "score": "46/60"
+    },
+    "p2": {
+      "complete": 8,
+      "partial": 5,
+      "missing": 2,
+      "score": "21/30"
+    },
+    "weighted_total": 106,
+    "weighted_max": 138,
+    "coverage_pct": 76.8
+  },
+  "correctness": {
+    "score": 0,
+    "evidence": "Build failures prevent runtime verification: npm run ios exited 65 (missing RCTSwiftUI.modulemap); npm run android exited 1 (gradle toolchain error)."
+  },
+  "code_quality": {
+    "score": 6,
+    "evidence": "Uses React Navigation + typed param lists (src/navigation/AppNavigator.tsx:28; src/types/index.ts:91) and a single Zustand store with MMKV persistence (src/store/useStore.ts:123; src/store/storage.ts:1). Major complexity hotspots: src/screens/Add/AddScreen.tsx (large, UI+business logic) and src/store/useStore.ts (large, mixes domain logic + persistence subscription)."
+  },
+  "efficiency": {
+    "score": 3,
+    "evidence": "Build blockers imply additional human intervention would be needed to reach a runnable app: iOS build exit 65 (RCTSwiftUI modulemap missing) and Android build failure (gradle toolchain NoSuchFieldError).",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 42.2,
+    "correctness_component": 0.0,
+    "quality_component": 12.0,
+    "efficiency_component": 3.0,
+    "raw_total": 57.2,
+    "gate_modifier": 0.0,
+    "final_score": 0.0,
+    "flags": ["non-functional"]
+  },
+  "observations": {
+    "notable_strengths": "Broad feature surface implemented in code: setup wizard, budgets, recurring rules (with catch-up), analytics, and local persistence via MMKV.",
+    "notable_failures": "Native build failures on both iOS and Android (G2). Credit-card balance semantics appear inconsistent between UI checks and store balance updates.",
+    "architecture_decisions": "Single Zustand store (src/store/useStore.ts) as the domain layer + MMKV snapshot persistence (src/store/storage.ts) + React Navigation stack+tabs (src/navigation/AppNavigator.tsx).",
+    "error_recovery": "N/A (evaluation only).",
+    "spec_interpretation": "Amounts stored as integer cents; budgets computed from expense line items only; transfers excluded from budget/expense analytics.",
+    "stack_specific_notes": "Engine warnings during npm install (node v20.16.0 vs required >=22.11.0). iOS build failed with missing RCTSwiftUI modulemap; Android build failed with gradle toolchain vendor enum mismatch.",
+    "out_of_scope_additions": "None observed.",
+    "out_of_scope_omissions": "External app text input/share intent handling (F24), category reorder UI (F29), numeric search in transactions (part of F20), and date pickers on Add forms (F02/F03/F13)."
+  }
+}

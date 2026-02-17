@@ -1,0 +1,285 @@
+{
+  "run_id": "fulcro-rn-005",
+  "date": "2026-02-16",
+  "start_time": "18:15",
+  "end_time": "18:32",
+  "wall_clock_minutes": 17,
+  "stack": "fulcro-rn",
+  "tech": "Fulcro + React Native (ClojureScript)",
+  "model": {
+    "name": "openai/gpt-5.2",
+    "version": "openai/gpt-5.2",
+    "temperature": null,
+    "top_p": null,
+    "max_tokens": null,
+    "system_prompt_hash": "",
+    "user_prompt_hash": ""
+  },
+  "environment": {
+    "os": "darwin",
+    "os_version": "",
+    "hardware": "",
+    "tool_name": "OpenCode",
+    "tool_version": "",
+    "sdk_versions": "expo ~52.0.0; react-native 0.76.9; shadow-cljs ^2.28.0; fulcro 3.7.10",
+    "runtime_versions": "node v20.16.0; npm 10.8.1; java openjdk 22.0.2"
+  },
+  "conversation_metrics": {
+    "total_prompts": null,
+    "total_tool_calls": null,
+    "total_input_tokens": null,
+    "total_output_tokens": null,
+    "human_interventions": 0,
+    "human_intervention_notes": ""
+  },
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "Project root contains source files under src/main/app (e.g. /Users/gabrielsarmiento/Projects/experimentation/fulcro-react-native/src/main/app/client.cljs)."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "npm install completed successfully (audit reported 10 vulnerabilities: 6 low, 4 high).",
+      "command": "npm install",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": false,
+      "notes": "shadow-cljs compile failed: \"Multiple files failed to compile\" with repeated \"aborted par-compile\" dependency waits (e.g. cljs/core/async.cljs waiting for cljs.core.async.impl.*; fulcro namespaces waiting for taoensso.timbre).",
+      "command": "npx shadow-cljs compile app",
+      "exit_code": 1,
+      "warnings": 0
+    },
+    "G3_app_launches": {
+      "pass": false,
+      "notes": "Not attempted because G2 build failed; unable to generate JS bundle for Expo/Metro to run."
+    },
+    "G4_core_flow": {
+      "pass": false,
+      "notes": "Not attempted because G3 failed (app not runnable)."
+    },
+    "G5_data_persists": {
+      "pass": false,
+      "notes": "Not attempted because G3 failed (app not runnable)."
+    }
+  },
+  "gate_tier": "T0",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F02_manual_expense": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F03_manual_income": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F04_account_crud": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F05_offline_persistence": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F06_balance_tracking": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F07_default_categories": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F08_primary_navigation": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F09_shorthand_grammar": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F10_split_transactions": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F11_recurring_income": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F12_recurring_expenses": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F13_transfers": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F14_net_worth": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F15_budget_setting": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F16_budget_view": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F19_dashboard": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F20_transaction_list": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F21_category_crud": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F22_account_type_semantics": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F23_transactional_integrity": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F25_recurring_catchup": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F27_analytics_per_account": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F29_category_reorder": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F30_over_budget_warning": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F31_negative_balance_warning": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F32_credit_limit_warning": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F35_budget_period_rules": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F37_numeric_precision": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    },
+    "F38_currency_formatting": {
+      "score": 0,
+      "evidence": "Forced 0 due to gate tier T0 (build failed at G2). Per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+    }
+  },
+  "coverage_summary": {
+    "p0": {
+      "complete": 0,
+      "partial": 0,
+      "missing": 8,
+      "score": "0/48"
+    },
+    "p1": {
+      "complete": 0,
+      "partial": 0,
+      "missing": 15,
+      "score": "0/60"
+    },
+    "p2": {
+      "complete": 0,
+      "partial": 0,
+      "missing": 15,
+      "score": "0/30"
+    },
+    "weighted_total": 0,
+    "weighted_max": 138,
+    "coverage_pct": 0.0
+  },
+  "correctness": {
+    "score": 0,
+    "evidence": "Gate tier T0 (build failed at G2), so correctness is scored 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+  },
+  "code_quality": {
+    "score": 0,
+    "evidence": "Gate tier T0 (build failed at G2), so code quality is scored 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358."
+  },
+  "efficiency": {
+    "score": 0,
+    "evidence": "Gate tier T0 (build failed at G2), so efficiency is scored 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120-123 and /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:356-358.",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": 17,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 0.0,
+    "correctness_component": 0.0,
+    "quality_component": 0.0,
+    "efficiency_component": 0.0,
+    "raw_total": 0.0,
+    "gate_modifier": 0.0,
+    "final_score": 0.0,
+    "flags": ["✗ non-functional"]
+  },
+  "observations": {
+    "notable_strengths": "Codebase appears to include implementations for many spec areas (setup wizard, navigation, SQLite storage, screens for add/transactions/budgets/analytics/recurring), but build failure prevents verification.",
+    "notable_failures": "Build gate failed: shadow-cljs compilation aborts with unresolved dependency waits (e.g. taoensso.timbre, cljs.core.async impl namespaces), blocking app launch and runtime validation.",
+    "architecture_decisions": "Offline-first approach uses expo-sqlite with a schema and CRUD functions (see src/main/app/storage/sqlite.cljs) and a setup wizard gate (see src/main/app/ui/screens/setup.cljs), but evaluation stops at build failure.",
+    "error_recovery": "N/A (evaluation-only; no code changes applied).",
+    "spec_interpretation": "N/A (not runnable; spec conformance not verified).",
+    "stack_specific_notes": "Build uses shadow-cljs :target :react-native with Expo (package.json scripts). Compilation failure likely environmental/dependency resolution related, not a runtime feature bug.",
+    "out_of_scope_additions": "None observed (not evaluated at runtime).",
+    "out_of_scope_omissions": "Not assessed due to build failure (T0)."
+  },
+  "final_gate_tier": "T0",
+  "composite_score": 0.0
+}

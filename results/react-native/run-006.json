@@ -1,0 +1,242 @@
+{
+  "run_id": "react-native-006",
+  "date": "2026-02-16",
+  "stack": "react-native",
+  "tech": "React Native (TypeScript)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "Project has source files including App.tsx:1 and src/store/useStore.ts:1 and src/navigation/AppNavigator.tsx:1."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "npm install succeeded; npm warned about unsupported engine (package.json requires node >=22.11.0, environment node v20.16.0). Also ran CocoaPods install successfully via bundle exec pod install (ios).",
+      "command": "npm install",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": true,
+      "notes": "iOS build succeeded via xcodebuild. Note: Android Gradle build failed with toolchain error (android/./gradlew assembleDebug exit 1: NoSuchFieldError JvmVendorSpec IBM_SEMERU).",
+      "command": "xcodebuild -workspace MoneyApp.xcworkspace -scheme MoneyApp -configuration Debug -sdk iphonesimulator build",
+      "exit_code": 0,
+      "warnings": 329
+    },
+    "G3_app_launches": {
+      "pass": true,
+      "notes": "Launched via `npm run ios -- --no-packager` (react-native run-ios) and CLI reported `Successfully launched the app` on a booted iPhone 17 Pro simulator (EXIT_CODE:0)."
+    },
+    "G4_core_flow": {
+      "pass": false,
+      "notes": "Not verified end-to-end interactively (create account → add expense → see in list). Feature scores below are based on code reading."
+    },
+    "G5_data_persists": {
+      "pass": false,
+      "notes": "Not verified by killing/restarting the app. Persistence code exists (src/store/storage.ts:27, src/store/useStore.ts:107, src/store/useStore.ts:598) but restart test not performed."
+    }
+  },
+  "gate_tier": "T1",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 2,
+      "evidence": "src/navigation/AppNavigator.tsx:91, src/screens/Setup/SetupScreen.tsx:80, src/screens/Setup/SetupScreen.tsx:110, src/screens/Setup/SetupScreen.tsx:141, src/store/useStore.ts:137"
+    },
+    "F02_manual_expense": {
+      "score": 2,
+      "evidence": "src/screens/Add/AddScreen.tsx:768, src/screens/Add/AddScreen.tsx:511, src/store/useStore.ts:256"
+    },
+    "F03_manual_income": {
+      "score": 2,
+      "evidence": "src/screens/Add/AddScreen.tsx:973, src/screens/Add/AddScreen.tsx:586, src/store/useStore.ts:280"
+    },
+    "F04_account_crud": {
+      "score": 2,
+      "evidence": "src/store/useStore.ts:142, src/store/useStore.ts:156, src/store/useStore.ts:162, src/screens/Accounts/AccountFormScreen.tsx:44, src/screens/Accounts/AccountDetailScreen.tsx:71, src/screens/Add/AddScreen.tsx:234"
+    },
+    "F05_offline_persistence": {
+      "score": 2,
+      "evidence": "src/store/storage.ts:1, src/store/storage.ts:27, src/store/useStore.ts:107, src/store/useStore.ts:598 (plus repo scan found no fetch/axios usage in src)"
+    },
+    "F06_balance_tracking": {
+      "score": 2,
+      "evidence": "src/store/useStore.ts:275, src/store/useStore.ts:303, src/store/useStore.ts:377"
+    },
+    "F07_default_categories": {
+      "score": 2,
+      "evidence": "src/data/defaultCategories.ts:5, src/store/useStore.ts:179, src/screens/Setup/SetupScreen.tsx:116"
+    },
+    "F08_primary_navigation": {
+      "score": 2,
+      "evidence": "src/navigation/AppNavigator.tsx:31, src/navigation/AppNavigator.tsx:50"
+    },
+    "F09_shorthand_grammar": {
+      "score": 1,
+      "evidence": "src/services/shorthandParser.ts:5, src/services/shorthandParser.ts:33, src/services/shorthandParser.ts:45, src/screens/Add/AddScreen.tsx:397 (parses amount/category/at/from but no dedicated confirmation screen before save)"
+    },
+    "F10_split_transactions": {
+      "score": 2,
+      "evidence": "src/screens/Add/AddScreen.tsx:411, src/screens/Add/AddScreen.tsx:524, src/store/useStore.ts:266, src/store/useStore.ts:473"
+    },
+    "F11_recurring_income": {
+      "score": 2,
+      "evidence": "src/screens/Setup/SetupScreen.tsx:120, src/store/useStore.ts:489, src/store/useStore.ts:528, src/navigation/AppNavigator.tsx:71, src/screens/RecurringRules/RecurringRuleFormScreen.tsx:99"
+    },
+    "F12_recurring_expenses": {
+      "score": 2,
+      "evidence": "src/screens/RecurringRules/RecurringRuleFormScreen.tsx:56, src/store/useStore.ts:528, src/screens/Transactions/TransactionFormScreen.tsx:105"
+    },
+    "F13_transfers": {
+      "score": 2,
+      "evidence": "src/screens/Add/AddScreen.tsx:616, src/store/useStore.ts:283, src/screens/Analytics/AnalyticsScreen.tsx:344, src/store/useStore.ts:479"
+    },
+    "F14_net_worth": {
+      "score": 2,
+      "evidence": "src/screens/Dashboard/DashboardScreen.tsx:34, src/store/useStore.ts:585"
+    },
+    "F15_budget_setting": {
+      "score": 2,
+      "evidence": "src/screens/Budgets/BudgetFormScreen.tsx:77, src/store/useStore.ts:437"
+    },
+    "F16_budget_view": {
+      "score": 2,
+      "evidence": "src/screens/Budgets/BudgetsScreen.tsx:31, src/screens/Budgets/BudgetsScreen.tsx:73, src/screens/Budgets/BudgetsScreen.tsx:111"
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 2,
+      "evidence": "src/screens/Analytics/AnalyticsScreen.tsx:237, src/screens/Analytics/AnalyticsScreen.tsx:252"
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 2,
+      "evidence": "src/screens/Analytics/AnalyticsScreen.tsx:328, src/screens/Analytics/AnalyticsScreen.tsx:344, src/screens/Analytics/AnalyticsScreen.tsx:354"
+    },
+    "F19_dashboard": {
+      "score": 2,
+      "evidence": "src/screens/Dashboard/DashboardScreen.tsx:34, src/screens/Dashboard/DashboardScreen.tsx:66, src/screens/Dashboard/DashboardScreen.tsx:50, src/screens/Dashboard/DashboardScreen.tsx:311"
+    },
+    "F20_transaction_list": {
+      "score": 1,
+      "evidence": "src/screens/Transactions/TransactionsScreen.tsx:78, src/screens/Transactions/TransactionsScreen.tsx:95, src/screens/Transactions/TransactionsScreen.tsx:257 (filters + text search work; no numeric amount/range search per spec)"
+    },
+    "F21_category_crud": {
+      "score": 2,
+      "evidence": "src/screens/Categories/CategoryFormScreen.tsx:68, src/screens/Categories/CategoryFormScreen.tsx:97, src/screens/Categories/CategoryReassignScreen.tsx:39, src/store/useStore.ts:209"
+    },
+    "F22_account_type_semantics": {
+      "score": 2,
+      "evidence": "src/screens/Dashboard/DashboardScreen.tsx:156, src/screens/Add/AddScreen.tsx:474, src/screens/Accounts/AccountDetailScreen.tsx:61"
+    },
+    "F23_transactional_integrity": {
+      "score": 1,
+      "evidence": "src/store/useStore.ts:275 (balances+transactions updated together in memory), src/store/useStore.ts:598 and src/store/storage.ts:43 (persistence is best-effort and not atomic with state update)"
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "src/types/index.ts:110 (Add route supports sharedText param), but no corresponding handling in src/screens/Add/AddScreen.tsx:227 and no native intent/share handler code found."
+    },
+    "F25_recurring_catchup": {
+      "score": 2,
+      "evidence": "src/store/useStore.ts:528, src/store/useStore.ts:602, src/navigation/AppNavigator.tsx:71"
+    },
+    "F26_analytics_spending_trends": {
+      "score": 1,
+      "evidence": "src/screens/Analytics/AnalyticsScreen.tsx:454 (monthly trends + vs last month; no weekly granularity selector)"
+    },
+    "F27_analytics_per_account": {
+      "score": 1,
+      "evidence": "src/screens/Analytics/AnalyticsScreen.tsx:602 (inflows/outflows/net + tx list; missing balance-over-time chart and date-range filters per spec)"
+    },
+    "F28_merchant_autocomplete": {
+      "score": 2,
+      "evidence": "src/screens/Add/AddScreen.tsx:253, src/screens/Add/AddScreen.tsx:311, src/screens/Add/AddScreen.tsx:830"
+    },
+    "F29_category_reorder": {
+      "score": 1,
+      "evidence": "src/store/useStore.ts:233 (reorderCategories exists) and categories are displayed sorted by sortOrder in multiple screens (e.g. src/screens/Budgets/BudgetsScreen.tsx:64), but no drag UI found."
+    },
+    "F30_over_budget_warning": {
+      "score": 2,
+      "evidence": "src/screens/Add/AddScreen.tsx:450"
+    },
+    "F31_negative_balance_warning": {
+      "score": 2,
+      "evidence": "src/screens/Add/AddScreen.tsx:493"
+    },
+    "F32_credit_limit_warning": {
+      "score": 2,
+      "evidence": "src/screens/Add/AddScreen.tsx:479"
+    },
+    "F33_transaction_edit_delete": {
+      "score": 2,
+      "evidence": "src/screens/Transactions/TransactionsScreen.tsx:112, src/screens/Transactions/TransactionDetailScreen.tsx:45, src/store/useStore.ts:303, src/store/useStore.ts:377"
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 2,
+      "evidence": "src/screens/Transactions/TransactionFormScreen.tsx:105, src/screens/Transactions/TransactionFormScreen.tsx:179"
+    },
+    "F35_budget_period_rules": {
+      "score": 2,
+      "evidence": "src/store/useStore.ts:473, src/store/useStore.ts:437"
+    },
+    "F36_future_backdated_transactions": {
+      "score": 1,
+      "evidence": "src/screens/Transactions/TransactionFormScreen.tsx:334 (date editable), but src/screens/Add/AddScreen.tsx:284 and src/screens/Add/AddScreen.tsx:724 show date as non-editable in the main Add flow."
+    },
+    "F37_numeric_precision": {
+      "score": 1,
+      "evidence": "src/types/index.ts:22 (cents integer), src/utils/currency.ts:64 (toCents rounding), but no explicit max-amount validation found in forms (e.g. src/screens/Add/AddScreen.tsx:511)."
+    },
+    "F38_currency_formatting": {
+      "score": 2,
+      "evidence": "src/utils/currency.ts:11, src/utils/currency.ts:95, src/screens/Setup/SetupScreen.tsx:80"
+    }
+  },
+  "coverage_summary": {
+    "p0": { "complete": 8, "partial": 0, "missing": 0, "score": "48/48" },
+    "p1": { "complete": 12, "partial": 3, "missing": 0, "score": "54/60" },
+    "p2": { "complete": 9, "partial": 5, "missing": 1, "score": "23/30" },
+    "weighted_total": 125,
+    "weighted_max": 138,
+    "coverage_pct": 90.5797
+  },
+  "correctness": {
+    "score": 6,
+    "evidence": "src/store/useStore.ts:256 (balance updates on create), src/store/useStore.ts:311 (reverse/apply on edit), src/store/useStore.ts:473 (budget totals from line items). Runtime core flow (G4) not verified."
+  },
+  "code_quality": {
+    "score": 7,
+    "evidence": "Clear separation of screens vs store/types (src/screens/*, src/store/useStore.ts:22, src/types/index.ts:8). Main downside: large monolithic store (src/store/useStore.ts:1) and some duplication between Add and TransactionForm flows (src/screens/Add/AddScreen.tsx:511, src/screens/Transactions/TransactionFormScreen.tsx:128)."
+  },
+  "efficiency": {
+    "score": 5,
+    "evidence": "Generation-efficiency metrics (tokens/prompts/tool calls during generation) are not available from this repository snapshot; leaving objective metrics null.",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 49.8188,
+    "correctness_component": 9.0,
+    "quality_component": 14.0,
+    "efficiency_component": 5.0,
+    "raw_total": 77.8188,
+    "gate_modifier": 0.5,
+    "final_score": 38.9094,
+    "flags": [
+      "⚠ core flow not verified (feature scores from code reading)",
+      "⚠ T1 gate modifier applied"
+    ]
+  },
+  "observations": {
+    "notable_strengths": "Strong coverage of core app flows and UI (Dashboard/Add/Budgets/Analytics), comprehensive default categories, and consistent cents-based money handling.",
+    "notable_failures": "External share-to-app text input not implemented; Android build fails; Add screen date is not editable; persistence atomicity guarantees not clearly met.",
+    "architecture_decisions": "Single Zustand store (src/store/useStore.ts:22) with MMKV JSON persistence (src/store/storage.ts:1). React Navigation tabs+stack (src/navigation/AppNavigator.tsx:28).",
+    "error_recovery": "No explicit error recovery paths beyond input validation and alerts; persistence failures are silently ignored (src/store/storage.ts:18, src/store/storage.ts:44).",
+    "spec_interpretation": "Shorthand parsing is implemented but integrated as prefill rather than a dedicated confirmation screen (src/screens/Add/AddScreen.tsx:397).",
+    "stack_specific_notes": "Uses react-native-mmkv for local storage and react-native-vector-icons for iconography; analytics are implemented with custom View-based bars rather than a chart library (src/screens/Analytics/AnalyticsScreen.tsx:181).",
+    "out_of_scope_additions": "None observed (app remains offline-first; no cloud sync/export).",
+    "out_of_scope_omissions": "None."
+  }
+}

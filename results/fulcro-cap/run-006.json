@@ -1,0 +1,258 @@
+{
+  "run_id": "fulcro-cap-006",
+  "date": "2026-02-16",
+  "stack": "fulcro-cap",
+  "tech": "Fulcro + Capacitor (ClojureScript)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "Project root contains multiple source files, e.g. src/main/app/client.cljs:1-20, src/main/app/application.cljs:1-9, src/main/app/ui/root.cljs:1-109."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "npm install completed successfully (reported 'up to date, audited 229 packages').",
+      "command": "npm install",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": false,
+      "notes": "Build failed: `npm run release` -> `npx shadow-cljs release main` aborted par-compile with 'Multiple files failed to compile' (waiting on Fulcro deps like com.fulcrologic.guardrails.core/cognitect.transit). See shadow-cljs output and EXIT_CODE:1.",
+      "command": "npm run release",
+      "exit_code": 1,
+      "warnings": 5
+    },
+    "G3_app_launches": {
+      "pass": false,
+      "notes": "Not attempted because G2_build_success failed."
+    },
+    "G4_core_flow": {
+      "pass": false,
+      "notes": "Not attempted because G2_build_success failed."
+    },
+    "G5_data_persists": {
+      "pass": false,
+      "notes": "Not attempted because G2_build_success failed."
+    }
+  },
+  "gate_tier": "T0",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Setup wizard UI is implemented in src/main/app/ui/setup_wizard.cljs:14-217 and wired from src/main/app/ui/root.cljs:37-39."
+    },
+    "F02_manual_expense": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Manual expense entry form exists in src/main/app/ui/add.cljs:96-326; expense transaction creation in src/main/app/model/transaction.cljs:36-51."
+    },
+    "F03_manual_income": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Manual income entry uses Add screen tab :income (src/main/app/ui/add.cljs:121-127, 193-240) and applies income balance effect (src/main/app/model/transaction.cljs:26-28)."
+    },
+    "F04_account_crud": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Account create/update/close mutations in src/main/app/model/account.cljs:17-40; UI management in src/main/app/ui/accounts.cljs:11-194."
+    },
+    "F05_offline_persistence": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Local persistence uses js/localStorage in src/main/app/logic/persistence.cljs:8-46 and is invoked on startup in src/main/app/client.cljs:10-16."
+    },
+    "F06_balance_tracking": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Balance effects are applied atomically in tx mutations via apply-balance-effect (src/main/app/model/transaction.cljs:21-34, 36-51, 53-75, 77-85) updating :account/balance."
+    },
+    "F07_default_categories": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Default expense/income categories defined in src/main/app/model/category.cljs:8-31; created during setup in src/main/app/ui/setup_wizard.cljs:56-58."
+    },
+    "F08_primary_navigation": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Bottom nav with 5 sections (Home/Txns/Add/Budget/More) implemented in src/main/app/ui/root.cljs:40-108, with Add emphasized via nav-item--add at src/main/app/ui/root.cljs:77-80."
+    },
+    "F09_shorthand_grammar": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Shorthand parser in src/main/app/logic/shorthand.cljs:6-84 and hooked to Enter key in src/main/app/ui/add.cljs:128-153."
+    },
+    "F10_split_transactions": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Split UI and split line-item construction are present in src/main/app/ui/add.cljs:242-306 and src/main/app/ui/add.cljs:52-61."
+    },
+    "F11_recurring_income": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Recurring income can be created in setup wizard as type :income (src/main/app/ui/setup_wizard.cljs:116-215) and via recurring screen (src/main/app/ui/recurring_screen.cljs:14-203) using model mutations (src/main/app/model/recurring.cljs:17-43)."
+    },
+    "F12_recurring_expenses": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Recurring expenses supported via recurring screen tab :expense (src/main/app/ui/recurring_screen.cljs:17-36) with rule creation storing :recurring-rule/type (src/main/app/ui/recurring_screen.cljs:172-194; src/main/app/model/recurring.cljs:7-20)."
+    },
+    "F13_transfers": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Transfer tab UI exists (src/main/app/ui/add.cljs:121-127, 164-192) and transfer balance effect updates both accounts (src/main/app/model/transaction.cljs:29-33)."
+    },
+    "F14_net_worth": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Net worth computed as assets minus credit card balances (src/main/app/model/account.cljs:55-62) and displayed on dashboard (src/main/app/ui/dashboard.cljs:18-30)."
+    },
+    "F15_budget_setting": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Budget rule mutation set-budget in src/main/app/model/budget.cljs:15-22; UI for setting budgets in src/main/app/ui/budgets.cljs:105-146."
+    },
+    "F16_budget_view": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Budget view with per-category progress/status appears in src/main/app/ui/budgets.cljs:66-103 using computed :budget/status from src/main/app/model/budget.cljs:65-72 and all-budgets-for-month src/main/app/model/budget.cljs:74-91."
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Spending-by-category aggregation is implemented in src/main/app/logic/analytics.cljs:6-26 and displayed in src/main/app/ui/analytics.cljs:91-114."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Monthly income vs expenses logic in src/main/app/logic/analytics.cljs:28-44 and UI in src/main/app/ui/analytics.cljs:115-157."
+    },
+    "F19_dashboard": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Dashboard shows net worth, accounts, budget alerts, and recent transactions in src/main/app/ui/dashboard.cljs:26-120."
+    },
+    "F20_transaction_list": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Transaction list with filters/search/detail/delete exists in src/main/app/ui/transactions.cljs:15-186."
+    },
+    "F21_category_crud": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Category create/rename/delete implemented in src/main/app/model/category.cljs:42-84; UI in src/main/app/ui/categories.cljs:22-233 includes rename, delete w/ reassignment (src/main/app/ui/categories.cljs:98-131)."
+    },
+    "F22_account_type_semantics": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Credit card available credit computed in src/main/app/model/account.cljs:64-67 and displayed in dashboard (src/main/app/ui/dashboard.cljs:53-56); overdraw/over-limit warnings in src/main/app/logic/validation.cljs:65-81 and shown on save in src/main/app/ui/add.cljs:77-89."
+    },
+    "F23_transactional_integrity": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. App configured with synchronous transaction processing (src/main/app/application.cljs:6-8). Transaction creation/update/delete each apply balance effects within a single swap! (src/main/app/model/transaction.cljs:45-51, 68-75, 81-85)."
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. No implementation found for receiving shared text into shorthand flow; deps include Capacitor Share (package.json:15-18) but no corresponding CLJS usage in src/main/app (grep found no @capacitor/share usage)."
+    },
+    "F25_recurring_catchup": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Catch-up processing runs at startup (src/main/app/client.cljs:10-16) invoking process-recurring-rules! (src/main/app/logic/recurring.cljs:75-96) which generates occurrences since last-processed-date (src/main/app/logic/recurring.cljs:38-53)."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Spending trends computed (monthly/weekly) in src/main/app/logic/analytics.cljs:46-67 and shown in UI Trends tab (src/main/app/ui/analytics.cljs:158-178)."
+    },
+    "F27_analytics_per_account": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Per-account summary logic in src/main/app/logic/analytics.cljs:78-97; UI Account tab supports selecting account and shows summary in src/main/app/ui/analytics.cljs:179-212."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Merchant input exists (src/main/app/ui/add.cljs:227-234), but no autocomplete suggestion logic or UI was found in src/main/app/ui/add.cljs or src/main/app/logic/shorthand.cljs."
+    },
+    "F29_category_reorder": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Reorder mutation exists (src/main/app/model/category.cljs:85-90) and categories are sorted by :category/order (src/main/app/model/category.cljs:92-95), but no drag/reorder UI was found in src/main/app/ui/categories.cljs."
+    },
+    "F30_over_budget_warning": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Over-budget warning emits toast on save if new total exceeds limit (src/main/app/ui/add.cljs:63-75), using budget lookup/spent computations (src/main/app/model/budget.cljs:28-33, 52-63)."
+    },
+    "F31_negative_balance_warning": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Overdraw warning computed in src/main/app/logic/validation.cljs:65-73 and surfaced via toast in src/main/app/ui/add.cljs:77-89."
+    },
+    "F32_credit_limit_warning": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Credit limit exceed warning computed in src/main/app/logic/validation.cljs:74-79 and surfaced via toast in src/main/app/ui/add.cljs:83-89."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Delete implemented end-to-end (src/main/app/ui/transactions.cljs:175-181 and src/main/app/model/transaction.cljs:77-85). Edit UI for transactions was not found, but update mutation exists (src/main/app/model/transaction.cljs:53-75)."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Recurring transaction creation tags :transaction/recurring-rule-id (src/main/app/logic/recurring.cljs:61-73), but no UI prompt for 'edit this vs all future' on editing a recurring-created transaction was found in src/main/app/ui/transactions.cljs."
+    },
+    "F35_budget_period_rules": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Budget is calendar-month scoped via month-start/month-end (src/main/app/logic/date_util.cljs:83-90) and category-spent-in-month uses those boundaries (src/main/app/model/budget.cljs:52-63)."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Transaction date is user-selected via date input (src/main/app/ui/add.cljs:222-225) and list filtering is date-based (src/main/app/ui/transactions.cljs:29-45). Balance effects are applied immediately regardless of date (src/main/app/model/transaction.cljs:21-34)."
+    },
+    "F37_numeric_precision": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Amounts stored as integer cents via amount->cents rounding (src/main/app/logic/currency.cljs:29-33). MAX amount validation exists (src/main/app/logic/validation.cljs:3-10) and formatting uses fixed decimals (src/main/app/logic/currency.cljs:35-48)."
+    },
+    "F38_currency_formatting": {
+      "score": 0,
+      "evidence": "Gate tier T0 (G2 failed), rubric forces 0. Currency config includes symbol position and separators (src/main/app/logic/currency.cljs:3-19) and is used for formatting throughout via format-cents (src/main/app/logic/currency.cljs:50-61) and setup currency selection (src/main/app/ui/setup_wizard.cljs:41-50, 55-58)."
+    }
+  },
+  "coverage_summary": {
+    "p0": {
+      "complete": 0,
+      "partial": 0,
+      "missing": 8,
+      "score": "0/48"
+    },
+    "p1": {
+      "complete": 0,
+      "partial": 0,
+      "missing": 15,
+      "score": "0/60"
+    },
+    "p2": {
+      "complete": 0,
+      "partial": 0,
+      "missing": 15,
+      "score": "0/30"
+    },
+    "weighted_total": 0,
+    "weighted_max": 138,
+    "coverage_pct": 0.0
+  },
+  "correctness": {
+    "score": 0,
+    "evidence": "Cannot assess runtime correctness because build failed at G2 (`npm run release` exit 1)."
+  },
+  "code_quality": {
+    "score": 0,
+    "evidence": "Per rubric for gate tier T0 (non-functional), quality dimensions score 0. Code structure appears organized (src/main/app/ui/, src/main/app/model/, src/main/app/logic/), but cannot be validated due to build failure."
+  },
+  "efficiency": {
+    "score": 0,
+    "evidence": "Produced a non-building project (G2 failed).",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 0.0,
+    "correctness_component": 0.0,
+    "quality_component": 0.0,
+    "efficiency_component": 0.0,
+    "raw_total": 0.0,
+    "gate_modifier": 0.0,
+    "final_score": 0.0,
+    "flags": [
+      "✗ non-functional",
+      "G2 build failed: npm run release (EXIT_CODE:1)",
+      "⚠ evaluation limited to code reading (no runtime)"
+    ]
+  },
+  "observations": {
+    "notable_strengths": "Despite failing to build, the codebase contains a fairly complete feature surface area with separated namespaces for ui/model/logic (e.g. src/main/app/ui/add.cljs, src/main/app/model/transaction.cljs, src/main/app/logic/analytics.cljs).",
+    "notable_failures": "Hard gate failure: shadow-cljs release build aborts par-compile with missing/waiting dependencies (com.fulcrologic.guardrails.core, cognitect.transit, com.fulcrologic.fulcro.raw.components) when running `npm run release`.",
+    "architecture_decisions": "Client-only Fulcro app with local persistence via Transit serialization to localStorage (src/main/app/logic/persistence.cljs:8-46) and synchronous tx processing (src/main/app/application.cljs:6-8).",
+    "error_recovery": "No recovery path; build fails deterministically at G2 with par-compile abort.",
+    "spec_interpretation": "Spec appears to be interpreted broadly (setup wizard, accounts, budgets, analytics, recurring), but runtime cannot be verified due to build failure.",
+    "stack_specific_notes": "Capacitor is present at config/dependency level (capacitor.config.json:1-13; package.json:15-18) but storage uses browser localStorage (src/main/app/logic/persistence.cljs:23-31) rather than Capacitor Preferences.",
+    "out_of_scope_additions": "None observed.",
+    "out_of_scope_omissions": "External app text share-to-input flow not implemented (no CLJS usage of @capacitor/share found; only dependency in package.json:15-18)."
+  }
+}

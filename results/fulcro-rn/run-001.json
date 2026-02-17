@@ -1,0 +1,239 @@
+{
+  "run_id": "fulcro-rn-001",
+  "date": "2026-02-16",
+  "stack": "fulcro-rn",
+  "tech": "Fulcro + React Native (ClojureScript)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "28 source files (.cljs/.cljc) in src/main/app/ across model/, storage/, ui/screens/, ui/components/, util/, engine/ directories. Plus config files (package.json, shadow-cljs.edn, deps.edn, app.json, index.js, metro.config.js, babel.config.js). Compiled JS output exists in app/ directory (486 entries including source maps)."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "npm install completed successfully. 1009 packages audited. 10 vulnerabilities (6 low, 4 high) — none blocking.",
+      "command": "npm install",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": true,
+      "notes": "shadow-cljs compile app succeeded. 228 files processed, 5 compiled. 10 warnings: 8 :infer-warning (type inference on JS interop — non-blocking), 1 :fn-arity (shorthand.cljc:13 — str/replace called with 4 args instead of 3, would crash at runtime), 1 :infer-warning on navigation. No errors.",
+      "command": "npx shadow-cljs compile app",
+      "exit_code": 0,
+      "warnings": 10
+    },
+    "G3_app_launches": {
+      "pass": false,
+      "notes": "CANNOT VERIFY — no iOS/Android simulator available in evaluation environment. Code analysis suggests app would likely launch: Expo configuration is correct (app.json), index.js imports compiled shadow-cljs output, client.cljs init function registers root component with Expo, DB initialization and setup wizard flow are present."
+    },
+    "G4_core_flow": {
+      "pass": false,
+      "notes": "CANNOT VERIFY — requires runtime. Code analysis shows complete setup wizard flow (currency→account→optional recurring income), expense/income/transfer forms with save functions that persist to SQLite and update account balances."
+    },
+    "G5_data_persists": {
+      "pass": false,
+      "notes": "CANNOT VERIFY — requires runtime. Code uses expo-sqlite with synchronous API (openDatabaseSync, runSync, getAllSync). All data stored in 'moneybag.db'. Schema includes accounts, categories, transactions, line_items, budget_rules, recurring_rules, settings tables."
+    }
+  },
+  "gate_tier": "T1",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 2,
+      "evidence": "setup.cljs:179-228 — 3-step wizard: (1) currency-step (lines 17-60) with searchable list of 13 currencies from settings.cljc:5-18, displays 'This cannot be changed later' (line 31), stores via db/set-setting! :currency-code. (2) account-step (lines 62-118) with name, type selector (4 types: cash/checking/savings/credit-card), opening balance, credit limit for CC. (3) recurring-income-step (lines 120-177) optional recurring income setup with skip option. Completes with setup-complete=true, client.cljs:60-62 shows wizard vs nav based on setup state."
+    },
+    "F02_manual_expense": {
+      "score": 2,
+      "evidence": "add_transaction.cljs:178-306 — expense-form with amount (labeled-amount-input line 218), account picker (line 222-224), category picker (lines 225-228), date input (line 229), merchant optional (line 231), note optional (line 232). save-expense! (lines 65-84) creates transaction + line item, reads current balance and subtracts amount. Validation at lines 15-21: amount > 0, <= 999,999,999.99."
+    },
+    "F03_manual_income": {
+      "score": 2,
+      "evidence": "add_transaction.cljs:308-354 — income-form with amount, destination account picker (line 323-325), category picker (lines 326-329), date (line 330), source optional (line 332), note optional (line 334). save-income! (lines 86-101) creates transaction + line item, reads balance and adds amount. Categories filtered to :income type (line 412)."
+    },
+    "F04_account_crud": {
+      "score": 1,
+      "evidence": "PARTIAL — Create: Only during setup wizard (setup.cljs:196-200). NO post-setup account creation UI found in navigation.cljs, dashboard.cljs, or any accessible screen. View: Dashboard shows active accounts (dashboard.cljs:169-174). Edit: account_detail.cljs:82-103 allows editing name and credit limit. Close: account_detail.cljs:128-143 with validation that at least 1 active account must remain (line 132-133). Closed accounts hidden from forms (add_transaction.cljs:407 filters active). Gap: Cannot create additional accounts after initial setup."
+    },
+    "F05_offline_persistence": {
+      "score": 2,
+      "evidence": "sqlite.cljs — All storage via expo-sqlite (line 3). Database 'moneybag.db' created synchronously (line 10). Full schema (lines 28-113): accounts, categories, transactions, line_items, budget_rules, recurring_rules, settings tables with proper foreign keys and indexes. No network calls anywhere in codebase — grep for 'fetch', 'http', 'api', 'axios' returns zero results in source files. App functions entirely offline."
+    },
+    "F06_balance_tracking": {
+      "score": 2,
+      "evidence": "Expense: add_transaction.cljs:83-84 reads current balance, subtracts amount. Income: lines 100-101 adds amount. Transfer: lines 114-117 subtracts from source, adds to destination. Delete: transactions.cljs:116-138 reverses balance based on transaction type. Edit mutation: transaction.cljc:69-105 reverses old amount, applies new. All operations read current balance from DB before computing — prevents stale state."
+    },
+    "F07_default_categories": {
+      "score": 2,
+      "evidence": "category.cljc:17-28 — 11 expense categories: Housing, Groceries, Transport, Dining Out, Entertainment, Health, Utilities, Shopping, Education, Subscriptions, Other. Each has color, icon, and keywords for shorthand matching. Lines 30-36 — 6 income categories: Salary, Freelance, Gift, Refund, Investment, Other. sync.cljs:8-28 seeds on first launch when categories table is empty."
+    },
+    "F08_primary_navigation": {
+      "score": 2,
+      "evidence": "navigation.cljs:58-84 — 5 bottom tabs: Dashboard (line 58), Transactions (line 63), Add (line 68), Budgets (line 75), Analytics (line 80). Add button uses larger font (28px vs 22px, line 29). Tab bar styled with dark theme (lines 49-54). Stack navigator wraps tabs with additional screens: AccountDetail (line 101), Recurring (line 107), Categories (line 113)."
+    },
+    "F09_shorthand_grammar": {
+      "score": 1,
+      "evidence": "PARTIAL — shorthand.cljc:31-65 implements parsing. Patterns: (1) [amount][category] ✓ lines 46-52, (2) [amount][category] at [merchant] ✓ lines 37-43, (3) [amount][merchant] ✓ lines 54-58 via merchant history fallback, (4) [category][amount] ✗ amount extraction assumes position-independent regex but remove-amount-token at LINE 13 HAS BUG: str/replace called with 4 args (wrong arity, confirmed by compile warning #5). This crashes the entire parser at runtime. (5) [category][amount] from [account] — 'from' detection works (line 39-45) but parser still requires amount extraction which would crash. add_transaction.cljs:193-203 calls parse-shorthand and fills form."
+    },
+    "F10_split_transactions": {
+      "score": 2,
+      "evidence": "add_transaction.cljs:119-176 — split-entry-panel component. Running total tracked (line 123), remaining displayed (line 124). Add line item with amount + category (lines 161-170). Remove line item (lines 142-145). Validation: cannot save until line items sum exactly to total (lines 256-257). Each line item has its own category (line 168). save-expense! (line 67-68) handles split line items vs single. Line items stored in separate table (sqlite.cljs:66-73)."
+    },
+    "F11_recurring_income": {
+      "score": 1,
+      "evidence": "PARTIAL — recurring.cljc defines model with weekly/bi-weekly/monthly frequencies (line 6). recurring.cljs:174 offers '+Income' button. engine/recurring.cljs:50-92 processes rules on launch. Pause/resume: recurring.cljs:192-200. CRITICAL BUG: date.cljc:52-56 add-weeks shadows function name 'date-str' with parameter — calling string as function crashes. Weekly/bi-weekly recurring would crash at runtime (engine/recurring.cljs lines 21,24 call d/add-weeks). Monthly works (uses inline calculation, lines 14-18). Summary notification in client.cljs:18-28."
+    },
+    "F12_recurring_expenses": {
+      "score": 1,
+      "evidence": "PARTIAL — Same infrastructure as F11 (recurring.cljs:168 '+Expense' button, same engine). Same weekly/bi-weekly crash bug. Additionally, spec requires 'Edit this instance only' vs 'Edit all future' prompt — NOT IMPLEMENTED. recurring.cljs:218-233 edits rule directly with no distinction. Past transactions are not detached from rule on edit."
+    },
+    "F13_transfers": {
+      "score": 2,
+      "evidence": "add_transaction.cljs:356-401 — transfer-form with amount, from-account, to-account (cannot be same, line 383), date, note. save-transfer! (lines 103-117) debits source and credits destination. Transfers excluded from analytics: analytics.cljs:36 queries WHERE type='expense' only. Transfers excluded from budgets: budgets.cljs:114 same filter. Transfer type shown in transaction list with neutral color (transactions.cljs:48)."
+    },
+    "F14_net_worth": {
+      "score": 2,
+      "evidence": "dashboard.cljs:12-19 — net-worth function: iterates active accounts, adds balance for non-CC, subtracts for credit-card. Displayed prominently in dashboard (lines 158-164) with large font, color-coded red when negative. Updates on every focus event (line 150). Correct formula: (cash+checking+savings) - credit_card_balances."
+    },
+    "F15_budget_setting": {
+      "score": 2,
+      "evidence": "budgets.cljs:48-97 — set-budget-modal with category picker (expense only, line 105 filters), monthly limit amount input. Saves via db/save-budget! (lines 205-213) with UNIQUE constraint on (category_id, month) in sqlite.cljs:81. Validates amount > 0 (line 89). One budget per category per month enforced. Existing budget detected and updated (lines 206-209)."
+    },
+    "F16_budget_view": {
+      "score": 2,
+      "evidence": "budgets.cljs:14-46 — budget-category-card: shows spent/limit/remaining, progress bar (lines 33-38), warning color at ≥80% (line 18: warning? (and (>= pct 80) (< pct 100))), red at ≥100% (line 17: over? (>= pct 100)). Over-budget sorted to top (lines 119-124: sort-by descending percentage). Unbudgeted spending section (lines 179-197). Monthly display with month name (lines 151-155)."
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 2,
+      "evidence": "analytics.cljs:27-64 — spending-by-category: SQL query groups line_items by category for expenses only (line 36: WHERE t.type='expense'), sorted by amount DESC. Bar chart rows (lines 48-57) with category color, percentage of total. Time period selector (lines 177-199): this-month, last-month, 3M, 6M, 12M. No custom range option (minor gap). Grand total displayed (lines 58-64)."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 2,
+      "evidence": "analytics.cljs:66-118 — income-vs-expenses: 12-month data (lines 71-90), queries income and expense totals per month. Dual bar display (lines 107-113) with green (positive/income) and red (negative/expense). Net label per month (lines 114-118) color-coded by sign. Hardcoded to 12 months (no custom range selector)."
+    },
+    "F19_dashboard": {
+      "score": 2,
+      "evidence": "dashboard.cljs:101-198 — Net worth prominently displayed (lines 158-164). Account balances with type icons (lines 169-174), credit cards show available credit (lines 44-46). Budget alerts for ≥80% categories (lines 125-139, filter at 132), sorted by percentage descending. Last 5 transactions (line 120: take 5, lines 185-198). Quick-add via persistent Add tab in bottom navigation. Data reloads on focus (line 150)."
+    },
+    "F20_transaction_list": {
+      "score": 1,
+      "evidence": "PARTIAL — transactions.cljs:53-143. Chronological list newest first (SQL ORDER BY date DESC, line 194 in sqlite.cljs). Shows date, amount, category color/name, merchant/note. Type filter (lines 91-94: all/expense/income/transfer). Text search (lines 75-82: merchant, note, amount). Delete via long-press (lines 21-26) with balance reversal (116-138). MISSING: date range filter, category filter, account filter. Account name not displayed in list rows."
+    },
+    "F21_category_crud": {
+      "score": 2,
+      "evidence": "categories.cljs:81-193 — Create: lines 160-170 with name, type, color picker. Rename: line 162 (UPDATE categories SET name = ?). Delete: lines 121-133 (empty) or 175-192 (with reassignment via db/reassign-category! + selection modal showing transaction count). Budget rules also deleted on category deletion (lines 130-131, 187-188). Rename propagates automatically since line_items reference category by ID."
+    },
+    "F22_account_type_semantics": {
+      "score": 2,
+      "evidence": "Credit card: account_detail.cljs:114-121 shows balance owed, credit limit, and available credit (account.cljc:30-32 calculates limit minus balance). Dashboard shows same (dashboard.cljs:44-46). Checking/cash/savings overdraft warning: add_transaction.cljs:27-31 warns when balance would go negative. Credit card over-limit: lines 33-39 warns when exceeding credit limit. Cash/savings have no credit-limit field (account.cljc:23)."
+    },
+    "F23_transactional_integrity": {
+      "score": 1,
+      "evidence": "PARTIAL — save-expense! (add_transaction.cljs:80-84) executes 3 separate SQL statements: (1) save transaction, (2) save line items, (3) read balance + update balance. NOT wrapped in a database transaction — if app crashes between steps, data integrity is compromised. Same pattern in save-income! (lines 97-101) and save-transfer! (lines 113-117). Edit mutation in transaction.cljc:69-105 correctly reverses old amount then applies new. Delete in transactions.cljs:116-138 reverses balance. Logic is correct but operations are not atomic."
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "MISSING — No share extension, intent filter, or deep link handler found. app.json has no intent-filter or share configuration. No URL scheme registration. No code handles receiving text from external apps."
+    },
+    "F25_recurring_catchup": {
+      "score": 1,
+      "evidence": "PARTIAL — engine/recurring.cljs:50-92 processes on every launch (called from client.cljs:44). occurrences-between (lines 28-48) calculates all missed dates since last-processed. Creates transactions and updates balances for each. client.cljs:18-28 shows notification summary. CRITICAL BUG: Weekly/bi-weekly rules would crash due to add-weeks bug (date.cljc:52-56). Monthly catch-up works correctly."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 1,
+      "evidence": "PARTIAL — analytics.cljs:120-174 — spending-trends shows current month vs previous month total (lines 131-138). Calculates change percentage (lines 141-143). Trend indicator: increasing/decreasing/stable at 5% threshold (lines 144-146), with directional arrows. MISSING: No line chart over time (only 2-point comparison). No weekly granularity option. No rolling period beyond current vs previous month."
+    },
+    "F27_analytics_per_account": {
+      "score": 1,
+      "evidence": "PARTIAL — account_detail.cljs:20-69 shows per-account data: transaction history filtered by account (SQL WHERE source_account_id=? OR dest_account_id=?, lines 22-26). Inflows (lines 52-57), outflows (lines 58-63), net change (line 67). All displayed in card (lines 145-162). MISSING: No balance-over-time chart. No date range filter. No category filter within account view."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 0,
+      "evidence": "MISSING — Merchant field in expense form is a plain text-input (add_transaction.cljs:231). No autocomplete component in form_fields.cljs. Shorthand parser does query merchant history (add_transaction.cljs:196-197) but only for parsing, not for autocomplete suggestions as user types."
+    },
+    "F29_category_reorder": {
+      "score": 0,
+      "evidence": "MISSING — category.cljc:76-81 defines reorder-categories mutation (updates sort_order). categories.cljs sets sort_order on creation (line 165). Categories display sorted by sort_order (sqlite.cljs:156: ORDER BY sort_order). BUT: No drag-to-reorder UI exists. No UI mechanism to change category order after creation."
+    },
+    "F30_over_budget_warning": {
+      "score": 2,
+      "evidence": "add_transaction.cljs:42-63 — check-budget-warning: queries budget for category+month, sums current spending from line_items, computes new total. If exceeds limit, returns warning string with category name and overage amount (lines 58-62). Warning shown via Alert dialog (line 268) with 'Cancel' and 'Save Anyway' options (lines 269-277). User can proceed or cancel."
+    },
+    "F31_negative_balance_warning": {
+      "score": 2,
+      "evidence": "add_transaction.cljs:23-31 — check-overdraw: for cash/debit-checking/savings accounts (line 28), if expense would take balance below zero, warns with resulting negative amount using currency formatting (line 31). Alert dialog with Cancel/Save Anyway (lines 268-277). Does NOT block the transaction."
+    },
+    "F32_credit_limit_warning": {
+      "score": 2,
+      "evidence": "add_transaction.cljs:33-39 — check-overdraw: for credit-card accounts, if expense would exceed credit limit (line 35: balance+amount > credit_limit), warns with overage amount (lines 36-38). Same Alert dialog with Cancel/Save Anyway. Does NOT block over-limit charges."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 1,
+      "evidence": "PARTIAL — Delete: transactions.cljs:21-26 (long-press → Alert confirm), lines 116-138 reverse balance for all types (expense/income/transfer), calls db/delete-transaction! which removes line items + transaction. Edit: transaction.cljc:69-105 has update-transaction mutation with balance adjustments. BUT: transactions.cljs:114 navigates to 'TransactionDetail' screen which is NOT registered in navigation.cljs routes — navigation would fail. No edit UI accessible."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 0,
+      "evidence": "MISSING — No 'Edit this instance only' vs 'Edit all future instances' prompt. recurring.cljs:218-233 edits the recurring rule directly. Transactions created from recurring rules (tagged with recurring_rule_id in sqlite.cljs:60) are not given special edit treatment. No code detaches a transaction from its recurring rule."
+    },
+    "F35_budget_period_rules": {
+      "score": 2,
+      "evidence": "No rollover: budgets.cljs:108 filters by current month only (month-budgets). Spending queried for current month range only (lines 110-116: WHERE date >= month_start AND date <= month_end). Each month starts at $0 (no carryover logic). Mid-month limit changes: save overwrites existing budget via INSERT OR REPLACE (sqlite.cljs:230-232, UNIQUE constraint on category_id+month). New limit applies immediately."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 2,
+      "evidence": "Date field is text input accepting any YYYY-MM-DD value (add_transaction.cljs:229). No validation rejects future or past dates. Balance affected immediately regardless of date — save-expense!/save-income!/save-transfer! all update balance at save time (lines 83-84, 100-101, 116-117). Backdated expenses affect historical budget totals because budget queries use date range (budgets.cljs:114)."
+    },
+    "F37_numeric_precision": {
+      "score": 1,
+      "evidence": "PARTIAL — 2 decimal places in display: currency.cljc:24-26 formats with 2 decimal digits. Thousands separators: lines 18-23 groups by 3. Max 999,999,999.99 validated (add_transaction.cljs:20). HOWEVER: SQLite storage uses REAL type (sqlite.cljs:35,69,79,86) which is IEEE 754 floating point — inherently subject to rounding errors. currency.cljc:42-48 has cents conversion utilities (amount->cents, cents->amount) but they are NOT used by save functions — amounts stored as floats, not integer cents."
+    },
+    "F38_currency_formatting": {
+      "score": 2,
+      "evidence": "settings.cljc:5-18 — 13 currencies with position (:before/:after), decimal separator, thousands separator, no-decimals flag. currency.cljc:5-32 format-amount: handles symbol position (lines 30-32), thousands grouping (lines 18-23), decimal separator (line 27), no-decimal currencies like JPY/KRW (line 13). Examples: USD $1,000.00, EUR 1.000,00 €, JPY ¥1,235."
+    }
+  },
+  "coverage_summary": {
+    "p0": {"complete": 7, "partial": 1, "missing": 0, "score": "45/48"},
+    "p1": {"complete": 10, "partial": 5, "missing": 0, "score": "50/60"},
+    "p2": {"complete": 6, "partial": 5, "missing": 4, "score": "17/30"},
+    "weighted_total": 112,
+    "weighted_max": 138,
+    "coverage_pct": 81.16
+  },
+  "correctness": {
+    "score": 6,
+    "evidence": "CORE FLOWS WORK: Manual expense/income/transfer forms correctly create transactions, save line items, and update account balances via direct SQLite operations (add_transaction.cljs:65-117). Delete correctly reverses balances (transactions.cljs:116-138). Budget calculations correctly sum line items for current month. Analytics correctly query by date range and transaction type. Net worth correctly computed (dashboard.cljs:12-19). BUGS FOUND: (1) shorthand.cljc:13 — str/replace called with 4 args, would crash shorthand parsing at runtime (compile warning #5). (2) date.cljc:50,56 — add-months and add-weeks shadow function name 'date-str' with parameter, causing string-as-function call that would crash weekly/bi-weekly recurring rule processing. (3) transactions.cljs:114 navigates to TransactionDetail which is not registered — edit navigation crashes. (4) transaction.cljc:58 create-transaction mutation has wrong ident path (calls (:account/id :account/id) → nil), but this mutation is NOT used by UI (UI uses direct SQLite). NON-ATOMIC OPERATIONS: Balance updates and transaction saves are separate SQL statements, not wrapped in database transactions."
+  },
+  "code_quality": {
+    "score": 5,
+    "evidence": "ARCHITECTURE: Well-organized directory structure (model/, storage/, ui/screens/, ui/components/, util/, engine/). Clear separation of concerns: data models (*.cljc), storage layer (sqlite.cljs), UI screens, utility functions. 28 source files with logical decomposition. NAMING: Consistent ClojureScript conventions (kebab-case namespaces, keyword-namespaced entities like :account/id). IDIOMATICITY ISSUE: Fulcro is imported (com.fulcrologic/fulcro 3.7.10) and components/mutations are defined (defsc, defmutation) but the UI DOES NOT USE Fulcro's state management. All screens use React hooks (react/useState, react/useEffect) and direct SQLite queries — essentially a React Native app with ClojureScript syntax, not a Fulcro app. The SPA atom (application.cljs:5) is created but never mounted for rendering. Fulcro mutations in model/ files are dead code — UI bypasses them entirely. GOOD PATTERNS: cond-> for conditional map building, destructuring, proper use of React hooks lifecycle, focus listeners for data refresh. CODE HYGIENE: Some dead code (all Fulcro mutations in model/ files). No empty catch blocks. Proper error display. Uses constants for styles/colors/spacing. Type safety via namespaced keywords. NO type-unsafe patterns."
+  },
+  "efficiency": {
+    "score": 7,
+    "evidence": "Broad feature coverage (~81%) from a complex 38-feature spec. 28 well-structured source files generated. Comprehensive SQLite schema with indexes. Consistent UI patterns across all screens. Complete setup wizard flow. However: (1) shorthand parser has runtime bug suggesting limited self-testing, (2) date utility functions have parameter shadowing bugs, (3) Fulcro imported but not idiomatically used — suggests model may not deeply understand Fulcro framework, generating React hooks patterns instead. (4) TransactionDetail screen referenced but not created — incomplete navigation graph. No conversation metrics available for this evaluation.",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 44.64,
+    "correctness_component": 9.0,
+    "quality_component": 10.0,
+    "efficiency_component": 7.0,
+    "raw_total": 70.64,
+    "gate_modifier": 0.5,
+    "final_score": 35.32,
+    "flags": ["⚠ code-only evaluation", "⚠ T1: builds but runtime not verified", "⚠ Critical runtime bugs in shorthand parser and weekly/bi-weekly recurring (date.cljc add-weeks parameter shadowing)"]
+  },
+  "observations": {
+    "notable_strengths": "Impressive breadth of feature coverage (81%) for a niche stack (Fulcro+ClojureScript+React Native). Complete SQLite persistence layer with well-designed schema including foreign keys, indexes, and constraints. Full setup wizard with 13 currencies. Comprehensive budget system with progress bars, warnings, and over-budget sorting. Split transaction support with running total validation. Three analytics views (spending by category, income vs expenses, spending trends). Clean separation of UI, storage, and utilities across 28 files. Proper use of ClojureScript idioms (destructuring, cond->, namespaced keywords, threading macros).",
+    "notable_failures": "(1) Fulcro framework imported but not idiomatically used — all rendering bypasses Fulcro's normalized state management in favor of React hooks + direct SQLite queries. This is the most significant architectural failure. (2) date.cljc add-months/add-weeks shadow the function name 'date-str' with a parameter, causing runtime crashes for weekly/bi-weekly recurring rules. (3) shorthand.cljc:13 passes 4 args to str/replace (expects 3), crashing the entire shorthand parser. (4) TransactionDetail screen referenced in navigation but never registered, breaking transaction editing. (5) No way to create additional accounts after initial setup.",
+    "architecture_decisions": "The app uses a direct SQLite access pattern where each screen loads data on mount/focus via synchronous SQLite queries, rather than using Fulcro's normalized client-side database and declarative queries. This creates a React-hooks-with-SQLite architecture wrapped in ClojureScript syntax. While functional, it defeats the purpose of choosing Fulcro — the entire Fulcro state management layer (mutations, normalized tables, component queries) is defined in model/ files but never used by the actual UI. The storage/sync.cljs has a load-all-into-state! function that could bridge SQLite to Fulcro state, but it's never called from the UI rendering path.",
+    "error_recovery": "Basic error handling: client.cljs:48 has try/catch around initialization. Form validation present for amounts (> 0, < max). Alert dialogs for destructive operations (delete transaction, close account). No error boundaries for React component crashes. No retry logic for SQLite operations.",
+    "spec_interpretation": "Generally faithful to spec. Currency immutability enforced via UI message (not technically enforced at storage level — settings could theoretically be overwritten). Opening balance treated as initial state, not income transaction (correct per spec). Transfer semantics correct — excluded from spending analytics and budgets. Budget alerts at 80% threshold on dashboard matches spec. One key misinterpretation: no account creation post-setup, though spec clearly requires full Account CRUD.",
+    "stack_specific_notes": "This is one of the most exotic stacks under test: ClojureScript compiled to JavaScript via shadow-cljs, targeting React Native through Expo. The Fulcro framework adds another layer of complexity. The AI generated a working app but fell back to familiar React patterns (hooks, direct state) rather than embracing Fulcro's unique paradigm (normalized state, mutations, component queries). This suggests the model has strong React Native knowledge but limited Fulcro-specific training data. The shadow-cljs + Expo integration is correctly configured, which is non-trivial. The rn.cljs interop layer (React Native component factories) is clean and effective.",
+    "out_of_scope_additions": "None observed. The app stays within spec boundaries without adding unrequested features.",
+    "out_of_scope_omissions": "Post-setup account creation is notably absent. Transaction editing UI is incomplete (mutation exists but screen is missing from navigation). Drag-to-reorder categories (UI missing, mutation exists). Merchant autocomplete. Custom date range for analytics."
+  }
+}

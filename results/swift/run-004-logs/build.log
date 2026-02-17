@@ -1,0 +1,747 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project MoneyManager.xcodeproj -scheme MoneyManager -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath /tmp/MoneyManager-DD build
+
+2026-02-16 18:23:53.196 xcodebuild[54458:2212655] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'MoneyManager' in project 'MoneyManager' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk /tmp/MoneyManager-DD/SDKStatCaches.noindex/iphonesimulator26.2-23C53-7d00a8b37fbd7999ea79df8ebc024bf0.sdkstatcache
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -o /tmp/MoneyManager-DD/SDKStatCaches.noindex/iphonesimulator26.2-23C53-7d00a8b37fbd7999ea79df8ebc024bf0.sdkstatcache
+
+CreateBuildDirectory /tmp/MoneyManager-DD/Build/Intermediates.noindex
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager.xcodeproj
+    builtin-create-build-directory /tmp/MoneyManager-DD/Build/Intermediates.noindex
+
+CreateBuildDirectory /tmp/MoneyManager-DD/Build/Products
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager.xcodeproj
+    builtin-create-build-directory /tmp/MoneyManager-DD/Build/Products
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager-94647f34fe235048125041873d486d3a-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager.xcodeproj
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager-94647f34fe235048125041873d486d3a-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /tmp/MoneyManager-DD/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager.xcodeproj
+    builtin-create-build-directory /tmp/MoneyManager-DD/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/MoneyManager-DD/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager.xcodeproj
+    builtin-create-build-directory /tmp/MoneyManager-DD/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/MoneyManager-DD/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager.xcodeproj
+    builtin-create-build-directory /tmp/MoneyManager-DD/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+CreateBuildDirectory /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager.xcodeproj
+    builtin-create-build-directory /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/empty-MoneyManager.plist (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/empty-MoneyManager.plist
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager_const_extract_protocols.json (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.SwiftFileList (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.SwiftFileList
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.SwiftConstValuesFileList (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager-OutputFileMap.json (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.LinkFileList (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.LinkFileList
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager_const_extract_protocols.json (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.SwiftFileList (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.SwiftFileList
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.SwiftConstValuesFileList (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.LinkFileList (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.LinkFileList
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager-OutputFileMap.json (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.hmap (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.hmap
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.DependencyStaticMetadataFileList (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.DependencyMetadataFileList (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-project-headers.hmap (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-own-target-headers.hmap (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-generated-files.hmap (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-all-target-headers.hmap (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-all-non-framework-target-headers.hmap (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-DebugDylibPath-normal-x86_64.txt (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-DebugDylibPath-normal-x86_64.txt
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-DebugDylibPath-normal-arm64.txt (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-DebugDylibInstallName-normal-x86_64.txt (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-DebugDylibInstallName-normal-x86_64.txt
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-DebugDylibInstallName-normal-arm64.txt (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources/Entitlements-Simulated.plist (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    write-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources/Entitlements-Simulated.plist
+
+MkDir /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    /bin/mkdir -p /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app
+
+ProcessProductPackaging "" /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.app-Simulated.xcent (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "8462WEET47.com.moneymanager.app";
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.app-Simulated.xcent
+
+ProcessProductPackagingDER /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.app-Simulated.xcent /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.app-Simulated.xcent.der (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    /usr/bin/derq query -f xml -i /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.app-Simulated.xcent -o /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.app-Simulated.xcent.der --raw
+
+Ld /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/Binary/__preview.dylib normal x86_64 (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -Os -L/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -F/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -install_name @rpath/MoneyManager.debug.dylib -dead_strip -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager_dependency_info.dat -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.app-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/Binary/__preview.dylib
+
+ProcessInfoPlistFile /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/Info.plist /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/empty-MoneyManager.plist (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-infoPlistUtility /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/empty-MoneyManager.plist -producttype com.apple.product-type.application -genpkginfo /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/Info.plist
+
+Ld /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/Binary/__preview.dylib normal arm64 (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -Os -L/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -F/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -install_name @rpath/MoneyManager.debug.dylib -dead_strip -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager_dependency_info.dat -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.app-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/Binary/__preview.dylib
+
+SwiftDriver MoneyManager normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MoneyManager -Onone -enforce-exclusivity\=checked @/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.SwiftFileList -DDEBUG -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /tmp/MoneyManager-DD/Index.noindex/DataStore -swift-version 5 -I /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -F /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64 -c -j11 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/MoneyManager-DD/SDKStatCaches.noindex/iphonesimulator26.2-23C53-7d00a8b37fbd7999ea79df8ebc024bf0.sdkstatcache -output-file-map /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -sdk-module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/MoneyManager-DD/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-generated-files.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-own-target-headers.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-project-headers.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources-normal/x86_64 -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources/x86_64 -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager-Swift.h -working-directory /Users/gabrielsarmiento/Projects/experimentation/full-native/swift -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver MoneyManager normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MoneyManager -Onone -enforce-exclusivity\=checked @/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.SwiftFileList -DDEBUG -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /tmp/MoneyManager-DD/Index.noindex/DataStore -swift-version 5 -I /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -F /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64 -c -j11 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/MoneyManager-DD/SDKStatCaches.noindex/iphonesimulator26.2-23C53-7d00a8b37fbd7999ea79df8ebc024bf0.sdkstatcache -output-file-map /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -sdk-module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/MoneyManager-DD/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-generated-files.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-own-target-headers.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-project-headers.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources-normal/arm64 -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources/arm64 -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager-Swift.h -working-directory /Users/gabrielsarmiento/Projects/experimentation/full-native/swift -experimental-emit-module-separately -disable-cmo
+
+CreateUniversalBinary /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/__preview.dylib normal arm64\ x86_64 (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/Binary/__preview.dylib /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/Binary/__preview.dylib -output /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/__preview.dylib
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ MoneyManager (in target 'MoneyManager' from project 'MoneyManager')
+
+EmitSwiftModule normal arm64 (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 Compiling\ AddAccountView.swift,\ AddRecurringRuleView.swift,\ RecurringRulesView.swift,\ AddBudgetView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AddAccountView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AddRecurringRuleView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/RecurringRulesView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Budgets/AddBudgetView.swift (in target 'MoneyManager' from project 'MoneyManager')
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AddAccountView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AddRecurringRuleView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/RecurringRulesView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Budgets/AddBudgetView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 Compiling\ MoneyManagerApp.swift,\ Account.swift,\ AppSettings.swift,\ BudgetRule.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/MoneyManagerApp.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/Account.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/AppSettings.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/BudgetRule.swift (in target 'MoneyManager' from project 'MoneyManager')
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/MoneyManagerApp.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/Account.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/AppSettings.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/BudgetRule.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 Compiling\ RootView.swift,\ SetupWizardView.swift,\ DashboardView.swift,\ TransactionRowView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/RootView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Setup/SetupWizardView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Dashboard/DashboardView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Components/TransactionRowView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/RootView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Setup/SetupWizardView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Dashboard/DashboardView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Components/TransactionRowView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 Compiling\ BudgetListView.swift,\ BudgetRowView.swift,\ AddCategoryView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Budgets/BudgetListView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Budgets/BudgetRowView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Categories/AddCategoryView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Budgets/BudgetListView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Budgets/BudgetRowView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Categories/AddCategoryView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 Compiling\ CategoryManagementView.swift,\ AccountBreakdownView.swift,\ AnalyticsView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Categories/CategoryManagementView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/AccountBreakdownView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/AnalyticsView.swift (in target 'MoneyManager' from project 'MoneyManager')
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Categories/CategoryManagementView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/AccountBreakdownView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/AnalyticsView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 Compiling\ IncomeFormView.swift,\ TransferFormView.swift,\ AccountDetailView.swift,\ AccountManagementView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/IncomeFormView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/TransferFormView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AccountDetailView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AccountManagementView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/IncomeFormView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/TransferFormView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AccountDetailView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AccountManagementView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 Compiling\ EditTransactionView.swift,\ TransactionListView.swift,\ AddTransactionView.swift,\ ExpenseFormView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Transactions/EditTransactionView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Transactions/TransactionListView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/AddTransactionView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/ExpenseFormView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Transactions/EditTransactionView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Transactions/TransactionListView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/AddTransactionView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/ExpenseFormView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 Compiling\ CurrencyHelper.swift,\ DateHelper.swift,\ ShorthandParser.swift,\ MainTabView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Utilities/CurrencyHelper.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Utilities/DateHelper.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Utilities/ShorthandParser.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/MainTabView.swift (in target 'MoneyManager' from project 'MoneyManager')
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Utilities/CurrencyHelper.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Utilities/DateHelper.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Utilities/ShorthandParser.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/MainTabView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 Compiling\ CategorySeeder.swift,\ RecurringService.swift,\ TransactionService.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Services/CategorySeeder.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Services/RecurringService.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Services/TransactionService.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Services/CategorySeeder.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Services/RecurringService.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Services/TransactionService.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 Compiling\ Category.swift,\ RecurringRule.swift,\ Transaction.swift,\ TransactionLineItem.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/Category.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/RecurringRule.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/Transaction.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/TransactionLineItem.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/Category.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/RecurringRule.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/Transaction.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/TransactionLineItem.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ MoneyManager (in target 'MoneyManager' from project 'MoneyManager')
+
+EmitSwiftModule normal x86_64 (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for MoneyManager (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftDriver\ Compilation\ Requirements MoneyManager normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MoneyManager -Onone -enforce-exclusivity\=checked @/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.SwiftFileList -DDEBUG -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /tmp/MoneyManager-DD/Index.noindex/DataStore -swift-version 5 -I /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -F /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64 -c -j11 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/MoneyManager-DD/SDKStatCaches.noindex/iphonesimulator26.2-23C53-7d00a8b37fbd7999ea79df8ebc024bf0.sdkstatcache -output-file-map /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -sdk-module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/MoneyManager-DD/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-generated-files.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-own-target-headers.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-project-headers.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources-normal/arm64 -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources/arm64 -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager-Swift.h -working-directory /Users/gabrielsarmiento/Projects/experimentation/full-native/swift -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Category.swift, RecurringRule.swift, Transaction.swift, TransactionLineItem.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal x86_64 Compiling\ IncomeVsExpenseView.swift,\ SpendingByCategoryView.swift,\ SpendingTrendsView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/IncomeVsExpenseView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/SpendingByCategoryView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/SpendingTrendsView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/IncomeVsExpenseView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/SpendingByCategoryView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/SpendingTrendsView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+Copy /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.swiftmodule (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.swiftmodule /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftDriverJobDiscovery normal arm64 Compiling CategorySeeder.swift, RecurringService.swift, TransactionService.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+Copy /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.swiftdoc (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.swiftdoc /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.abi.json (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.abi.json /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.swiftsourceinfo (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.swiftsourceinfo /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal x86_64 Compiling\ BudgetListView.swift,\ BudgetRowView.swift,\ AddCategoryView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Budgets/BudgetListView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Budgets/BudgetRowView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Categories/AddCategoryView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Budgets/BudgetListView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Budgets/BudgetRowView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Categories/AddCategoryView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 Compiling\ AddAccountView.swift,\ AddRecurringRuleView.swift,\ RecurringRulesView.swift,\ AddBudgetView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AddAccountView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AddRecurringRuleView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/RecurringRulesView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Budgets/AddBudgetView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AddAccountView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AddRecurringRuleView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/RecurringRulesView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Budgets/AddBudgetView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for MoneyManager (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftDriver\ Compilation\ Requirements MoneyManager normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MoneyManager -Onone -enforce-exclusivity\=checked @/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.SwiftFileList -DDEBUG -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /tmp/MoneyManager-DD/Index.noindex/DataStore -swift-version 5 -I /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -F /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64 -c -j11 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/MoneyManager-DD/SDKStatCaches.noindex/iphonesimulator26.2-23C53-7d00a8b37fbd7999ea79df8ebc024bf0.sdkstatcache -output-file-map /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -sdk-module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/MoneyManager-DD/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-generated-files.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-own-target-headers.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-project-headers.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources-normal/x86_64 -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources/x86_64 -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager-Swift.h -working-directory /Users/gabrielsarmiento/Projects/experimentation/full-native/swift -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling BudgetListView.swift, BudgetRowView.swift, AddCategoryView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal x86_64 Compiling\ CurrencyHelper.swift,\ DateHelper.swift,\ ShorthandParser.swift,\ MainTabView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Utilities/CurrencyHelper.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Utilities/DateHelper.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Utilities/ShorthandParser.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/MainTabView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Utilities/CurrencyHelper.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Utilities/DateHelper.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Utilities/ShorthandParser.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/MainTabView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling AddAccountView.swift, AddRecurringRuleView.swift, RecurringRulesView.swift, AddBudgetView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftMergeGeneratedHeaders /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources/MoneyManager-Swift.h /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager-Swift.h /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager-Swift.h (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-swiftHeaderTool -arch arm64 /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager-Swift.h -arch x86_64 /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager-Swift.h -o /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources/MoneyManager-Swift.h
+
+Copy /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.swiftmodule (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.swiftmodule /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.swiftdoc (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.swiftdoc /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/x86_64-apple-ios-simulator.abi.json /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.abi.json (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.abi.json /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.swiftsourceinfo (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.swiftsourceinfo /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal x86_64 Compiling\ Category.swift,\ RecurringRule.swift,\ Transaction.swift,\ TransactionLineItem.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/Category.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/RecurringRule.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/Transaction.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/TransactionLineItem.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/Category.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/RecurringRule.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/Transaction.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/TransactionLineItem.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 Compiling\ MoneyManagerApp.swift,\ Account.swift,\ AppSettings.swift,\ BudgetRule.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/MoneyManagerApp.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/Account.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/AppSettings.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/BudgetRule.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/MoneyManagerApp.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/Account.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/AppSettings.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Models/BudgetRule.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling IncomeVsExpenseView.swift, SpendingByCategoryView.swift, SpendingTrendsView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal x86_64 Compiling\ IncomeFormView.swift,\ TransferFormView.swift,\ AccountDetailView.swift,\ AccountManagementView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/IncomeFormView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/TransferFormView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AccountDetailView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AccountManagementView.swift (in target 'MoneyManager' from project 'MoneyManager')
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/IncomeFormView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/TransferFormView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AccountDetailView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Accounts/AccountManagementView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling EditTransactionView.swift, TransactionListView.swift, AddTransactionView.swift, ExpenseFormView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal x86_64 Compiling\ RootView.swift,\ SetupWizardView.swift,\ DashboardView.swift,\ TransactionRowView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/RootView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Setup/SetupWizardView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Dashboard/DashboardView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Components/TransactionRowView.swift (in target 'MoneyManager' from project 'MoneyManager')
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/RootView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Setup/SetupWizardView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Dashboard/DashboardView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Components/TransactionRowView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling CurrencyHelper.swift, DateHelper.swift, ShorthandParser.swift, MainTabView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal x86_64 Compiling\ CategoryManagementView.swift,\ AccountBreakdownView.swift,\ AnalyticsView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Categories/CategoryManagementView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/AccountBreakdownView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/AnalyticsView.swift (in target 'MoneyManager' from project 'MoneyManager')
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Categories/CategoryManagementView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/AccountBreakdownView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/AnalyticsView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling AddAccountView.swift, AddRecurringRuleView.swift, RecurringRulesView.swift, AddBudgetView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal x86_64 Compiling\ CategorySeeder.swift,\ RecurringService.swift,\ TransactionService.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Services/CategorySeeder.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Services/RecurringService.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Services/TransactionService.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Services/CategorySeeder.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Services/RecurringService.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Services/TransactionService.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling RootView.swift, SetupWizardView.swift, DashboardView.swift, TransactionRowView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal x86_64 Compiling\ EditTransactionView.swift,\ TransactionListView.swift,\ AddTransactionView.swift,\ ExpenseFormView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Transactions/EditTransactionView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Transactions/TransactionListView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/AddTransactionView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/ExpenseFormView.swift (in target 'MoneyManager' from project 'MoneyManager')
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Transactions/EditTransactionView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Transactions/TransactionListView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/AddTransactionView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal x86_64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Add/ExpenseFormView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling BudgetListView.swift, BudgetRowView.swift, AddCategoryView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal arm64 Compiling\ IncomeVsExpenseView.swift,\ SpendingByCategoryView.swift,\ SpendingTrendsView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/IncomeVsExpenseView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/SpendingByCategoryView.swift /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/SpendingTrendsView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/IncomeVsExpenseView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/SpendingByCategoryView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftCompile normal arm64 /Users/gabrielsarmiento/Projects/experimentation/full-native/swift/MoneyManager/Views/Analytics/SpendingTrendsView.swift (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling IncomeFormView.swift, TransferFormView.swift, AccountDetailView.swift, AccountManagementView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling MoneyManagerApp.swift, Account.swift, AppSettings.swift, BudgetRule.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftDriverJobDiscovery normal arm64 Compiling MoneyManagerApp.swift, Account.swift, AppSettings.swift, BudgetRule.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Category.swift, RecurringRule.swift, Transaction.swift, TransactionLineItem.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftDriverJobDiscovery normal arm64 Compiling CategoryManagementView.swift, AccountBreakdownView.swift, AnalyticsView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftDriverJobDiscovery normal arm64 Compiling CurrencyHelper.swift, DateHelper.swift, ShorthandParser.swift, MainTabView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling CategorySeeder.swift, RecurringService.swift, TransactionService.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling IncomeFormView.swift, TransferFormView.swift, AccountDetailView.swift, AccountManagementView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling RootView.swift, SetupWizardView.swift, DashboardView.swift, TransactionRowView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling CategoryManagementView.swift, AccountBreakdownView.swift, AnalyticsView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftDriverJobDiscovery normal arm64 Compiling IncomeVsExpenseView.swift, SpendingByCategoryView.swift, SpendingTrendsView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftDriver\ Compilation MoneyManager normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MoneyManager -Onone -enforce-exclusivity\=checked @/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.SwiftFileList -DDEBUG -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /tmp/MoneyManager-DD/Index.noindex/DataStore -swift-version 5 -I /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -F /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64 -c -j11 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/MoneyManager-DD/SDKStatCaches.noindex/iphonesimulator26.2-23C53-7d00a8b37fbd7999ea79df8ebc024bf0.sdkstatcache -output-file-map /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -sdk-module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/MoneyManager-DD/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-generated-files.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-own-target-headers.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-project-headers.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources-normal/arm64 -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources/arm64 -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager-Swift.h -working-directory /Users/gabrielsarmiento/Projects/experimentation/full-native/swift -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/Binary/MoneyManager.debug.dylib normal arm64 (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -Os -L/tmp/MoneyManager-DD/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -F/tmp/MoneyManager-DD/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -filelist /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.LinkFileList -install_name @rpath/MoneyManager.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager_lto.o -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.swiftmodule @/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/Binary/MoneyManager.debug.dylib
+
+ConstructStubExecutorLinkFileList /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-ExecutorLinkFileList-normal-arm64.txt (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    construct-stub-executor-link-file-list /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/Binary/MoneyManager.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'MoneyManager' from project 'MoneyManager')
+
+Ld /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/Binary/MoneyManager normal arm64 (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -Os -L/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -F/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.app-Simulated.xcent.der /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/Binary/MoneyManager.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/Binary/MoneyManager
+
+SwiftDriverJobDiscovery normal x86_64 Compiling EditTransactionView.swift, TransactionListView.swift, AddTransactionView.swift, ExpenseFormView.swift (in target 'MoneyManager' from project 'MoneyManager')
+
+SwiftDriver\ Compilation MoneyManager normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MoneyManager -Onone -enforce-exclusivity\=checked @/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.SwiftFileList -DDEBUG -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -Xfrontend -serialize-debugging-options -index-store-path /tmp/MoneyManager-DD/Index.noindex/DataStore -swift-version 5 -I /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -F /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64 -c -j11 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/MoneyManager-DD/SDKStatCaches.noindex/iphonesimulator26.2-23C53-7d00a8b37fbd7999ea79df8ebc024bf0.sdkstatcache -output-file-map /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -sdk-module-cache-path /tmp/MoneyManager-DD/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/MoneyManager-DD/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-generated-files.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-own-target-headers.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-project-headers.hmap -Xcc -I/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources-normal/x86_64 -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources/x86_64 -Xcc -I/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/DerivedSources -emit-objc-header -emit-objc-header-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager-Swift.h -working-directory /Users/gabrielsarmiento/Projects/experimentation/full-native/swift -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/Binary/MoneyManager.debug.dylib normal x86_64 (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -Os -L/tmp/MoneyManager-DD/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -F/tmp/MoneyManager-DD/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -filelist /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.LinkFileList -install_name @rpath/MoneyManager.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager_lto.o -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.swiftmodule @/tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/Binary/MoneyManager.debug.dylib
+
+CreateUniversalBinary /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/MoneyManager.debug.dylib normal arm64\ x86_64 (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/Binary/MoneyManager.debug.dylib /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/Binary/MoneyManager.debug.dylib -output /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/MoneyManager.debug.dylib
+
+ConstructStubExecutorLinkFileList /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-ExecutorLinkFileList-normal-x86_64.txt (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    construct-stub-executor-link-file-list /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/Binary/MoneyManager.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'MoneyManager' from project 'MoneyManager')
+
+Ld /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/Binary/MoneyManager normal x86_64 (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios17.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -Os -L/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -F/tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -rdynamic -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager-ExecutorLinkFileList-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.app-Simulated.xcent.der /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/Binary/MoneyManager.debug.dylib -Xlinker -no_adhoc_codesign -o /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/Binary/MoneyManager
+
+CreateUniversalBinary /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/MoneyManager normal arm64\ x86_64 (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/Binary/MoneyManager /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/Binary/MoneyManager -output /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/MoneyManager
+
+CopySwiftLibs /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/MoneyManager.debug.dylib --scan-folder /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/Frameworks --scan-folder /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/PlugIns --scan-folder /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/SystemExtensions --scan-folder /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+ExtractAppIntentsMetadata (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name MoneyManager --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C52 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.moneymanager.app --output /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app --target-triple arm64-apple-ios17.0-simulator --target-triple x86_64-apple-ios17.0-simulator --binary-file /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/MoneyManager --dependency-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager_dependency_info.dat --dependency-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager_dependency_info.dat --stringsdata-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.SwiftFileList --source-file-list /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.SwiftFileList --metadata-file-list /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.DependencyMetadataFileList --static-metadata-file-list /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/arm64/MoneyManager.SwiftConstValuesFileList --swift-const-vals-list /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/Objects-normal/x86_64/MoneyManager.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-02-16 18:26:51.319 appintentsmetadataprocessor[56061:2226954] Starting appintentsmetadataprocessor export
+2026-02-16 18:26:51.334 appintentsmetadataprocessor[56061:2226954] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/Info.plist --temp-dir-path /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/ssu --bundle-id com.moneymanager.app --product-path /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app --extracted-metadata-path /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/Metadata.appintents --metadata-file-list /tmp/MoneyManager-DD/Build/Intermediates.noindex/MoneyManager.build/Debug-iphonesimulator/MoneyManager.build/MoneyManager.DependencyMetadataFileList --archive-ssu-assets
+2026-02-16 18:26:51.439 appintentsnltrainingprocessor[56065:2226995] Parsing options for appintentsnltrainingprocessor
+2026-02-16 18:26:51.440 appintentsnltrainingprocessor[56065:2226995] No AppShortcuts found - Skipping.
+
+CodeSign /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/MoneyManager.debug.dylib (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/MoneyManager.debug.dylib
+
+CodeSign /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/__preview.dylib (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app/__preview.dylib
+
+CodeSign /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app
+
+RegisterExecutionPolicyException /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-RegisterExecutionPolicyException /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app
+
+Validate /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    builtin-validationUtility /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app (in target 'MoneyManager' from project 'MoneyManager')
+    cd /Users/gabrielsarmiento/Projects/experimentation/full-native/swift
+    /usr/bin/touch -c /tmp/MoneyManager-DD/Build/Products/Debug-iphonesimulator/MoneyManager.app
+
+** BUILD SUCCEEDED **
+

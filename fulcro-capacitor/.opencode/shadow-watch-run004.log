@@ -1,0 +1,20 @@
+shadow-cljs - config: /Users/gabrielsarmiento/Projects/experimentation/fulcro-capacitor/shadow-cljs.edn
+shadow-cljs - starting via "clojure"
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jboss.threads.JBossExecutors (file:/Users/gabrielsarmiento/.m2/repository/org/jboss/threads/jboss-threads/3.5.0.Final/jboss-threads-3.5.0.Final.jar)
+WARNING: Please consider reporting this to the maintainers of class org.jboss.threads.JBossExecutors
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.jna.Native in an unnamed module (file:/Users/gabrielsarmiento/.m2/repository/net/java/dev/jna/jna/5.12.1/jna-5.12.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+shadow-cljs - HTTP server available at http://localhost:8000
+shadow-cljs - server version: 2.28.20 running at http://localhost:9630
+shadow-cljs - nREPL server started on port 9001
+shadow-cljs - watching build :main
+[:main] Configuring build.
+[:main] Compiling ...
+WARNING: update-keys already refers to: #'clojure.core/update-keys in namespace: io.aviso.exception, being replaced by: #'io.aviso.exception/update-keys
+[:main] Build completed. (312 files, 30 compiled, 0 warnings, 18.51s)
+Worker shutdown.

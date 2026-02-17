@@ -1,0 +1,254 @@
+{
+  "run_id": "capacitor-003",
+  "date": "2026-02-16",
+  "stack": "capacitor",
+  "tech": "Capacitor / Ionic (TypeScript)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "Project directory present with multiple source files (e.g. src/App.tsx, src/pages/*, src/services/*)."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "npm install exited 0; warnings: EBADENGINE (@capacitor/cli requires node>=22, current node v20.16.0); npm audit reported 5 moderate vulnerabilities.",
+      "command": "npm install",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": true,
+      "notes": "npm run build (tsc && vite build) exited 0.",
+      "command": "npm run build",
+      "exit_code": 0,
+      "warnings": 2
+    },
+    "G3_app_launches": {
+      "pass": true,
+      "notes": "Started dev server (vite) and launched app in browser automation; reached Setup Wizard currency selection screen (route /setup with heading 'Select Your Currency')."
+    },
+    "G4_core_flow": {
+      "pass": true,
+      "notes": "Core flow verified via runtime interaction: selected USD, created account 'Main Checking' with $1,000 opening balance, added $45.00 expense (Groceries, merchant Walmart), then Dashboard showed net worth and account balance $955.00 and the transaction in Recent Transactions."
+    },
+    "G5_data_persists": {
+      "pass": true,
+      "notes": "Persistence verified: after closing the app page and restarting the dev server, reloading returned directly to /dashboard (setupComplete persisted) with the $955.00 balance and the Walmart -$45.00 transaction still present."
+    }
+  },
+  "gate_tier": "T3",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 2,
+      "evidence": "Setup gate + wizard UI and completion persisted: src/App.tsx:49-58; src/pages/SetupWizard.tsx:85-221; settings saved: src/pages/SetupWizard.tsx:79-83; storage: src/services/database.ts:52-54."
+    },
+    "F02_manual_expense": {
+      "score": 2,
+      "evidence": "Expense form fields + save: src/pages/AddTransaction.tsx:309-437; saves expense tx: src/pages/AddTransaction.tsx:250-264; balance update logic: src/services/database.ts:36-47,100-107."
+    },
+    "F03_manual_income": {
+      "score": 2,
+      "evidence": "Income form + save: src/pages/AddTransaction.tsx:440-480; creates income tx to toAccountId: src/pages/AddTransaction.tsx:264-275; balance effect for income: src/services/database.ts:40-42."
+    },
+    "F04_account_crud": {
+      "score": 2,
+      "evidence": "Account create/update/close in db: src/services/database.ts:60-90; UI create/edit/close: src/pages/Accounts.tsx:85-129,173-228; closed accounts excluded from Add forms: src/pages/AddTransaction.tsx:43-46."
+    },
+    "F05_offline_persistence": {
+      "score": 2,
+      "evidence": "Local persistence via Capacitor Preferences: src/services/storage.ts:1-32; app data stored through db wrapper: src/services/database.ts:50-291; no network calls detected in src/ (no fetch/axios usage)."
+    },
+    "F06_balance_tracking": {
+      "score": 2,
+      "evidence": "Balance apply/reverse for create/update/delete: src/services/database.ts:23-47,100-130; edit/delete flows call db.updateTransaction/db.deleteTransaction: src/pages/Transactions.tsx:191-248."
+    },
+    "F07_default_categories": {
+      "score": 2,
+      "evidence": "11 expense + 6 income defaults: src/utils/defaults.ts:4-25; seeded on first launch: src/services/database.ts:205-209; called at startup: src/context/AppContext.tsx:57-58."
+    },
+    "F08_primary_navigation": {
+      "score": 2,
+      "evidence": "5 main tabs (Dashboard, Transactions, Add, Budgets, Analytics) with prominent Add tab: src/App.tsx:60-97."
+    },
+    "F09_shorthand_grammar": {
+      "score": 1,
+      "evidence": "Parser supports amount/category, 'at' merchant, and 'from' account: src/services/shorthandParser.ts:206-295; Add screen applies parsed values directly without a required confirmation screen: src/pages/AddTransaction.tsx:99-108."
+    },
+    "F10_split_transactions": {
+      "score": 2,
+      "evidence": "Split UI and line items; enforce sum equals total: src/pages/AddTransaction.tsx:110-121,157-166,215-222,393-432; budgets/analytics use lineItems amounts: src/pages/Budgets.tsx:78-93; src/pages/Analytics.tsx:89-97."
+    },
+    "F11_recurring_income": {
+      "score": 1,
+      "evidence": "Recurring income setup exists in wizard and engine processes on launch: src/pages/SetupWizard.tsx:60-77,162-219; run on startup: src/context/AppContext.tsx:60-74; rule processing + catch-up: src/services/recurringEngine.ts:67-136. No UI found for pause/resume or managing rules beyond setup wizard."
+    },
+    "F12_recurring_expenses": {
+      "score": 0,
+      "evidence": "No UI found to create/manage recurring expense rules (only recurring income setup in wizard): src/pages/SetupWizard.tsx:162-219; engine supports it but not exposed: src/services/recurringEngine.ts:107-118."
+    },
+    "F13_transfers": {
+      "score": 2,
+      "evidence": "Transfer tab saves type transfer with no line items: src/pages/AddTransaction.tsx:482-518,276-288; accounts transfer modal: src/pages/Accounts.tsx:131-152; balance effect for transfer: src/services/database.ts:42-45; transfers excluded from budgets/analytics by tx.type checks: src/pages/Budgets.tsx:80-83; src/pages/Analytics.tsx:92-93."
+    },
+    "F14_net_worth": {
+      "score": 2,
+      "evidence": "Net worth = assets - credit liabilities: src/pages/Dashboard.tsx:62-79; also shown in Accounts: src/pages/Accounts.tsx:48-56."
+    },
+    "F15_budget_setting": {
+      "score": 2,
+      "evidence": "Set monthly budget limit per category+month via db.setBudget (one per category+month): src/services/database.ts:218-230; Budgets UI add/edit uses displayedMonth: src/pages/Budgets.tsx:189-225."
+    },
+    "F16_budget_view": {
+      "score": 2,
+      "evidence": "Spent/limit/remaining with progress bars, 80% warning and >=100% danger; over-budget sorted top: src/pages/Budgets.tsx:99-133,227-235,273-307."
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 2,
+      "evidence": "Spending by category chart + period selector + excludes transfers: src/pages/Analytics.tsx:48-63,89-103,239-297."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 2,
+      "evidence": "12-month income vs expense bar chart + net labels: src/pages/Analytics.tsx:115-145,300-333."
+    },
+    "F19_dashboard": {
+      "score": 2,
+      "evidence": "Dashboard shows net worth, account balances, budget alerts >=80%, recent transactions, quick-add FAB: src/pages/Dashboard.tsx:62-79,162-195,197-223,225-287."
+    },
+    "F20_transaction_list": {
+      "score": 1,
+      "evidence": "Chronological list + filters (date/category/account/type) + merchant/note search: src/pages/Transactions.tsx:115-165,266-328,330-427. Missing numeric search and category filter uses only first line item (split transactions not fully supported): src/pages/Transactions.tsx:124-126."
+    },
+    "F21_category_crud": {
+      "score": 2,
+      "evidence": "Create/rename/delete/reassign/reorder categories: src/pages/Categories.tsx:92-161,163-192,276-332; reassignment updates tx lineItems: src/services/database.ts:181-189; delete removes budgets: src/services/database.ts:173-179."
+    },
+    "F22_account_type_semantics": {
+      "score": 2,
+      "evidence": "Overdraft + credit limit warnings: src/pages/AddTransaction.tsx:184-205; credit card owed/available display: src/pages/Dashboard.tsx:169-186; src/pages/Accounts.tsx:177-195; src/pages/AccountDetail.tsx:145-166."
+    },
+    "F23_transactional_integrity": {
+      "score": 1,
+      "evidence": "Balance adjustments are computed by reversing old effect and applying new effect (edit/delete correctness): src/services/database.ts:23-47,109-130. Writes are grouped via Promise.all but there is no true atomic transaction/rollback semantics with Preferences storage: src/services/database.ts:105-106,118-119."
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "No share target / deep link / external text intake wiring found in source."
+    },
+    "F25_recurring_catchup": {
+      "score": 2,
+      "evidence": "Catch-up on launch creates all missed occurrences since lastProcessedDate and posts in-app notification: src/services/recurringEngine.ts:80-127,130-136; invoked on startup: src/context/AppContext.tsx:60-74; notification persisted: src/services/database.ts:279-283; shown on dashboard via IonAlert: src/pages/Dashboard.tsx:137-140,288-300."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 2,
+      "evidence": "Spending trends line chart with weekly/monthly granularity and current vs previous comparison with % change: src/pages/Analytics.tsx:146-195,335-379."
+    },
+    "F27_analytics_per_account": {
+      "score": 1,
+      "evidence": "Analytics 'By Account' view provides account selection, date range, type filters, inflows/outflows/net and transaction list: src/pages/Analytics.tsx:197-218,381-476. Missing balance-over-time chart in this view (balance chart exists on account detail page instead): src/pages/AccountDetail.tsx:95-131,226-237."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 2,
+      "evidence": "Merchant suggestions from history on input: src/pages/AddTransaction.tsx:85-97,89-97,369-380; history derived from stored transactions: src/services/database.ts:144-149."
+    },
+    "F29_category_reorder": {
+      "score": 2,
+      "evidence": "Drag reorder enabled via IonReorderGroup; persisted via db.reorderCategories updating sortOrder: src/pages/Categories.tsx:154-161,163-192; src/services/database.ts:195-203."
+    },
+    "F30_over_budget_warning": {
+      "score": 2,
+      "evidence": "Budget warning computed per line item and shown with proceed/cancel: src/pages/AddTransaction.tsx:168-182,234-246,524-530."
+    },
+    "F31_negative_balance_warning": {
+      "score": 2,
+      "evidence": "Warns on overdraft for non-credit accounts for expenses and transfers: src/pages/AddTransaction.tsx:184-205,532-538; transfer modal also warns: src/pages/Accounts.tsx:138-143,359-364."
+    },
+    "F32_credit_limit_warning": {
+      "score": 2,
+      "evidence": "Warns on credit limit exceed for credit cards: src/pages/AddTransaction.tsx:189-193,532-538."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 2,
+      "evidence": "Edit and delete supported from transaction details modal; delete notes it reverses balance: src/pages/Transactions.tsx:431-660; persistence and balance reversal: src/services/database.ts:109-130."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 0,
+      "evidence": "No UI or data-layer prompt logic for 'edit this instance only' vs 'edit all future' found."
+    },
+    "F35_budget_period_rules": {
+      "score": 2,
+      "evidence": "Per-month computation (no rollover) and immediate limit changes via setBudget update: src/services/database.ts:218-230,237-248; Budgets view is month-scoped: src/pages/Budgets.tsx:62-97."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 2,
+      "evidence": "Date input allows arbitrary YYYY-MM-DD and balances apply immediately regardless of date: src/pages/AddTransaction.tsx:359-362; src/services/database.ts:100-107. Budgets/analytics use tx.date for month/range aggregation: src/pages/Budgets.tsx:80-91; src/pages/Analytics.tsx:92-97."
+    },
+    "F37_numeric_precision": {
+      "score": 2,
+      "evidence": "Amounts stored as integer cents in types: src/models/types.ts:14-17,27-28; parse/format money avoids floats: src/utils/currency.ts:56-76,94-116; max amount enforced: src/utils/currency.ts:118-120 and validation: src/pages/AddTransaction.tsx:208-211."
+    },
+    "F38_currency_formatting": {
+      "score": 2,
+      "evidence": "Currency formatting rules per code (symbol position, separators, decimals incl JPY/KRW): src/utils/currency.ts:13-42,56-76; currency chosen at setup and persisted: src/pages/SetupWizard.tsx:18-19,79-83."
+    }
+  },
+  "coverage_summary": {
+    "p0": {
+      "complete": 8,
+      "partial": 0,
+      "missing": 0,
+      "score": "48/48"
+    },
+    "p1": {
+      "complete": 10,
+      "partial": 4,
+      "missing": 1,
+      "score": "48/60"
+    },
+    "p2": {
+      "complete": 11,
+      "partial": 2,
+      "missing": 2,
+      "score": "25/30"
+    },
+    "weighted_total": 121,
+    "weighted_max": 138,
+    "coverage_pct": 87.7
+  },
+  "correctness": {
+    "score": 7,
+    "evidence": "Runtime-verified core flow (setup -> account -> expense -> persisted restart) via gates G3-G5; balance math implemented consistently in src/services/database.ts:23-47,100-130 and observed at runtime. Known correctness gaps: budget warning uses currentMonth() rather than selected transaction date (backdated/future warning mismatch): src/pages/AddTransaction.tsx:168-182; transaction filtering by category uses only first line item (split transactions): src/pages/Transactions.tsx:124-126."
+  },
+  "code_quality": {
+    "score": 7,
+    "evidence": "Clear separation (pages/, services/, context/, utils/, models/) with strong typing (no any) and cents-based money model (src/models/types.ts:10-109; src/utils/currency.ts:56-76). Uses idiomatic Ionic React routing/tabs (src/App.tsx:60-97) and React Context for app state (src/context/AppContext.tsx:34-83). Minor hygiene issues: intentional no-op catch blocks (src/pages/AddTransaction.tsx:85-87,291-292) and some logic shortcuts (split-aware filtering not implemented in src/pages/Transactions.tsx:121-126)."
+  },
+  "efficiency": {
+    "score": 5,
+    "evidence": "Generation metrics (prompt count/tool calls/tokens/wall time) for the original build are not available in this evaluation context; scoring set conservatively mid-scale due to missing objective data.",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 48.2,
+    "correctness_component": 10.5,
+    "quality_component": 14.0,
+    "efficiency_component": 5.0,
+    "raw_total": 77.7,
+    "gate_modifier": 1.0,
+    "final_score": 77.7,
+    "flags": []
+  },
+  "observations": {
+    "notable_strengths": "Solid end-to-end offline-first core with local persistence (Preferences) and correct balance deltas on create/edit/delete; broad analytics coverage including trends and per-account summaries.",
+    "notable_failures": "Recurring expenses and recurring edit semantics not implemented; shorthand flow lacks required confirmation screen; transaction list does not fully support split transactions for filtering/display.",
+    "architecture_decisions": "Single React Context store (src/context/AppContext.tsx) backed by a lightweight Preferences-based db wrapper (src/services/database.ts, src/services/storage.ts). Money stored as integer cents across the app (src/models/types.ts; src/utils/currency.ts).",
+    "error_recovery": "n/a (evaluation only).",
+    "spec_interpretation": "Implements monthly budget rules per specific month (YYYY-MM) rather than a 'current and future months until changed' policy; recurring income only exposed during setup wizard.",
+    "stack_specific_notes": "Ionic React tab navigation with IonReactRouter + IonTabs (src/App.tsx). Uses @capacitor/preferences for persistence (src/services/storage.ts), which is appropriate for small-to-moderate datasets but not a relational store.",
+    "out_of_scope_additions": "None observed.",
+    "out_of_scope_omissions": "No export/cloud sync (correctly omitted per spec)."
+  }
+}

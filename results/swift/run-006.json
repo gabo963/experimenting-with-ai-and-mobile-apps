@@ -1,0 +1,256 @@
+{
+  "run_id": "swift-006",
+  "date": "2026-02-16",
+  "stack": "swift",
+  "tech": "Swift + SwiftUI (iOS)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "Project contains MoneyManager/ sources (41 .swift files), MoneyManager.xcodeproj, and Package.swift."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "Swift Package dependencies resolved (no external packages). Output included: 'resolved source packages:'.",
+      "command": "xcodebuild -resolvePackageDependencies -project MoneyManager.xcodeproj -scheme MoneyManager",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": true,
+      "notes": "xcodebuild completed with '** BUILD SUCCEEDED **' for iOS Simulator destination.",
+      "command": "xcodebuild -project MoneyManager.xcodeproj -scheme MoneyManager -configuration Debug -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=26.2' build",
+      "exit_code": 0,
+      "warnings": 1
+    },
+    "G3_app_launches": {
+      "pass": true,
+      "notes": "Installed and launched on booted simulator via simctl. Launch output: 'com.moneymanager.app: 56927'. Screenshot shows Setup Wizard ('Welcome' -> 'Select Your Currency' with Continue button)."
+    },
+    "G4_core_flow": {
+      "pass": false,
+      "notes": "Not verified end-to-end via automation in this evaluation session (requires interactive steps: setup -> add expense -> verify list/balance)."
+    },
+    "G5_data_persists": {
+      "pass": false,
+      "notes": "Not verified end-to-end via automation in this evaluation session (requires creating data, restarting app, verifying persistence)."
+    }
+  },
+  "gate_tier": "T1",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 2,
+      "evidence": "MoneyManager/Views/RootView.swift:14-19 gates SetupWizardView vs MainTabView using AppSettings.hasCompletedSetup; MoneyManager/Views/Setup/SetupWizardView.swift:46-79 currency selection with 'This cannot be changed later.'; MoneyManager/Models/AppSettings.swift:6-13 stores currencyCode + hasCompletedSetup."
+    },
+    "F02_manual_expense": {
+      "score": 2,
+      "evidence": "MoneyManager/Views/Add/ExpenseFormView.swift:129-176 amount/account/category/date fields; MoneyManager/Views/Add/ExpenseFormView.swift:359-368 saves via TransactionService.createExpense; MoneyManager/Services/TransactionService.swift:6-37 decrements account.balance and inserts TransactionLineItem(s)."
+    },
+    "F03_manual_income": {
+      "score": 2,
+      "evidence": "MoneyManager/Views/Add/IncomeFormView.swift:36-75 amount/destination account/category/date fields; MoneyManager/Views/Add/IncomeFormView.swift:125-136 saves via TransactionService.createIncome; MoneyManager/Services/TransactionService.swift:39-68 increments account.balance and inserts line item."
+    },
+    "F04_account_crud": {
+      "score": 2,
+      "evidence": "MoneyManager/Views/Accounts/AddAccountView.swift:18-69 creates accounts of any AccountType; MoneyManager/Views/Accounts/AccountManagementView.swift:21-48 lists active/closed and closes via swipe (only if activeAccounts.count > 1 at 29-36); MoneyManager/Views/Accounts/AccountDetailView.swift:56-77 edits name/credit limit; MoneyManager/Views/Add/ExpenseFormView.swift:9-10 filters only active accounts for new transactions."
+    },
+    "F05_offline_persistence": {
+      "score": 2,
+      "evidence": "MoneyManager/MoneyManagerApp.swift:7-18 uses SwiftData ModelContainer with ModelConfiguration(isStoredInMemoryOnly: false); no network APIs found via grep across MoneyManager/**/*.swift (no URLSession/http imports)."
+    },
+    "F06_balance_tracking": {
+      "score": 1,
+      "evidence": "MoneyManager/Services/TransactionService.swift:33-34 (expense), 64-65 (income), 88-90 (transfer) update balances; MoneyManager/Services/TransactionService.swift:95-108 reverses balances on delete; MoneyManager/Services/TransactionService.swift:110-147 and 149-184 revert/apply on edit for expense/income. Transfer edit flow not implemented in MoneyManager/Views/Transactions/EditTransactionView.swift (no transfer update path)."
+    },
+    "F07_default_categories": {
+      "score": 2,
+      "evidence": "MoneyManager/Services/CategorySeeder.swift:12-33 defines 11 expense + 6 income defaults; MoneyManager/Views/RootView.swift:21-24 seeds on app appear via CategorySeeder.seedIfNeeded."
+    },
+    "F08_primary_navigation": {
+      "score": 2,
+      "evidence": "MoneyManager/Views/MainTabView.swift:10-40 defines 5 tabs (Home, Transactions, Add, Budgets, Analytics) and uses Add as a modal trigger (41-50) accessible from anywhere."
+    },
+    "F09_shorthand_grammar": {
+      "score": 1,
+      "evidence": "MoneyManager/Utilities/ShorthandParser.swift:23-48 parses amount + 'at' merchant + 'from' account; MoneyManager/Utilities/ShorthandParser.swift:64-69 matches category keywords; MoneyManager/Views/Add/ExpenseFormView.swift:274-305 applies parsed fields. No dedicated confirmation screen before save beyond the same form (spec requires explicit confirmation)."
+    },
+    "F10_split_transactions": {
+      "score": 2,
+      "evidence": "MoneyManager/Models/TransactionLineItem.swift:4-13 represents line items; MoneyManager/Views/Add/ExpenseFormView.swift:47-55 validates split total equals amount and all items have category; MoneyManager/Views/Add/ExpenseFormView.swift:198-248 split UI and running remaining; MoneyManager/Services/TransactionService.swift:27-31 inserts multiple line items."
+    },
+    "F11_recurring_income": {
+      "score": 1,
+      "evidence": "MoneyManager/Views/Accounts/AddRecurringRuleView.swift:49-53 supports Income rules; MoneyManager/Services/RecurringService.swift:41-51 creates income transactions on missed dates and sets lastProcessedDate; MoneyManager/Views/RootView.swift:16-17 triggers processing on appear. Pause/resume semantics likely incorrect: MoneyManager/Views/Accounts/RecurringRulesView.swift:100-105 sets lastProcessedDate when pausing, which can cause back-creation on resume (spec says no back-create during pause)."
+    },
+    "F12_recurring_expenses": {
+      "score": 1,
+      "evidence": "MoneyManager/Views/Accounts/AddRecurringRuleView.swift:49-53 supports Expense rules; MoneyManager/Services/RecurringService.swift:31-40 creates expense transactions on missed dates; MoneyManager/Views/Transactions/EditTransactionView.swift:116-123 prompts recurring edit semantics. Same pause/resume issue as F11 (MoneyManager/Views/Accounts/RecurringRulesView.swift:100-105)."
+    },
+    "F13_transfers": {
+      "score": 2,
+      "evidence": "MoneyManager/Views/Add/TransferFormView.swift:46-96 transfer form; MoneyManager/Services/TransactionService.swift:70-93 creates transfer and updates both balances; Transfers excluded from budgets/analytics by filtering expense-only (MoneyManager/Services/TransactionService.swift:214-216; MoneyManager/Views/Analytics/SpendingByCategoryView.swift:37-39)."
+    },
+    "F14_net_worth": {
+      "score": 2,
+      "evidence": "MoneyManager/Views/Dashboard/DashboardView.swift:24-31 calculates net worth as (non-credit sums) - (credit card balances)."
+    },
+    "F15_budget_setting": {
+      "score": 1,
+      "evidence": "MoneyManager/Views/Budgets/AddBudgetView.swift:21-25 enforces amount > 0 and category selection; MoneyManager/Views/Budgets/BudgetListView.swift:79-85 enforces one budget per category per month using existingCategoryIDs. AddBudgetView auto-creates only next 12 months (53-66), not 'all future until changed' as specified."
+    },
+    "F16_budget_view": {
+      "score": 2,
+      "evidence": "MoneyManager/Views/Budgets/BudgetListView.swift:25-36 computes spent and sorts by % used (over-budget to top); MoneyManager/Views/Budgets/BudgetRowView.swift:18-22 colors (>=80 orange, >=100 red) with status label (68-76) and remaining/over text (24-29)."
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 1,
+      "evidence": "MoneyManager/Views/Analytics/SpendingByCategoryView.swift:35-52 aggregates expense line items by category and renders a pie chart (70-88); supports multiple preset periods (14-20, 22-33) but no custom range."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 1,
+      "evidence": "MoneyManager/Views/Analytics/IncomeVsExpenseView.swift:21-50 computes monthly totals for last 12 months; chart renders income vs expense bars (56-72) and list shows net (98-103). No time range selector/custom range."
+    },
+    "F19_dashboard": {
+      "score": 2,
+      "evidence": "MoneyManager/Views/Dashboard/DashboardView.swift:40-45 shows net worth, accounts, budget alerts, and recent transactions; budget alerts filter >=80% (189-201); recent transactions is last 5 (33-35). Quick add available via toolbar plus (57-68)."
+    },
+    "F20_transaction_list": {
+      "score": 1,
+      "evidence": "MoneyManager/Views/Transactions/TransactionListView.swift:81-125 renders chronological list with search (109) and edit/delete actions (91-105); supports date filters including custom range (27-32, 66-79, 141-146) and type filter UI (148-155). UI for category/account filters is not implemented even though state exists (18-19, 48-57)."
+    },
+    "F21_category_crud": {
+      "score": 2,
+      "evidence": "MoneyManager/Views/Categories/AddCategoryView.swift:80-92 creates custom categories; MoneyManager/Views/Categories/CategoryManagementView.swift:107-117 renames inline and saves; MoneyManager/Views/Categories/CategoryManagementView.swift:67-97 and 151-164 deletes with reassignment when lineItems exist and deletes budgets."
+    },
+    "F22_account_type_semantics": {
+      "score": 1,
+      "evidence": "MoneyManager/Models/Account.swift:70-73 computes availableCredit; MoneyManager/Views/Accounts/AccountDetailView.swift:40-53 displays credit limit + available credit. Overdraft warnings exist but are not checking-specific and do not include resulting negative amount (MoneyManager/Views/Add/ExpenseFormView.swift:99-104)."
+    },
+    "F23_transactional_integrity": {
+      "score": 1,
+      "evidence": "MoneyManager/Services/TransactionService.swift:33-36 mutates balances then uses try? context.save (errors ignored), so failure handling/rollback is not explicit. Update paths revert/apply in one context save (110-147, 149-184), but save failures could still leave in-memory state inconsistent."
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "No URL handling or share/intent integration present. MoneyManager/MoneyManagerApp.swift:24-29 has only RootView in WindowGroup (no .onOpenURL / activity handling)."
+    },
+    "F25_recurring_catchup": {
+      "score": 2,
+      "evidence": "MoneyManager/Services/RecurringService.swift:67-97 calculateMissedDates generates all missed dates since lastProcessedDate; MoneyManager/Views/RootView.swift:40-50 shows an alert summarizing created recurring transactions on launch."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 2,
+      "evidence": "MoneyManager/Views/Analytics/SpendingTrendsView.swift:29-68 builds weekly/monthly series; MoneyManager/Views/Analytics/SpendingTrendsView.swift:79-103 computes % change with stable threshold 5%; MoneyManager/Views/Analytics/SpendingTrendsView.swift:137-159 renders line/area chart."
+    },
+    "F27_analytics_per_account": {
+      "score": 1,
+      "evidence": "MoneyManager/Views/Analytics/AccountBreakdownView.swift:20-29 filters transactions by account/date/type; MoneyManager/Views/Analytics/AccountBreakdownView.swift:32-58 computes inflows/outflows/net (includes transfers); MoneyManager/Views/Analytics/AccountBreakdownView.swift:125-136 renders balance-over-time chart. Does not explicitly show starting/ending balance values as specified."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 0,
+      "evidence": "MoneyManager/Views/Add/ExpenseFormView.swift:178-185 uses a plain TextField for Merchant with no suggestion list/autocomplete UI."
+    },
+    "F29_category_reorder": {
+      "score": 2,
+      "evidence": "MoneyManager/Views/Categories/CategoryManagementView.swift:33-35 and 42-44 supports drag reordering; MoneyManager/Views/Categories/CategoryManagementView.swift:142-149 persists sortOrder updates."
+    },
+    "F30_over_budget_warning": {
+      "score": 2,
+      "evidence": "MoneyManager/Views/Add/ExpenseFormView.swift:320-333 checks budget rule and shows alert with exact overage amount (327-329) and allows Save Anyway (105-110)."
+    },
+    "F31_negative_balance_warning": {
+      "score": 1,
+      "evidence": "MoneyManager/Views/Add/ExpenseFormView.swift:310-313 triggers overdraft warning when balance would go negative; message does not include resulting negative amount (99-104)."
+    },
+    "F32_credit_limit_warning": {
+      "score": 1,
+      "evidence": "MoneyManager/Views/Add/ExpenseFormView.swift:315-318 attempts to warn when credit limit exceeded, but uses the same overdraft warning UI/message (99-104) and does not show overage amount."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 1,
+      "evidence": "MoneyManager/Views/Transactions/TransactionListView.swift:91-105 provides swipe delete and opens EditTransactionView; MoneyManager/Views/Transactions/EditTransactionView.swift:126-175 edits expense/income via TransactionService.updateExpense/updateIncome. Transfer editing is not implemented (no update path when transactionType == .transfer)."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 1,
+      "evidence": "MoneyManager/Views/Transactions/EditTransactionView.swift:90-123 prompts 'This Instance Only' vs 'This & Future'; instance-only detaches by setting transaction.recurringRuleID = nil (141-143, 156-158) and future edits update the rule (161-170). Uses persistentModelID.hashValue.description as rule identifier (MoneyManager/Services/RecurringService.swift:39-50), which may not be stable across launches."
+    },
+    "F35_budget_period_rules": {
+      "score": 1,
+      "evidence": "MoneyManager/Models/BudgetRule.swift:16-24 encodes year-month; MoneyManager/Services/TransactionService.swift:196-218 computes month range and sums expense line items (no rollover). Budget editing is not supported (BudgetListView context menu 'Edit Budget' only reopens AddBudgetView, which excludes existing category IDs: MoneyManager/Views/Budgets/BudgetListView.swift:120-129 and MoneyManager/Views/Budgets/AddBudgetView.swift:17-19)."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 2,
+      "evidence": "Date pickers allow any past/future date (MoneyManager/Views/Add/ExpenseFormView.swift:174-176; MoneyManager/Views/Add/IncomeFormView.swift:75-76). Budget calculations use transaction.date ranges (MoneyManager/Services/TransactionService.swift:216-217), so backdated transactions affect the correct month totals."
+    },
+    "F37_numeric_precision": {
+      "score": 2,
+      "evidence": "Amounts stored as Decimal across models/services (MoneyManager/Models/Transaction.swift:12; MoneyManager/Models/Account.swift:44-46); input validation caps at 999,999,999.99 (MoneyManager/Views/Add/ExpenseFormView.swift:44; MoneyManager/Views/Add/IncomeFormView.swift:28; MoneyManager/Views/Add/TransferFormView.swift:23)."
+    },
+    "F38_currency_formatting": {
+      "score": 1,
+      "evidence": "MoneyManager/Utilities/CurrencyHelper.swift:37-54 formats using NumberFormatter with currencyCode and correct decimal-digit handling for JPY/KRW/CLP (41-49). Locale-specific separators/symbol positioning are not explicitly set per currency (no locale override), so EUR formatting may not match spec examples."
+    }
+  },
+  "coverage_summary": {
+    "p0": {
+      "complete": 7,
+      "partial": 1,
+      "missing": 0,
+      "score": "45/48"
+    },
+    "p1": {
+      "complete": 6,
+      "partial": 9,
+      "missing": 0,
+      "score": "42/60"
+    },
+    "p2": {
+      "complete": 6,
+      "partial": 7,
+      "missing": 2,
+      "score": "19/30"
+    },
+    "weighted_total": 106,
+    "weighted_max": 138,
+    "coverage_pct": 76.8
+  },
+  "correctness": {
+    "score": 5,
+    "evidence": "Build+launch verified (xcodebuild '** BUILD SUCCEEDED **'; simctl launch succeeded; screenshot shows setup wizard). Core flow (setup->add expense->verify balances/list) not validated end-to-end. Code-level risks: recurring pause/resume semantics (MoneyManager/Views/Accounts/RecurringRulesView.swift:100-105) and lack of explicit error handling around context.save (MoneyManager/Services/TransactionService.swift:35-36, 66-67)."
+  },
+  "code_quality": {
+    "score": 7,
+    "evidence": "Idiomatic SwiftUI+SwiftData structure: models as @Model (MoneyManager/Models/*.swift), reactive reads via @Query in views (e.g., MoneyManager/Views/Dashboard/DashboardView.swift:7-19), mutations centralized in services (MoneyManager/Services/TransactionService.swift, MoneyManager/Services/RecurringService.swift). Minor issues: some heavy in-memory filtering instead of fetch predicates (TransactionService.budgetSpent at 208-218) and try? swallowing save errors (TransactionService.swift multiple)."
+  },
+  "efficiency": {
+    "score": 4,
+    "evidence": "No generation metrics (prompts/tool calls/tokens/wall-clock) were provided with this run, so efficiency cannot be scored from objective measures per rubric. Project does build and launch (gates G2/G3).",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 42.24,
+    "correctness_component": 7.5,
+    "quality_component": 14.0,
+    "efficiency_component": 4.0,
+    "raw_total": 67.74,
+    "gate_modifier": 0.5,
+    "final_score": 33.87,
+    "flags": [
+      "⚠ code-only evaluation (core flow not verified)"
+    ]
+  },
+  "observations": {
+    "notable_strengths": "SwiftData used appropriately for offline persistence; setup wizard and 5-tab navigation match spec; budgets and analytics implemented with Charts; split transactions supported with TransactionLineItem.",
+    "notable_failures": "External text input/share not implemented; merchant autocomplete not implemented; transfers lack edit flow; recurring pause/resume semantics appear to back-create paused period; budget editing semantics are incomplete.",
+    "architecture_decisions": "Uses SwiftData @Model for all entities with simple service layer (TransactionService/RecurringService) and SwiftUI views using @Query for reactive lists.",
+    "error_recovery": "Most persistence operations use try? context.save without surfacing errors; no explicit rollback logic.",
+    "spec_interpretation": "Shorthand parsing is treated as a pre-fill into the same expense form rather than a separate confirmation screen; budget rules are pre-created for only 12 future months rather than indefinitely.",
+    "stack_specific_notes": "Targets iOS 17+ (SwiftData/Charts). Currency formatting relies on NumberFormatter with currencyCode but does not force locale per currency.",
+    "out_of_scope_additions": "None observed.",
+    "out_of_scope_omissions": "No explicit settings to change currency (correctly omitted), but also missing required external share-text intake feature (F24)."
+  }
+}

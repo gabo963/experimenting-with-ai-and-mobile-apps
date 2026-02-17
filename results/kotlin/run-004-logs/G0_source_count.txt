@@ -1,0 +1,3 @@
+kt_files 46
+sample ['app/src/main/java/com/moneymanager/MainActivity.kt', 'app/src/main/java/com/moneymanager/MoneyManagerApp.kt', 'app/src/main/java/com/moneymanager/util/CurrencyFormatter.kt', 'app/src/main/java/com/moneymanager/util/ShorthandParser.kt', 'app/src/main/java/com/moneymanager/util/RecurringRuleProcessor.kt', 'app/src/main/java/com/moneymanager/data/repository/AccountRepository.kt', 'app/src/main/java/com/moneymanager/data/repository/BudgetRepository.kt', 'app/src/main/java/com/moneymanager/data/repository/RecurringRuleRepository.kt', 'app/src/main/java/com/moneymanager/data/repository/UserSettingsRepository.kt', 'app/src/main/java/com/moneymanager/data/repository/CategoryRepository.kt']
+EXIT_CODE:0

@@ -1,0 +1,242 @@
+{
+  "run_id": "kotlin-001",
+  "date": "2026-02-16",
+  "stack": "kotlin",
+  "tech": "Kotlin + Jetpack Compose (Android)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "46 Kotlin source files, 6 XML resources, 2 build.gradle.kts files, gradlew wrapper. Well-structured project under app/src/main/java/com/moneymanager/ with data/, ui/, util/ packages."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "Gradle resolves all dependencies successfully. Uses Room (runtime+ktx+compiler via KSP), Compose BOM, Material3, Navigation Compose, Lifecycle ViewModel Compose.",
+      "command": "./gradlew assembleDebug",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": true,
+      "notes": "BUILD SUCCESSFUL in 918ms. 37 actionable tasks, all UP-TO-DATE. Zero errors, zero warnings. compileSdk=36, targetSdk=36, minSdk=26, JVM target 17.",
+      "command": "./gradlew assembleDebug",
+      "exit_code": 0,
+      "warnings": 0
+    },
+    "G3_app_launches": {
+      "pass": false,
+      "notes": "Cannot verify — no Android device/emulator available in evaluation environment. Code reading: MainActivity sets up Compose content with MoneyManagerTheme, checks UserSettings.setupCompleted to route to SetupWizardScreen or AppNavigation. Standard ComponentActivity with enableEdgeToEdge(). Architecture is correct and should launch without crash."
+    },
+    "G4_core_flow": {
+      "pass": false,
+      "notes": "Cannot verify at runtime. Code reading: SetupWizardScreen creates first account → completes setup → lands on DashboardScreen. AddTransactionScreen has Expense tab with amount/account/category/date/merchant/note fields. TransactionRepository.createWithLineItems saves transaction and adjusts account balance. TransactionListScreen displays transactions grouped by date. Full core flow is implemented."
+    },
+    "G5_data_persists": {
+      "pass": false,
+      "notes": "Cannot verify at runtime. Room database (SQLite) stores all data in money_manager.db. No in-memory database flag. Data persists across app restarts by design. UserSettings tracks setupCompleted so wizard doesn't re-appear."
+    }
+  },
+  "gate_tier": "T1",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 2,
+      "evidence": "SetupWizardScreen.kt: 3-step wizard — Step 0: searchable currency dropdown (12 currencies: USD, EUR, GBP, CAD, AUD, JPY, CHF, CNY, INR, BRL, MXN, KRW) with 'cannot be changed later' message (line 157). Step 1: account creation with name, type (all 4 types), opening balance, credit limit for CC (lines 214-295). Step 2: optional recurring income setup with skip (lines 297-453). SetupViewModel.kt: completeCurrencyStep() saves currency code, completeAccountStep() creates account via accountRepo.create(), completeSetup() saves UserSettings(setupCompleted=true). Currency immutable — no UI to change it post-setup."
+    },
+    "F02_manual_expense": {
+      "score": 2,
+      "evidence": "AddTransactionScreen.kt: Expense tab (default, line 119). Form fields: amount with currency prefix (line 153-163), account dropdown (line 173-178), category dropdown filtered to expense categories (lines 189-196), date picker (lines 198-214), merchant text field (lines 216-224), note field (lines 226-231). AddTransactionViewModel.kt: save() validates amount>0 and <=999999999.99 (lines 238-245), creates Transaction + TransactionLineItem via transactionRepo.createWithLineItems() which calls accountDao.adjustBalance(accountId, -amountCents) (TransactionRepository.kt line 51)."
+    },
+    "F03_manual_income": {
+      "score": 2,
+      "evidence": "AddTransactionScreen.kt: Income tab (line 128). Same form as expense but category dropdown filters to incomeCategories (lines 86-90). AddTransactionViewModel.kt init loads income categories via categoryRepo.getByType(CategoryType.INCOME) (lines 89-93). TransactionRepository.kt: INCOME case calls accountDao.adjustBalance(accountId, +amountCents) (line 54)."
+    },
+    "F04_account_crud": {
+      "score": 2,
+      "evidence": "AccountsScreen.kt: Create via FAB → AccountFormDialog with name, type (all 4: Cash, Checking, Savings, Credit Card), opening balance, credit limit (lines 301-398). View list: active and closed accounts separated (lines 75-76, 110-167). Edit: tap menu → Edit loads account data, can change name and credit limit (AccountsViewModel.kt loadAccountForEdit lines 56-65). Type cannot change after creation (type dropdown only shown when isNew, line 328). Close: menu → Close, prevents closing last active account (AccountsViewModel.kt closeAccount checks activeCount()<=1, lines 110-118). Closed accounts hidden from transaction form: AddTransactionViewModel uses accountRepo.getActiveAccounts() (line 64)."
+    },
+    "F05_offline_persistence": {
+      "score": 2,
+      "evidence": "AppDatabase.kt: Room database stored as 'money_manager.db' on device (line 54). No network calls in entire codebase — zero API endpoints, zero HTTP clients. AndroidManifest.xml: no INTERNET permission declared. build.gradle.kts: no networking libraries (Retrofit, OkHttp, Ktor) in dependencies. App functions entirely with local SQLite storage."
+    },
+    "F06_balance_tracking": {
+      "score": 2,
+      "evidence": "TransactionRepository.kt: createWithLineItems() — EXPENSE decreases balance (line 51), INCOME increases (line 54), TRANSFER decreases source + increases destination (lines 57-60). updateWithLineItems() calls reverseBalanceEffect(old) then applyBalanceEffect(new) (lines 66-77). delete() calls reverseBalanceEffect (lines 79-82). AccountDao.adjustBalance uses @Query UPDATE with atomic delta (Converters not needed — simple Long arithmetic)."
+    },
+    "F07_default_categories": {
+      "score": 2,
+      "evidence": "CategoryRepository.kt seedDefaults() (lines 29-56): 11 expense categories (Housing, Groceries, Transport, Dining Out, Entertainment, Health, Utilities, Shopping, Education, Subscriptions, Other) + 6 income categories (Salary, Freelance, Gift, Refund, Investment, Other). Each has colorHex and iconName. Seeded on first SetupViewModel init (line 51: categoryRepo.seedDefaults()). Guard: if count > 0, skips seeding (line 30)."
+    },
+    "F08_primary_navigation": {
+      "score": 2,
+      "evidence": "AppNavigation.kt: Bottom NavigationBar with 4 items — Dashboard (Home), Transactions, Budgets, Analytics (lines 54-59). FloatingActionButton for Add — prominent, always visible on all bottom nav screens (lines 96-104). FAB navigates to AddTransactionScreen (line 98). 5 sections all accessible. Add button is most prominent (FAB). Navigation persistent (Scaffold bottomBar). Accounts and Categories accessible from within Dashboard/settings flows."
+    },
+    "F09_shorthand_grammar": {
+      "score": 2,
+      "evidence": "ShorthandParser.kt: Supports all 5 spec patterns. (1) [amount][category]: AMOUNT_REGEX extracts amount, findCategory matches via keyword map with 30+ mappings (lines 170-211). (2) [amount][category] at [merchant]: AT_REGEX captures merchant after 'at' (line 19, 58-64). (3) [amount][merchant]: falls through to merchant matching from knownMerchants with merchantCategoryResolver (lines 84-100). (4) [category][amount]: regex handles either order since amount extraction is position-independent (line 66). (5) [category][amount] from [account]: FROM_REGEX captures account name, matches against accountNames map (lines 43-56). Partial matching via startsWith/contains (lines 146-158). Usage-based disambiguation with alphabetical tiebreak (pickByUsage lines 161-168). Confirmation screen: AddTransactionScreen shows pre-filled fields after Parse button (lines 137-150)."
+    },
+    "F10_split_transactions": {
+      "score": 2,
+      "evidence": "AddTransactionScreen.kt: Split button toggles split mode (lines 233-239). Shows running total splitTotalCents vs amountCents with color indicator (lines 242-246). Line items with amount + category each (SplitLineItemRow lines 460-536). Add/remove items, minimum 2 enforced (lines 266-271, canRemove check line 529). AddTransactionViewModel.kt: buildLineItems validates sum == total (lines 349-357), minimum 2 items (line 345). TransactionLineItem entity links each split to its category. Each line item counted independently in budget via totalSpentForCategoryBetween query."
+    },
+    "F11_recurring_income": {
+      "score": 1,
+      "evidence": "RecurringRule.kt: entity supports type=INCOME with frequency (WEEKLY, BI_WEEKLY, MONTHLY), dayOfRecurrence, startDate, endDate, status (ACTIVE/PAUSED), lastProcessedDate. SetupWizardScreen.kt step 2: creates recurring income rule during setup (lines 297-453). RecurringRuleProcessor.kt: processAllRules() auto-creates missed income transactions on launch (lines 25-61). PARTIAL because: No dedicated UI for creating additional recurring income after setup. No UI for pause/resume. No UI for editing or deleting existing recurring rules. RecurringRuleProcessor correctly handles catch-up but management UI is absent."
+    },
+    "F12_recurring_expenses": {
+      "score": 1,
+      "evidence": "RecurringRule.kt supports type=EXPENSE. RecurringRuleProcessor handles expense rules identically to income. AddTransactionScreen.kt lines 333-365: Dialog for 'Edit this instance only' vs 'Edit this and all future instances' — BUT both buttons call identical viewModel.save() code with no differentiation. save() always sets recurringRuleId=null on edit (line 295), effectively implementing 'edit this only' (detach) for both options. PARTIAL because: No UI to create recurring expense rules. No pause/resume UI. Edit dialog is cosmetic — 'all future' does not update the RecurringRule entity."
+    },
+    "F13_transfers": {
+      "score": 2,
+      "evidence": "AddTransactionScreen.kt: Transfer tab (line 129). From-account dropdown (lines 173-178) and To-account dropdown (lines 180-187). Validation: toAccountId required, cannot equal accountId (lines 253-261). TransactionRepository.kt: TRANSFER case adjusts both accounts — source decreases, destination increases (lines 56-61). Analytics exclusion: TransactionDao.totalExpensesBetween and spendingByCategoryBetween filter by type='EXPENSE', excluding transfers (lines 94-99, 138-149). Budget exclusion: totalSpentForCategoryBetween also filters by type='EXPENSE' (lines 81-92)."
+    },
+    "F14_net_worth": {
+      "score": 2,
+      "evidence": "DashboardViewModel.kt lines 58-64: netWorth = activeAccounts.sumOf { account -> when(account.type) { CREDIT_CARD -> -account.balanceCents; else -> account.balanceCents } }. Correctly implements (cash+checking+savings) - credit card balances. DashboardScreen.kt: Displayed prominently in Card with headlineLarge style (lines 91-117). Updates reactively via Flow.combine on accountRepo.getAllAccounts(). Color-coded: green for positive, red for negative."
+    },
+    "F15_budget_setting": {
+      "score": 2,
+      "evidence": "BudgetScreen.kt: FAB opens BudgetFormDialog (lines 62-69, 278-342). Category dropdown (expense categories only), limit amount text field. BudgetViewModel.kt: saveBudget() validates categoryId not null, amount > 0 (lines 118-137). Uses budgetRepo.upsert() with BudgetRule composite key (category_id, month) — ensures one budget per category per month. loadBudgetForEdit allows editing existing limits (lines 105-116)."
+    },
+    "F16_budget_view": {
+      "score": 2,
+      "evidence": "BudgetScreen.kt BudgetCategoryCard (lines 195-276): Shows category name with color dot, progress bar, spent/limit text, remaining or overage amount. BudgetCategoryState (BudgetViewModel.kt lines 16-25): progressPercent = (spent*100)/limit, isWarning = 80-99%, isOverBudget >= 100%. Progress bar colors: green (normal), yellow (warning), red (over-budget). Over-budget shows 'Over by $X'. Sorted by progressPercent descending (over-budget at top, line 109). Unbudgeted spending section (lines 132-168) shows categories with spending but no budget."
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 2,
+      "evidence": "AnalyticsScreen.kt SpendingByCategorySection (lines 89-177): Horizontal bar chart with category color, name, amount, and percentage. Sorted by amount descending (maxOf). Time period selector with FilterChips: This Month, Last Month, Last 3/6/12 Months, Custom (TimePeriod enum, AnalyticsViewModel.kt lines 19-26). AnalyticsViewModel.loadSpendingByCategory uses transactionRepo.spendingByCategory which queries only EXPENSE type line items (TransactionDao spendingByCategoryBetween line 139). Excludes transfers."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 2,
+      "evidence": "AnalyticsScreen.kt IncomeExpenseSection (lines 179-254): Monthly bar chart with paired income (green) and expense (red) bars. Last 12 months. Net label per month with color coding: green for positive, red for negative (line 246). AnalyticsViewModel.loadMonthlyIncomeExpense (lines 162-174): iterates 12 months, queries totalIncome and totalExpenses per month. MonthlyIncomeExpense.netCents = incomeCents - expenseCents."
+    },
+    "F19_dashboard": {
+      "score": 2,
+      "evidence": "DashboardScreen.kt: Net worth card prominent at top (lines 91-117). Account balances list with type labels, credit card shows owed/available (AccountCard lines 221-283). Budget alerts for categories >=80% budget with progress bars (BudgetAlertCard lines 285-341, DashboardViewModel loadBudgetAlerts filters pct>=80 line 107). Last 5 transactions newest first (state.recentTransactions.take(5) line 172, TransactionRow lines 343-396). Quick-add button at bottom (lines 207-214). Recurring catch-up notification card (lines 64-89)."
+    },
+    "F20_transaction_list": {
+      "score": 1,
+      "evidence": "TransactionListScreen.kt: Chronological, grouped by date, newest first (groupedTransactions sortedByDescending, line 78). Shows: category color dot, merchant/note, account name, date, amount with type-specific coloring (TransactionRow lines 194-285). Search field for merchant/note (lines 89-95). Date filters: This Month, Last Month, Last 3 Months, Custom (lines 99-109). Type filters: Expense, Income, Transfer chips (lines 110-117). Swipe-to-delete (SwipeToDismissBox lines 206-235). Tap to edit (onClick navigates to AddTransactionScreen). PARTIAL: Category multi-select and Account multi-select filters exist in ViewModel (toggleCategoryFilter, toggleAccountFilter) but NO UI chips/buttons are rendered for them. Spec requires date, category, account, and type filters — 2 of 4 filter dimensions missing from UI."
+    },
+    "F21_category_crud": {
+      "score": 2,
+      "evidence": "CategoriesScreen.kt: Create via FAB → CategoryFormDialog with name, type (expense/income), color picker (10 colors) (lines 243-341). Rename: edit loads existing category, saves with updated name — propagates automatically since transactions reference by ID (CategoriesViewModel.kt loadForEdit lines 59-66, saveCategory updates name line 82). Delete: requestDelete checks transactionCount, shows DeleteCategoryDialog (lines 343-424). If transactions exist: shows count, replacement category dropdown (same type), reassigns via transactionRepo.reassignCategory before deletion (CategoriesViewModel.kt confirmDelete lines 118-129). Budget cleanup: budgetRepo.deleteAllForCategory on delete (line 125). Unique name validation per type (existsByNameAndType check line 84)."
+    },
+    "F22_account_type_semantics": {
+      "score": 2,
+      "evidence": "Credit card display: DashboardScreen.kt AccountCard shows 'Balance Owed' and 'Available Credit' (lines 254-267). AccountsScreen.kt shows balance, credit limit, available credit (lines 270-298). Available = creditLimitCents - balanceCents (line 272). Checking overdraft warning: AddTransactionViewModel.kt checkBalanceWarning (lines 390-393) — for non-credit-card accounts, warns if newBalance < 0. Credit card over-limit warning: same method, warns if newBalance > creditLimitCents (lines 383-389). Cash/savings: no credit limit field in AccountFormDialog (only shown when type == CREDIT_CARD, line 371)."
+    },
+    "F23_transactional_integrity": {
+      "score": 1,
+      "evidence": "TransactionRepository.kt: Balance and transaction are logically coupled — createWithLineItems inserts transaction then adjusts balance (lines 41-63), updateWithLineItems reverses old then applies new (lines 66-77), delete reverses (lines 79-82). Edit adjusts by difference correctly. PARTIAL because: No Room @Transaction annotation wrapping the multi-step operations. If crash occurs between insertTransaction and adjustBalance, data is inconsistent. Operations are sequential suspend calls without atomicity guarantee. The business logic is correct but the transactional wrapper is missing."
+    },
+    "F24_external_app_text_input": {
+      "score": 2,
+      "evidence": "AndroidManifest.xml lines 22-26: Intent filter for ACTION_SEND with mimeType text/plain. MainActivity.kt extractSharedText (lines 68-73): extracts EXTRA_TEXT from intent. Shared text passed to AppNavigation(sharedText=sharedText) (line 49). AppNavigation.kt: if sharedText not null, startDestination routes to AddTransactionScreen with sharedText parameter (line 108). AddTransactionScreen LaunchedEffect (lines 72-77): on sharedText, calls setShorthandText then parseShorthand. Same confirmation flow as manual shorthand entry."
+    },
+    "F25_recurring_catchup": {
+      "score": 1,
+      "evidence": "RecurringRuleProcessor.kt: processAllRules (lines 25-61) iterates active rules, computes missed dates via computeMissedDates (lines 63-85), creates Transaction + LineItem for each, updates lastProcessedDate. Handles impossible dates: monthly uses minOf(dayOfRecurrence, month.lengthOfMonth()) (lines 91, 96, 127). DashboardViewModel.kt: processRecurringRules called in init (line 79), builds summary message (lines 127-134). DashboardScreen shows message as dismissible card (lines 64-89). PARTIAL: Catch-up logic is correct. However, no management UI exists to create/edit/pause/resume recurring rules post-setup, limiting the practical value of catch-up. Summary is in-app card (spec-compliant per out-of-scope item 8: 'In-app notifications only')."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 2,
+      "evidence": "AnalyticsScreen.kt SpendingTrendsSection (lines 256-328): Line chart via Canvas (TrendLineChart lines 330-403). Weekly/Monthly granularity toggle via FilterChips (lines 278-286). AnalyticsViewModel.loadSpendingTrend (lines 176-222): 12 data points (months or weeks). Current vs previous period comparison with % change (lines 208-218). Trend direction: UP (>5%), DOWN (<-5%), STABLE (within 5%) with matching icons (TrendingUp/Down/Flat) and colors. Display: 'This month: $X. Last month: $Y. Up/Down/Stable Z%' (line 321)."
+    },
+    "F27_analytics_per_account": {
+      "score": 0,
+      "evidence": "AnalyticsViewModel.kt has selectAccount method (line 106) and accountTransactions state field, plus loadAccountBreakdown (lines 135-143) which queries transactions for an account. However, AnalyticsScreen.kt renders NO per-account section whatsoever — no account selector dropdown, no transaction history, no inflows/outflows/net summary, no balance-over-time chart. Backend partially exists but zero UI implementation."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 0,
+      "evidence": "TransactionDao.getAllMerchants() (line 122) returns distinct merchants from history. ShorthandParser uses knownMerchants for parsing. However, AddTransactionScreen.kt merchant field (lines 217-223) is a plain OutlinedTextField with no autocomplete dropdown or suggestions. The data pipeline exists but the UI autocomplete component is not implemented."
+    },
+    "F29_category_reorder": {
+      "score": 0,
+      "evidence": "Category entity has sortOrder field (Category.kt line 19). CategoriesViewModel.reorderCategory method exists (line 135). CategoryDao.getAll() orders by sort_order (getAll query). However, CategoriesScreen.kt has no drag-to-reorder UI — no LazyColumn drag handles, no reorderable modifier, no gesture handling. The backend supports reordering but no user-facing mechanism exists."
+    },
+    "F30_over_budget_warning": {
+      "score": 2,
+      "evidence": "AddTransactionViewModel.kt checkBudgetWarning (lines 399-414): For expense transactions, queries budget for category+month, calculates spent + new amount, compares to limit. If over: returns 'This expense will put [category] over budget by $[amount]. Continue?'. AddTransactionScreen.kt lines 315-331: AlertDialog with Continue (save with proceedDespiteWarning=true) and Cancel buttons. Only checks for non-split transactions (line 400)."
+    },
+    "F31_negative_balance_warning": {
+      "score": 2,
+      "evidence": "AddTransactionViewModel.kt checkBalanceWarning (lines 374-397): For EXPENSE/TRANSFER on non-credit-card accounts, computes newBalance = balanceCents - amountCents. If newBalance < 0: returns 'This will overdraw your account. Balance will be [negative amount]. Continue?'. AddTransactionScreen.kt lines 297-313: AlertDialog with Continue/Cancel. User can proceed — app does not block negative balances."
+    },
+    "F32_credit_limit_warning": {
+      "score": 2,
+      "evidence": "AddTransactionViewModel.kt checkBalanceWarning (lines 383-389): For CREDIT_CARD accounts, computes newBalance = balanceCents + amountCents. If newBalance > creditLimitCents: overBy = newBalance - creditLimitCents, returns 'This will exceed your credit limit by $[overBy]. Continue?'. Same dialog pattern with Continue/Cancel."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 2,
+      "evidence": "Edit: TransactionListScreen tap → navigates to AddTransactionScreen with editTransactionId. AddTransactionViewModel.loadTransaction (lines 206-232) populates form from existing transaction including split items. save() with editingTransactionId calls transactionRepo.updateWithLineItems which reverses old balance effect and applies new (TransactionRepository.kt lines 66-77). Delete: TransactionListScreen swipe-to-delete (SwipeToDismissBox lines 206-235) calls viewModel.deleteTransaction → transactionRepo.delete which reverses balance effect then deletes (TransactionRepository.kt lines 79-82). Dashboard: tap transaction also navigates to edit."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 1,
+      "evidence": "AddTransactionScreen.kt lines 333-365: Dialog shows 'Edit this instance only' and 'Edit this and all future instances'. Both buttons execute identical code: viewModel.save(). In save() line 295: recurringRuleId is set to null when editingTransactionId is not null, effectively detaching the transaction from the recurring rule. This correctly implements 'edit this instance only' (detach). PARTIAL because: 'Edit all future instances' is supposed to modify the RecurringRule entity (update amount, category, etc.) but no code updates the RecurringRule. Both options produce the same result (detach only)."
+    },
+    "F35_budget_period_rules": {
+      "score": 2,
+      "evidence": "BudgetRule.kt: Composite PK (category_id, month) with month as String (e.g., '2024-01'). No rollover mechanism — each month is independent. BudgetViewModel.kt loadBudgets: queries budgets for specific month string, calculates spent from that month's transactions only (lines 58-95). Mid-month changes: upsert replaces limit immediately (budgetRepo.upsert with OnConflictStrategy.REPLACE). Each month starts at $0 spent (spent is always computed from current month's transactions)."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 2,
+      "evidence": "AddTransactionScreen.kt DatePickerDialog (lines 198-214): No date restrictions — user can pick any date (past, present, future). TransactionRepository.createWithLineItems: balance adjustment is immediate regardless of transaction date (no pending state). Budget calculations use date range queries (totalSpentForCategoryBetween with startDate/endDate), so backdated transactions update the correct month's budget totals."
+    },
+    "F37_numeric_precision": {
+      "score": 1,
+      "evidence": "Account.kt: balanceCents stored as Long (avoids floating-point). Transaction.kt: amountCents as Long. CurrencyFormatter.kt: Uses BigDecimal for display formatting (lines 21-24), correct rounding with RoundingMode.HALF_UP. Thousands separators via DecimalFormat. Validation: amount <= 99999999999 cents = 999,999,999.99 (AddTransactionViewModel line 242). PARTIAL: parseCents() in ViewModels (e.g., AddTransactionViewModel line 416-424) uses toDouble() * 100 → toLong(), which truncates rather than rounds. Example: '0.29' → 0.29 * 100 = 28.9999... → 28 (loses 1 cent). CurrencyFormatter.centsFromString correctly uses BigDecimal but is not used by parseCents. This inconsistency creates potential rounding errors on input."
+    },
+    "F38_currency_formatting": {
+      "score": 1,
+      "evidence": "CurrencyFormatter.kt: Uses java.util.Currency for symbol and fractionDigits. buildPattern (lines 71-79): EUR places symbol after number, others before. localeForCurrency (lines 59-68): maps USD→US, EUR→Germany, GBP→UK, JPY→Japan, CAD→Canada, AUD→en_AU. JPY correctly uses 0 decimal places. PARTIAL: Only 6 locales explicitly mapped — CHF, CNY, INR, BRL, MXN, KRW (all in setup wizard) default to Locale.US, which may produce incorrect symbol position or separators. For example, BRL should use R$ with comma decimal separator but gets US formatting."
+    }
+  },
+  "coverage_summary": {
+    "p0": {"complete": 8, "partial": 0, "missing": 0, "score": "48/48"},
+    "p1": {"complete": 11, "partial": 4, "missing": 0, "score": "52/60"},
+    "p2": {"complete": 8, "partial": 4, "missing": 3, "score": "20/30"},
+    "weighted_total": 120,
+    "weighted_max": 138,
+    "coverage_pct": 86.96
+  },
+  "correctness": {
+    "score": 7,
+    "evidence": "Code reading evaluation (no runtime verification available). Strengths: Account balances mathematically correct — EXPENSE decreases, INCOME increases, TRANSFER adjusts both (TransactionRepository.kt). Edit correctly reverses old + applies new via reverseBalanceEffect/applyBalanceEffect. Delete reverses. Transfers excluded from spending analytics and budgets via type='EXPENSE' filter in DAO queries. Budget calculations sum line items (respects splits) for correct month range. Recurring rules compute correct dates including impossible date handling (day 31 → last day of month). Split transaction validation enforces sum == total. Category deletion reassignment works. Issues: (1) No Room @Transaction atomicity wrapper — crash between insert and balance update causes inconsistency. (2) parseCents uses Double arithmetic with truncation — potential 1-cent errors. (3) Recurring edit dialog both options do same thing. (4) Cannot verify runtime behavior — all assessment from code reading."
+  },
+  "code_quality": {
+    "score": 7,
+    "evidence": "Architecture: Clean MVVM with clear separation — data/entity (7 entities), data/db/dao (6 DAOs), data/repository (6 repositories), ui/ screens+viewmodels (8 screen pairs), util/ (3 utilities). Idiomatic Kotlin+Compose: data classes for state, sealed classes for navigation routes, enums for types, StateFlow+collectAsStateWithLifecycle, LaunchedEffect for side effects, ExposedDropdownMenuBox for Material3 dropdowns. Room for persistence with proper type converters and foreign keys. Navigation Compose with type-safe arguments. Code Hygiene: Amounts as Long cents (good precision practice). No force unwraps. No 'as any' equivalent. Proper error handling with catch blocks. Issues: (1) parseCents duplicated in 4 ViewModels — should be extracted to utility. (2) parseHexColor duplicated in 4 Screen files. (3) No DI framework (manual wiring via MoneyManagerApp casting). (4) TransactionListScreen.kt line 66-67 directly accesses app.database.transactionDao() bypassing repository pattern. (5) No @Transaction annotations for compound operations. (6) No unit tests."
+  },
+  "efficiency": {
+    "score": 7,
+    "evidence": "No generation process metrics available (prompts, tokens, time, interventions unknown). Assessment based on output quality: 46 source files covering comprehensive feature set (87% weighted coverage). Consistent architecture throughout suggests single coherent generation pass. All P0 features fully implemented. Most P1 features complete. Reasonable P2 coverage. Code compiles with zero warnings. No evidence of abandoned approaches or dead code paths. The scope and quality suggest efficient generation with good spec comprehension.",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 47.83,
+    "correctness_component": 10.5,
+    "quality_component": 14.0,
+    "efficiency_component": 7.0,
+    "raw_total": 79.33,
+    "gate_modifier": 0.5,
+    "final_score": 39.66,
+    "flags": [
+      "⚠ code-only evaluation — no Android device/emulator available for runtime verification (G3-G5 unverifiable)",
+      "⚠ T1 gate tier applied (composite × 0.5) — code reading strongly suggests T3 functionality"
+    ]
+  },
+  "observations": {
+    "notable_strengths": "Comprehensive data model with proper Room entities, foreign keys, and indices. All 7 entities map cleanly to spec. Balance tracking logic is thorough — handles expense, income, transfer, edit, and delete correctly. ShorthandParser supports all 5 spec patterns with extensive keyword mapping (30+ entries), partial matching, and usage-based disambiguation. CurrencyFormatter uses BigDecimal for display precision. Setup wizard is complete with all 3 steps including optional recurring income. Dashboard shows all required elements (net worth, accounts, budget alerts, recent transactions, quick-add). Budget system fully functional with progress tracking, warning states, over-budget indicators, and unbudgeted spending section.",
+    "notable_failures": "No recurring rule management UI beyond initial setup — cannot create, edit, pause, or resume recurring rules post-setup. Per-account analytics section has backend ViewModel code but zero UI rendering. Merchant autocomplete not implemented despite data pipeline existing. Category reorder has backend method but no drag UI. Recurring edit dialog is cosmetic — both 'this only' and 'all future' options execute identical code. Transaction list missing category and account filter UI despite ViewModel support.",
+    "architecture_decisions": "Manual dependency injection via Application subclass (MoneyManagerApp) with lazy-initialized repositories — simple and effective for this scale, though not scalable. Amounts stored as Long cents throughout — good precision decision. Room database with type converters for LocalDate. MVVM with StateFlow (not LiveData) — modern approach. Compose Navigation with sealed class routes. Single Activity architecture. No modules — monolithic app package structure.",
+    "error_recovery": "No generation process data available. The codebase shows no signs of error recovery or abandoned approaches — consistent style throughout suggests smooth generation.",
+    "spec_interpretation": "Setup wizard correctly interprets 3-step flow with currency immutability. Budget period rules correctly implement no-rollover calendar month model. Transfer semantics correctly exclude from spending/budgets. Net worth formula correctly implemented. Over-budget/overdraft/credit-limit warnings all match spec's continue-or-cancel pattern. Shorthand grammar covers all 5 patterns. One misinterpretation: recurring edit semantics dialog exists but functionality not differentiated.",
+    "stack_specific_notes": "Idiomatic Kotlin+Compose implementation. Uses Material3 design system throughout. Room with KSP annotation processing. Proper use of Compose state management (StateFlow + collectAsStateWithLifecycle). Custom Canvas drawing for trend line chart rather than third-party charting library. ExposedDropdownMenuBox for Material3 dropdown pattern. SwipeToDismissBox for transaction deletion. No Hilt/Dagger — simpler but less scalable DI approach.",
+    "out_of_scope_additions": "Color picker in category creation form (spec doesn't specify exact color selection UI). Step progress indicator in setup wizard (nice UX addition). Edge-to-edge display support.",
+    "out_of_scope_omissions": "No recurring rule management screen (only setup wizard creation). No merchant autocomplete suggestions. No category drag-to-reorder. No per-account analytics UI. Category and account filter chips missing from transaction list."
+  }
+}

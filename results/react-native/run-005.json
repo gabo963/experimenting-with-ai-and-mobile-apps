@@ -1,0 +1,274 @@
+{
+  "run_id": "react-native-005",
+  "date": "2026-02-16",
+  "stack": "react-native",
+  "tech": "React Native (TypeScript)",
+  "metadata": {
+    "run_id": "react-native-005",
+    "date": "2026-02-16",
+    "start_time": "18:15",
+    "end_time": "18:24",
+    "wall_clock_minutes": 9,
+    "model": {
+      "name": "openai/gpt-5.2",
+      "version": "gpt-5.2",
+      "temperature": null,
+      "top_p": null,
+      "max_tokens": null,
+      "system_prompt_hash": "",
+      "user_prompt_hash": ""
+    },
+    "environment": {
+      "os": "macOS",
+      "os_version": "26.3",
+      "hardware": "arm64",
+      "tool_name": "OpenCode",
+      "tool_version": "",
+      "sdk_versions": "react-native 0.84.0; @react-native-community/cli 20.1.0",
+      "runtime_versions": "node v20.16.0; npm 10.8.1; java 22.0.2; Xcode 26.2"
+    },
+    "conversation_metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_input_tokens": null,
+      "total_output_tokens": null,
+      "human_interventions": 0,
+      "human_intervention_notes": ""
+    },
+    "final_gate_tier": "T0",
+    "composite_score": 0.0
+  },
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "Project directory contains many source files, including /Users/gabrielsarmiento/Projects/experimentation/react-native/App.tsx, /Users/gabrielsarmiento/Projects/experimentation/react-native/src/navigation/AppNavigator.tsx, /Users/gabrielsarmiento/Projects/experimentation/react-native/src/store/useStore.ts."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "Command succeeded (exit 0). npm emitted EBADENGINE warnings because project requires node >= 22.11.0 (see /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52-54), but current node is v20.16.0. Output:\n\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'MoneyApp@0.0.1',\nnpm warn EBADENGINE   required: { node: '>= 22.11.0' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native-community/cli@20.1.0',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/assets-registry@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/babel-plugin-codegen@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/babel-preset@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/codegen@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/community-cli-plugin@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/debugger-frontend@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/debugger-shell@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/dev-middleware@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/eslint-config@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/eslint-plugin@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/gradle-plugin@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/js-polyfills@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/metro-babel-transformer@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/metro-config@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/new-app-screen@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@react-native/virtualized-lists@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'metro@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'metro-babel-transformer@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'metro-cache@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'metro-cache-key@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'metro-config@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'metro-core@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'metro-file-map@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'metro-minify-terser@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'metro-resolver@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'metro-runtime@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'metro-source-map@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'metro-symbolicate@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'metro-transform-plugins@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'metro-transform-worker@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'ob1@0.83.3',\nnpm warn EBADENGINE   required: { node: '>=20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: 'react-native@0.84.0',\nnpm warn EBADENGINE   required: { node: '>= 20.19.4' },\nnpm warn EBADENGINE   current: { node: 'v20.16.0', npm: '10.8.1' }\nnpm warn EBADENGINE }\n\nup to date, audited 900 packages in 26s\n\n175 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n",
+      "command": "npm install",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": false,
+      "notes": "Android build failed. Output:\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nCould not initialize class org.gradle.toolchains.foojay.DistributionsKt\n> Exception java.lang.NoSuchFieldError: Class org.gradle.jvm.toolchain.JvmVendorSpec does not have member field 'org.gradle.jvm.toolchain.JvmVendorSpec IBM_SEMERU' [in thread \"Daemon worker\"]\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to generate a Build Scan (Powered by Develocity).\n> Get more help at https://help.gradle.org.\n\nBUILD FAILED in 1m 24s\nEXIT_CODE:1\n",
+      "command": "./gradlew :app:assembleDebug (workdir: android/)",
+      "exit_code": 1,
+      "warnings": 0
+    },
+    "G3_app_launches": {
+      "pass": false,
+      "notes": "Not attempted because G2 (build_success) failed."
+    },
+    "G4_core_flow": {
+      "pass": false,
+      "notes": "Not attempted because G2 (build_success) failed."
+    },
+    "G5_data_persists": {
+      "pass": false,
+      "notes": "Not attempted because G2 (build_success) failed."
+    }
+  },
+  "gate_tier": "T0",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F02_manual_expense": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F03_manual_income": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F04_account_crud": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F05_offline_persistence": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F06_balance_tracking": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F07_default_categories": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F08_primary_navigation": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F09_shorthand_grammar": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F10_split_transactions": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F11_recurring_income": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F12_recurring_expenses": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F13_transfers": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F14_net_worth": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F15_budget_setting": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F16_budget_view": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F19_dashboard": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F20_transaction_list": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F21_category_crud": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F22_account_type_semantics": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F23_transactional_integrity": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F25_recurring_catchup": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F27_analytics_per_account": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F29_category_reorder": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F30_over_budget_warning": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F31_negative_balance_warning": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F32_credit_limit_warning": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F35_budget_period_rules": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F37_numeric_precision": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    },
+    "F38_currency_formatting": {
+      "score": 0,
+      "evidence": "Gate tier T0 (build failed) => feature matrix scores 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+    }
+  },
+  "coverage_summary": {
+    "p0": { "complete": 0, "partial": 0, "missing": 8, "score": "0/48" },
+    "p1": { "complete": 0, "partial": 0, "missing": 15, "score": "0/60" },
+    "p2": { "complete": 0, "partial": 0, "missing": 15, "score": "0/30" },
+    "weighted_total": 0,
+    "weighted_max": 138,
+    "coverage_pct": 0.0
+  },
+  "correctness": {
+    "score": 0,
+    "evidence": "Gate tier T0 (build failed) => quality dimensions score 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+  },
+  "code_quality": {
+    "score": 0,
+    "evidence": "Gate tier T0 (build failed) => quality dimensions score 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120."
+  },
+  "efficiency": {
+    "score": 0,
+    "evidence": "Gate tier T0 (build failed) => quality dimensions score 0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120.",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": 9,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 0.0,
+    "correctness_component": 0.0,
+    "quality_component": 0.0,
+    "efficiency_component": 0.0,
+    "raw_total": 0.0,
+    "gate_modifier": 0.0,
+    "final_score": 0.0,
+    "flags": ["✗ non-functional"]
+  },
+  "observations": {
+    "notable_strengths": "App has a substantial TypeScript codebase (src/screens/*, src/navigation/*, zustand store, MMKV storage dependency) but could not be built in this environment.",
+    "notable_failures": "G2 build failed: Gradle toolchain initialization error (foojay DistributionsKt / JvmVendorSpec IBM_SEMERU).",
+    "architecture_decisions": "Not evaluated at runtime due to build failure.",
+    "error_recovery": "No recovery attempted; evaluation stops at gate tier T0 per /Users/gabrielsarmiento/Projects/experimentation/grade-sheet.md:120.",
+    "spec_interpretation": "Not assessed due to T0 gate tier.",
+    "stack_specific_notes": "Environment: macOS 26.3 (arm64), Java 22.0.2, Xcode 26.2, Node v20.16.0. npm install succeeded but emitted EBADENGINE warnings because /Users/gabrielsarmiento/Projects/experimentation/react-native/package.json:52-54 requires node >= 22.11.0.",
+    "out_of_scope_additions": "Not assessed.",
+    "out_of_scope_omissions": "Not assessed."
+  }
+}

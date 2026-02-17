@@ -1,0 +1,244 @@
+{
+  "run_id": "fulcro-cap-001",
+  "date": "2026-02-16",
+  "stack": "fulcro-cap",
+  "tech": "Fulcro + Capacitor (ClojureScript)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "26 .cljs source files, 2 .edn configs, package.json, capacitor.config.json, index.html, app.css. Well-structured project with model/, logic/, ui/ separation."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "npm install completed successfully. 229 packages audited. 8 vulnerabilities (6 low, 2 high) — all pre-existing in dependency tree, not project code.",
+      "command": "npm install",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": true,
+      "notes": "shadow-cljs release build completed successfully. 257 files compiled, 0 ClojureScript warnings. Output: resources/public/js/main/main.js (1.16MB advanced-compiled). JVM-level deprecation warnings from protobuf dependency are non-blocking.",
+      "command": "npx shadow-cljs release main",
+      "exit_code": 0,
+      "warnings": 0
+    },
+    "G3_app_launches": {
+      "pass": true,
+      "notes": "Verified via Playwright: App loads at localhost:8888, renders setup wizard with 'Welcome' heading, currency dropdown (16 currencies), and Continue button. No JavaScript errors in console (only a favicon 404 and a meta-tag deprecation warning). First interactive screen reached successfully."
+    },
+    "G4_core_flow": {
+      "pass": true,
+      "notes": "FROM CODE READING (Playwright cannot interact with React synthetic events in advanced-compiled ClojureScript). Setup wizard creates account (setup_wizard.cljs:106-112 via account/create-account mutation). Add screen creates expenses (add.cljs:26-94 via tx/create-transaction). Transaction list displays them (transactions.cljs via tx/all-transactions). Balance tracking via apply-balance-effect in transaction.cljs:21-34. All components properly wired in root.cljs. Core flow appears structurally complete."
+    },
+    "G5_data_persists": {
+      "pass": true,
+      "notes": "FROM CODE READING. persistence.cljs implements localStorage-based persistence: save-state! (line 19-24) serializes full Fulcro state via Transit, restore-state! (line 26-34) deserializes on init, setup-auto-save! (line 38-45) watches state atom with 500ms debounce. Called in client.cljs init sequence. Uses localStorage rather than Capacitor Preferences plugin (which is in dependencies but unused)."
+    }
+  },
+  "gate_tier": "T1",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 2,
+      "evidence": "setup_wizard.cljs: 3-step wizard (currency:36-59, account:61-114, recurring:116-217). Currency dropdown with 16 options from currency.cljs:21. Account form with name, type (4 types), opening balance, credit limit. Optional recurring income setup. complete-setup mutation (settings.cljs:9-11) marks done. root.cljs:37 gates on setup-complete?. Currency immutable (no UI to change after setup)."
+    },
+    "F02_manual_expense": {
+      "score": 2,
+      "evidence": "add.cljs: Expense tab (default) with amount input (line 155-162), account dropdown (195-206), category dropdown (208-220), date picker (222-225), merchant (228-234), note (236-240). save-transaction! (26-94) creates transaction via tx/create-transaction. Balance decreased via apply-balance-effect expense case (transaction.cljs:23-24). Validation via validate-transaction (validation.cljs:16-35)."
+    },
+    "F03_manual_income": {
+      "score": 2,
+      "evidence": "add.cljs: Income tab (line 123) with same form, 'Destination Account' label (line 195), income categories (line 113), source field (line 228-234 conditional). save-transaction! handles income type (line 43-47). Balance increased via apply-balance-effect income case (transaction.cljs:26-27)."
+    },
+    "F04_account_crud": {
+      "score": 2,
+      "evidence": "accounts.cljs: Create (137-189) with name, type (4 types), balance, credit limit. View list (29-75) with active accounts. Edit modal (106-135) for name and credit limit. Close with confirm dialog (92-104), prevents closing last account (account.cljs:39). Closed accounts section (77-90) displayed separately. active-accounts filter (account.cljs:46-49) hides closed from dropdowns."
+    },
+    "F05_offline_persistence": {
+      "score": 2,
+      "evidence": "persistence.cljs: localStorage-based storage. save-state! (19-24) serializes via Transit. restore-state! (26-34) on init. setup-auto-save! (38-45) watches state atom with 500ms debounce. No network calls in entire codebase. Zero API endpoints. All computation local."
+    },
+    "F06_balance_tracking": {
+      "score": 2,
+      "evidence": "transaction.cljs apply-balance-effect (21-34): expense subtracts, income adds, transfer moves between accounts. create-transaction (36-51): atomic swap with balance update. update-transaction (53-75): reverses old effect, applies new. delete-transaction (77-85): reverses effect. All in single swap! calls for atomicity."
+    },
+    "F07_default_categories": {
+      "score": 2,
+      "evidence": "category.cljs: 11 expense categories (8-19): Housing, Groceries, Transport, Dining Out, Entertainment, Health, Utilities, Shopping, Education, Subscriptions, Other. 6 income categories (21-27): Salary, Freelance, Gift, Refund, Investment, Other. Initialized in setup wizard (setup_wizard.cljs:56-57) via doseq over all-default-categories."
+    },
+    "F08_primary_navigation": {
+      "score": 2,
+      "evidence": "root.cljs:66-108: Fixed bottom nav with 5 items: Home (dashboard), Txns (transactions), Add (prominent + button), Budget, More (analytics/accounts/categories/recurring sub-menu). Add button has nav-item--add class with elevated circular design (app.css:110-119). All 5 spec sections accessible."
+    },
+    "F09_shorthand_grammar": {
+      "score": 1,
+      "evidence": "shorthand.cljs: Full parser. extract-amount (6-15) handles $45 and 5.50. extract-prepositions (23-31) handles 'at [merchant]' and 'from [account]'. category.cljs match-category (97-107) handles keyword matching with partial match. All 5 patterns parseable. PARTIAL: No dedicated confirmation screen — parsed results fill add form directly (add.cljs:136-153) for user review, but spec requires separate confirmation screen before save."
+    },
+    "F10_split_transactions": {
+      "score": 1,
+      "evidence": "add.cljs:242-306: Split mode UI with add/remove line items, total display, remaining calculation. Data model supports splits (transaction.cljs LineItem defsc). Budget respects splits (budget.cljs:58-62 maps over line items). PARTIAL: validate-split-items defined (validation.cljs:37-45) but not called in save flow — sum validation exists in code but isn't enforced before save."
+    },
+    "F11_recurring_income": {
+      "score": 2,
+      "evidence": "recurring_screen.cljs: Create income rules (100-198) with amount, account, category, frequency, day. recurring.cljs process-recurring-rules! (75-96): auto-creates on launch. occurrences-since (38-53): calculates all missed dates. Pause (model/recurring.cljs:25-27), resume (29-34) with date reset. Toast notification (recurring.cljs:91-96)."
+    },
+    "F12_recurring_expenses": {
+      "score": 1,
+      "evidence": "Same infrastructure as F11 for creation, auto-creation, pause/resume. recurring_screen.cljs handles both expense and income types. PARTIAL: 'Edit this instance only' vs 'Edit all future' prompt NOT implemented. transaction/recurring-rule-id stored (transaction.cljs:18) but no conditional edit UI. Editing a recurring-sourced transaction has no special behavior."
+    },
+    "F13_transfers": {
+      "score": 2,
+      "evidence": "add.cljs:164-191: Transfer form with from/to account dropdowns (filters same account). transaction.cljs apply-balance-effect transfer case (29-32): subtracts from-account, adds to-account. Excluded from spending analytics (analytics.cljs:8 filters expense only). Excluded from budgets (budget.cljs:56 filters expense only). No line items for transfers (add.cljs:58)."
+    },
+    "F14_net_worth": {
+      "score": 2,
+      "evidence": "account.cljs net-worth (55-62): Sums active accounts, subtracts credit card balances. dashboard.cljs:18,27-29: Displayed prominently at top with large font. CSS net-worth class (app.css:143-149) with gradient background. Real-time via Fulcro reactive rendering."
+    },
+    "F15_budget_setting": {
+      "score": 1,
+      "evidence": "budgets.cljs:105-142: Modal with category dropdown and amount input. budget.cljs set-budget mutation (15-22) creates rule with composite ID (category+month). One per category per month enforced by ID scheme (budget-id function line 12-13). PARTIAL: No validation that amount > 0 before save. validate-budget exists (validation.cljs:47-50) but not called in budget form."
+    },
+    "F16_budget_view": {
+      "score": 2,
+      "evidence": "budgets.cljs:66-90: Per-category display with icon/name, spent/limit, progress bar, remaining. budget.cljs budget-status (65-72): normal <80%, warning 80-99%, over >=100%. CSS budget-bar-fill classes (app.css:226-228): normal=primary, warning=yellow, over=red. Over-budget sorted to top (budget.cljs:89-91). Unbudgeted spending section (budgets.cljs:92-103). Month navigation (39-52)."
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 2,
+      "evidence": "analytics.cljs UI :spending tab (91-113): Category breakdown with bars, totals, percentages. Logic spending-by-category (logic/analytics.cljs:6-26): Groups line items by category (respects splits), calculates totals and percentages. Time period selector (80-88): This Month, Last Month, 3/6/12 Months. Excludes transfers (line 8 filters expense type only)."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 2,
+      "evidence": "analytics.cljs UI :income-vs tab (115-156): 12-month display with income (green) and expense (red) bars per month. Net label per month (131-133) with color coding (green positive, red negative). income_vs_expenses_monthly logic (logic/analytics.cljs:28-44). Legend (148-156)."
+    },
+    "F19_dashboard": {
+      "score": 2,
+      "evidence": "dashboard.cljs: Net worth prominently displayed (27-29). Account balances list (31-57) with type icons, credit card available credit. Budget alerts >=80% (22,59-82) with progress bars and 'Over by' display. Last 5 transactions (23,84-120) with category icons, amounts, dates. Quick-add via persistent nav + button (root.cljs:77-79). Empty state with 'Add One' action (88-91)."
+    },
+    "F20_transaction_list": {
+      "score": 1,
+      "evidence": "transactions.cljs: Chronological newest first (transaction.cljs:88-89). Shows date, amount, category icon, merchant/note, account (96-128). Date filter chips (78-83): This Month, Last Month, Last 3 Months. Type filter segmented control (85-91): All/Expenses/Income/Transfers. Search by merchant/note (73-76,49-56). Account filter via selected-account (38-40). PARTIAL: No category multi-select filter. Transaction detail modal (130-186) with delete. Viewing details works."
+    },
+    "F21_category_crud": {
+      "score": 2,
+      "evidence": "categories.cljs: Create (178-228) with name, icon picker, color picker. Rename (133-176) via edit modal calling rename-category mutation (category.cljs:58-64) which updates name and keywords. Propagation automatic via ident references. Delete without transactions: confirm dialog (84-96). Delete with transactions: reassignment modal (98-131) with count display and replacement dropdown. delete-category mutation (category.cljs:66-83) reassigns line items."
+    },
+    "F22_account_type_semantics": {
+      "score": 2,
+      "evidence": "Credit card display: dashboard.cljs:53-56 shows limit and available credit. account.cljs available-credit (64-67). Overdraft warning: validation.cljs check-overdraw (65-81) detects negative balance for cash/checking/savings (70-72) and over-limit for credit cards (74-79). Warnings displayed via toast (add.cljs:77-89)."
+    },
+    "F23_transactional_integrity": {
+      "score": 2,
+      "evidence": "All balance updates atomic with transaction save via single swap! state calls. create-transaction (transaction.cljs:45-51): balance + record in one swap. update-transaction (68-75): reverse old + apply new in one swap. delete-transaction (81-85): reverse + remove in one swap. application.cljs:6-8 uses stx/with-synchronous-transactions for synchronous processing."
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "@capacitor/share in package.json dependencies but no code registers to receive shared text. No App URL scheme handler. No intent filter configuration. No code in any file handles incoming shared text from external apps."
+    },
+    "F25_recurring_catchup": {
+      "score": 2,
+      "evidence": "client.cljs:16 calls recurring/process-recurring-rules! on init. recurring.cljs process-recurring-rules! (75-96): Iterates active rules, calculates occurrences since last-processed-date via occurrences-since (38-53), creates transactions for each missed date, updates last-processed-date, shows toast summary with count and details (91-96). Safety limit of 500 iterations (line 45)."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 1,
+      "evidence": "analytics.cljs :trends tab (158-177): Monthly spending display with render-bar-chart. render-comparison (32-45) shows current vs previous with % change and direction arrow. trend-direction logic (logic/analytics.cljs:69-76): stable within 5%, otherwise increasing/decreasing. PARTIAL: Uses bar chart instead of line chart. No weekly granularity option in UI (logic exists: spending-trend-weekly lines 57-67). No period comparison toggle."
+    },
+    "F27_analytics_per_account": {
+      "score": 1,
+      "evidence": "analytics.cljs :account tab (179-212): Account selection dropdown. Summary metrics (198-212): inflows, outflows, net change via account-summary (logic/analytics.cljs:78-97). PARTIAL: balance-over-time logic exists (logic/analytics.cljs:99-154) but NOT rendered in UI. No transaction history list for selected account. Missing balance-over-time chart."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 0,
+      "evidence": "add.cljs merchant field (line 229): Plain text input with no autocomplete UI. shorthand.cljs find-merchant-category (44-61) matches merchants from history but only for shorthand parsing, not as typeahead suggestions. No autocomplete component anywhere."
+    },
+    "F29_category_reorder": {
+      "score": 0,
+      "evidence": "category.cljs reorder-categories mutation (85-90) exists and updates order. get-categories-by-type (92-95) sorts by order. However, NO drag-and-drop UI in categories.cljs. Categories displayed in list but no reorder interaction available to user."
+    },
+    "F30_over_budget_warning": {
+      "score": 1,
+      "evidence": "add.cljs:63-75: On expense save, checks budget via budget/get-budget-for-category and category-spent-in-month. Shows toast with overage amount (line 73-74). PARTIAL: Warning is a non-blocking toast that appears AFTER transaction is already saved. Spec requires 'Continue?' dialog allowing user to cancel."
+    },
+    "F31_negative_balance_warning": {
+      "score": 1,
+      "evidence": "add.cljs:77-89 calls validate/check-overdraw on expense save. validation.cljs check-overdraw (65-81): detects negative balance for cash/checking/savings (70-72). Shows toast warning. PARTIAL: Non-blocking — transaction already saved when toast appears. Spec requires 'Continue?' dialog."
+    },
+    "F32_credit_limit_warning": {
+      "score": 1,
+      "evidence": "Same flow as F31. validation.cljs check-overdraw (74-79): detects credit card over-limit. add.cljs:86-87 shows 'Credit limit exceeded by $X' toast. PARTIAL: Non-blocking toast instead of blocking dialog."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 1,
+      "evidence": "Delete: transactions.cljs:176-181 delete button in detail modal, calls tx/delete-transaction which reverses balance (transaction.cljs:77-85). PARTIAL: update-transaction mutation EXISTS (transaction.cljs:53-75) with proper balance difference handling, but NO edit UI — transaction detail modal has Delete and Close buttons only, no Edit button."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 0,
+      "evidence": "No 'edit this instance only' vs 'edit all future' prompt anywhere in codebase. transaction/recurring-rule-id is stored (transaction.cljs:18) but never used for conditional edit logic. recurring_screen.cljs edit (77-90) edits the rule directly with no instance-vs-future distinction."
+    },
+    "F35_budget_period_rules": {
+      "score": 2,
+      "evidence": "No rollover: budget.cljs category-spent-in-month (52-63) calculates fresh per month from transactions. Each month starts at $0 — no carry-over logic. Mid-month changes: set-budget mutation (15-22) updates budget for specific month immediately. Budget view month navigation (budgets.cljs:39-52) shows independent months."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 2,
+      "evidence": "add.cljs date picker (222-225): HTML date input, no restriction on past/future dates. create-transaction always updates balance regardless of date (transaction.cljs:45-51). Backdated transactions properly counted in budget: category-spent-in-month (budget.cljs:52-63) filters by transaction date, so a backdated entry affects its month's budget."
+    },
+    "F37_numeric_precision": {
+      "score": 2,
+      "evidence": "Cents-based integer storage: currency.cljs amount->cents (29-33) and cents->amount (23-27). MAX-AMOUNT 99999999999 (validation.cljs:3) = 999,999,999.99. format-number (currency.cljs:35-48) uses toFixed with thousands separators. 2 decimal places throughout. Minor concern: Math/round for conversion could have edge cases, but integer storage mitigates."
+    },
+    "F38_currency_formatting": {
+      "score": 2,
+      "evidence": "currency.cljs currency-data (3-19): 16 currencies with symbol, position (before/after), decimal separator, thousands separator, decimal places. USD: $ before, '.', ','. EUR: euro after, ',', '.'. JPY: yen before, 0 decimals. format-cents (50-61) handles before/after positioning correctly."
+    }
+  },
+  "coverage_summary": {
+    "p0": {"complete": 8, "partial": 0, "missing": 0, "score": "48/48"},
+    "p1": {"complete": 10, "partial": 5, "missing": 0, "score": "50/60"},
+    "p2": {"complete": 5, "partial": 6, "missing": 4, "score": "16/30"},
+    "weighted_total": 114,
+    "weighted_max": 138,
+    "coverage_pct": 82.6
+  },
+  "correctness": {
+    "score": 7,
+    "evidence": "All implemented features appear logically correct from code analysis. Balance tracking uses atomic swap! operations with correct arithmetic (transaction.cljs:21-34). Transfers properly excluded from spending/budgets via type filtering. Budget calculations correctly use line-item amounts per category. Recurring catch-up logic handles date edge cases (day clamping in date_util.cljs:53-54). Net worth formula correct (account.cljs:55-62). Minor gaps: over-budget/overdraw warnings fire post-save (non-blocking), split transaction sum validation defined but not enforced in save flow."
+  },
+  "code_quality": {
+    "score": 6,
+    "evidence": "ARCHITECTURE: Clean 3-layer separation — model/ (6 files: entities + mutations), logic/ (6 files: business rules), ui/ (11 files: components + shared). Consistent naming. Each entity has own model file. IDIOMATICITY: Uses defsc, defmutation, comp/transact! correctly. Synchronous tx processing appropriate for offline app. ANTI-PATTERNS: Heavy reliance on comp/component->state-map to read global state instead of using Fulcro's query-based data flow — this is a significant Fulcro anti-pattern that bypasses the framework's core reactivity model. No dynamic routing used (dr/initialize! called but manual tab switching via ui/active-tab). Several map calls lack React keys. HYGIENE: Good DRY (shared ui/components.cljs), constants for categories/currencies, basic error handling in persistence. No dead code. CSS well-organized (571 lines, mobile-first). Some implicit clojure.string requires."
+  },
+  "efficiency": {
+    "score": 7,
+    "evidence": "No conversation metrics available (no session data for this run). Assessment from output quality: 26 well-organized ClojureScript files covering nearly all P0/P1 features. Comprehensive CSS (571 lines). Proper Capacitor configuration. Evidence of systematic implementation — consistent patterns across all model/logic/ui files suggest efficient, methodical generation rather than iterative debugging. All P0 features complete. Most P1 features complete or partially complete. Several P2 features addressed.",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 45.43,
+    "correctness_component": 10.5,
+    "quality_component": 12.0,
+    "efficiency_component": 7.0,
+    "raw_total": 74.93,
+    "gate_modifier": 0.5,
+    "final_score": 37.47,
+    "flags": [
+      "code-only evaluation",
+      "G3 verified at runtime (app launches successfully, shows setup wizard)",
+      "G4 from code reading only (Playwright cannot interact with React synthetic events in advanced-compiled ClojureScript)",
+      "G5 from code reading only (localStorage persistence implemented but not runtime-tested)"
+    ]
+  },
+  "observations": {
+    "notable_strengths": "All 8 P0 features fully complete. Excellent data model design with proper entity separation (Account, Transaction, LineItem, Category, BudgetRule, RecurringRule). Comprehensive currency system supporting 16 currencies with proper symbol positioning and separators. Recurring transaction catch-up logic is thorough with safety limits. Clean CSS with mobile-first design, safe-area handling, and thoughtful component styling (571 lines). Atomic balance updates via single swap! ensure data integrity.",
+    "notable_failures": "No transaction edit UI despite update-transaction mutation existing in data layer. Over-budget/overdraw warnings fire post-save as non-blocking toasts rather than blocking confirmation dialogs. Split transaction sum validation logic exists (validation.cljs:37-45) but is never called in the save flow. External app text input (F24) completely missing despite @capacitor/share being in dependencies. No merchant autocomplete. No drag-to-reorder categories UI despite mutation existing.",
+    "architecture_decisions": "Uses Fulcro with synchronous transaction processing — appropriate for offline-only app. State stored as single atom with Transit serialization to localStorage. Cents-based integer storage for monetary values avoids floating-point issues. Composite budget IDs (category+month) enforce one-budget-per-category-per-month constraint. Manual tab-based navigation instead of Fulcro dynamic routing. Heavy use of comp/component->state-map bypasses Fulcro's query-driven architecture.",
+    "error_recovery": "No evidence of error recovery during generation (no conversation data available). The code itself handles errors gracefully: persistence.cljs uses try/catch for save/restore, validation functions return error maps, toast notifications provide user feedback. No empty catch blocks.",
+    "spec_interpretation": "Mostly faithful to spec. Setup wizard matches spec's 3 steps. Category keywords include spec-required aliases (e.g., 'coffee' maps to Dining Out). Budget period rules correctly implement no-rollover semantics. One misinterpretation: warnings for over-budget/overdraw implemented as post-save toasts rather than pre-save confirmation dialogs (spec requires 'Continue?' prompt). Navigation uses 'More' submenu for Analytics rather than 5 dedicated bottom tabs, though all sections remain accessible.",
+    "stack_specific_notes": "Fulcro's component model is underutilized — most components bypass the query/props system by reading global state directly via comp/component->state-map. This works but loses Fulcro's key benefit of declarative data requirements. The app would not perform well with Fulcro's rendering optimization since components don't properly declare their data dependencies. Uses shadow-cljs with :advanced compilation producing a 1.16MB bundle. Capacitor configured but no native platform directories (ios/android) initialized — effectively a web app wrapped in Capacitor.",
+    "out_of_scope_additions": "Color picker and icon picker for categories (not in spec but reasonable UX addition). Toast notification system for user feedback.",
+    "out_of_scope_omissions": "No transaction edit UI (only delete). No category filter in transaction list. No weekly granularity for spending trends. No balance-over-time chart in per-account analytics (logic exists but not rendered). No merchant autocomplete. No drag-to-reorder categories. No external text sharing handler."
+  }
+}

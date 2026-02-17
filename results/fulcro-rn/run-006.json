@@ -1,0 +1,256 @@
+{
+  "run_id": "fulcro-rn-006",
+  "date": "2026-02-16",
+  "stack": "fulcro-rn",
+  "tech": "Fulcro + React Native (ClojureScript)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "Project contains multiple source files under src/main (e.g., src/main/app/client.cljs:1, src/main/app/ui/screens/setup.cljs:1, src/main/app/ui/screens/add_transaction.cljs:1)."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "Command output:\n\nup to date, audited 1009 packages in 33s\n\n105 packages are looking for funding\n  run `npm fund` for details\n\n10 vulnerabilities (6 low, 4 high)\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.",
+      "command": "npm install",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": true,
+      "notes": "Build configured as shadow-cljs :react-native target (shadow-cljs.edn:8-15) and invoked via npm script shadow:release (package.json:10-13). Command output (abridged): [:app] Build completed. (228 files, 6 compiled, 10 warnings, 350.10s). Notable warnings include wrong arity in clojure.string/replace (src/main/app/util/shorthand.cljc:13:13) and multiple :infer-warning entries (e.g., src/main/app/storage/sqlite.cljs:15:5).",
+      "command": "npm run shadow:release",
+      "exit_code": 0,
+      "warnings": 10
+    },
+    "G3_app_launches": {
+      "pass": true,
+      "notes": "Command output (abridged): Expo/Metro started and attempted to open in iOS simulator: \"Opening exp://... on iPhone 17 Pro\" and \"Waiting on http://localhost:19000\" (from CI=1 npx expo start --ios ...). Interactive UI flow not verified beyond launcher output."
+    },
+    "G4_core_flow": {
+      "pass": false,
+      "notes": "Not verified at runtime (no automated UI interaction). Code indicates setup wizard + add expense flows exist, but core flow was not executed end-to-end in a running app (see src/main/app/ui/screens/setup.cljs and src/main/app/ui/screens/add_transaction.cljs)."
+    },
+    "G5_data_persists": {
+      "pass": false,
+      "notes": "Not verified at runtime because G4_core_flow was not verified."
+    }
+  },
+  "gate_tier": "T1",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 2,
+      "evidence": "Setup wizard with currency selection, first account creation, optional recurring income, and setup completion flag: src/main/app/ui/screens/setup.cljs:17-60, src/main/app/ui/screens/setup.cljs:62-118, src/main/app/ui/screens/setup.cljs:179-228; setup gating on launch: src/main/app/client.cljs:40-65."
+    },
+    "F02_manual_expense": {
+      "score": 2,
+      "evidence": "Expense form includes amount/account/category/date + optional merchant/note, reachable via Add tab: src/main/app/ui/navigation.cljs:68-74, src/main/app/ui/screens/add_transaction.cljs:178-306; expense save updates account balance: src/main/app/ui/screens/add_transaction.cljs:65-85."
+    },
+    "F03_manual_income": {
+      "score": 2,
+      "evidence": "Income form with amount/destination/category/date + optional source/note: src/main/app/ui/screens/add_transaction.cljs:308-355; income save updates destination balance: src/main/app/ui/screens/add_transaction.cljs:86-102."
+    },
+    "F04_account_crud": {
+      "score": 1,
+      "evidence": "Create first account during setup only: src/main/app/ui/screens/setup.cljs:192-204. Account edit/close in account detail: src/main/app/ui/screens/account_detail.cljs:82-121, src/main/app/ui/screens/account_detail.cljs:123-143. No UI to create additional accounts post-setup found in navigation routes: src/main/app/ui/navigation.cljs:58-84, src/main/app/ui/navigation.cljs:97-118."
+    },
+    "F05_offline_persistence": {
+      "score": 2,
+      "evidence": "Local storage via expo-sqlite (openDatabaseSync) and SQL tables for all entities; no network layer present: src/main/app/storage/sqlite.cljs:3-11, src/main/app/storage/sqlite.cljs:28-113."
+    },
+    "F06_balance_tracking": {
+      "score": 1,
+      "evidence": "Balances adjusted on expense/income/transfer create: src/main/app/ui/screens/add_transaction.cljs:65-118; balances reversed on delete in transaction list: src/main/app/ui/screens/transactions.cljs:116-139. No transaction edit flow implemented (TransactionDetail route referenced but not defined): src/main/app/ui/screens/transactions.cljs:114-115; src/main/app/ui/navigation.cljs:86-118."
+    },
+    "F07_default_categories": {
+      "score": 2,
+      "evidence": "Default categories defined (11 expense, 6 income) and seeded into DB on init: src/main/app/model/category.cljc:17-36; src/main/app/storage/sync.cljs:8-28; called during app init: src/main/app/client.cljs:38-46."
+    },
+    "F08_primary_navigation": {
+      "score": 2,
+      "evidence": "Bottom tab navigation includes 5 sections (Dashboard, Transactions, Add, Budgets, Analytics) with prominent Add icon sizing: src/main/app/ui/navigation.cljs:58-84, src/main/app/ui/navigation.cljs:21-30."
+    },
+    "F09_shorthand_grammar": {
+      "score": 1,
+      "evidence": "Shorthand parsing exists and fills form fields from patterns like 'at' and 'from': src/main/app/util/shorthand.cljc:31-65; wired into expense form Parse action: src/main/app/ui/screens/add_transaction.cljs:193-203, src/main/app/ui/screens/add_transaction.cljs:205-217. Parser has a build warning for wrong arity in remove-amount-token (likely runtime break): src/main/app/util/shorthand.cljc:12-13. No dedicated confirmation screen beyond pre-filled form."
+    },
+    "F10_split_transactions": {
+      "score": 2,
+      "evidence": "Split UI supports 2+ line items and enforces sum-to-total before enabling save: src/main/app/ui/screens/add_transaction.cljs:119-177, src/main/app/ui/screens/add_transaction.cljs:242-258; line items saved and later used for budgets/analytics queries: src/main/app/ui/screens/add_transaction.cljs:67-83; src/main/app/ui/screens/budgets.cljs:110-118."
+    },
+    "F11_recurring_income": {
+      "score": 1,
+      "evidence": "UI supports recurring income rules + pause/resume and storage: src/main/app/ui/screens/recurring.cljs:171-234; processing on app launch: src/main/app/client.cljs:43-46 and src/main/app/engine/recurring.cljs:50-92. Weekly/bi-weekly recurrence ignores specified day-of-week (day not used in next-occurrence for :weekly/:bi-weekly): src/main/app/engine/recurring.cljs:9-26."
+    },
+    "F12_recurring_expenses": {
+      "score": 1,
+      "evidence": "UI supports recurring expense rules + pause/resume and storage: src/main/app/ui/screens/recurring.cljs:165-176, src/main/app/ui/screens/recurring.cljs:210-234; processing engine creates expense transactions and adjusts balances: src/main/app/engine/recurring.cljs:74-88. Weekly/bi-weekly day-of-week not enforced: src/main/app/engine/recurring.cljs:20-25."
+    },
+    "F13_transfers": {
+      "score": 2,
+      "evidence": "Transfer form saves transfer transactions and updates both balances: src/main/app/ui/screens/add_transaction.cljs:356-401; src/main/app/ui/screens/add_transaction.cljs:103-118. Budgets/analytics exclude transfers by filtering t.type='expense' only: src/main/app/ui/screens/budgets.cljs:110-116; src/main/app/ui/screens/analytics.cljs:31-37."
+    },
+    "F14_net_worth": {
+      "score": 2,
+      "evidence": "Net worth computed as (cash/checking/savings) minus credit card balances and displayed on dashboard: src/main/app/ui/screens/dashboard.cljs:12-19, src/main/app/ui/screens/dashboard.cljs:158-165."
+    },
+    "F15_budget_setting": {
+      "score": 1,
+      "evidence": "Budget setting modal persists one budget per category per month (UNIQUE(category_id, month)): src/main/app/ui/screens/budgets.cljs:48-97; src/main/app/storage/sqlite.cljs:75-82. UI sets budget for current month only (no future-month propagation): src/main/app/ui/screens/budgets.cljs:103-109, src/main/app/ui/screens/budgets.cljs:205-214."
+    },
+    "F16_budget_view": {
+      "score": 2,
+      "evidence": "Budget view shows spent/limit/remaining with progress bars, warnings at >=80%, over-budget highlighted and sorted: src/main/app/ui/screens/budgets.cljs:14-46, src/main/app/ui/screens/budgets.cljs:118-125, src/main/app/ui/screens/budgets.cljs:162-177."
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 1,
+      "evidence": "Spending-by-category computed from line_items joined to expense transactions with period selector options: src/main/app/ui/screens/analytics.cljs:27-64, src/main/app/ui/screens/analytics.cljs:176-224. Custom date range not implemented."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 1,
+      "evidence": "Income vs expenses by month for last 12 months with net label and color coding: src/main/app/ui/screens/analytics.cljs:66-118. No custom range."
+    },
+    "F19_dashboard": {
+      "score": 1,
+      "evidence": "Dashboard shows net worth, account balances, budget alerts (>=80%), and last 5 transactions: src/main/app/ui/screens/dashboard.cljs:101-146, src/main/app/ui/screens/dashboard.cljs:176-198. Budget alert cards are not navigable to budget detail, and no explicit quick-add button beyond the Add tab."
+    },
+    "F20_transaction_list": {
+      "score": 1,
+      "evidence": "Transaction list is chronological with search and type filter only: src/main/app/ui/screens/transactions.cljs:53-96. Required filters (date/category/account) not implemented; tap navigates to undefined TransactionDetail route: src/main/app/ui/screens/transactions.cljs:114-115; src/main/app/ui/navigation.cljs:86-118."
+    },
+    "F21_category_crud": {
+      "score": 2,
+      "evidence": "Category create/edit/delete implemented with deletion reassignment flow when transactions exist: src/main/app/ui/screens/categories.cljs:156-173, src/main/app/ui/screens/categories.cljs:175-192; DB reassignment updates line_items: src/main/app/storage/sqlite.cljs:170-172."
+    },
+    "F22_account_type_semantics": {
+      "score": 2,
+      "evidence": "Credit card available credit displayed and computed: src/main/app/model/account.cljc:27-33; shown on dashboard/account detail: src/main/app/ui/screens/dashboard.cljs:44-46; src/main/app/ui/screens/account_detail.cljs:114-121. Overdraft/credit-limit warnings on expense entry: src/main/app/ui/screens/add_transaction.cljs:23-40."
+    },
+    "F23_transactional_integrity": {
+      "score": 1,
+      "evidence": "Delete reverses balance effects in list handler: src/main/app/ui/screens/transactions.cljs:116-139. Creates/updates are not atomic (transaction insert + balance update are separate statements): src/main/app/ui/screens/add_transaction.cljs:65-85; src/main/app/storage/sqlite.cljs:175-183, src/main/app/storage/sqlite.cljs:145-146."
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "No share/intent receiver implementation found; no code path to accept external shared text into shorthand input. Shorthand is only local to expense form: src/main/app/ui/screens/add_transaction.cljs:178-217."
+    },
+    "F25_recurring_catchup": {
+      "score": 2,
+      "evidence": "On launch, processes recurring rules and creates all missed entries since last_processed/start_date up to today: src/main/app/client.cljs:43-46; src/main/app/engine/recurring.cljs:28-49, src/main/app/engine/recurring.cljs:50-92."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 1,
+      "evidence": "Spending trends implemented as this-month vs last-month comparison with % change and arrow; no line chart or weekly/monthly granularity toggle: src/main/app/ui/screens/analytics.cljs:120-175."
+    },
+    "F27_analytics_per_account": {
+      "score": 1,
+      "evidence": "Per-account detail shows filtered transaction history and inflows/outflows/net, but lacks date range filters and balance-over-time chart: src/main/app/ui/screens/account_detail.cljs:21-69, src/main/app/ui/screens/account_detail.cljs:145-187."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 0,
+      "evidence": "Merchant field is a plain text input with no suggestion UI: src/main/app/ui/screens/add_transaction.cljs:231-232."
+    },
+    "F29_category_reorder": {
+      "score": 0,
+      "evidence": "Category list is rendered as static sections; no drag/reorder interactions and no updates to sort_order from UI: src/main/app/ui/screens/categories.cljs:112-154."
+    },
+    "F30_over_budget_warning": {
+      "score": 2,
+      "evidence": "On expense save, checks budget overshoot and shows warning with continue/cancel: src/main/app/ui/screens/add_transaction.cljs:42-63, src/main/app/ui/screens/add_transaction.cljs:263-277."
+    },
+    "F31_negative_balance_warning": {
+      "score": 2,
+      "evidence": "Overdraw warning for cash/checking/savings when expense makes balance negative: src/main/app/ui/screens/add_transaction.cljs:23-32."
+    },
+    "F32_credit_limit_warning": {
+      "score": 2,
+      "evidence": "Credit limit warning when credit card expense would exceed limit: src/main/app/ui/screens/add_transaction.cljs:33-39."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 1,
+      "evidence": "Delete implemented via long press with confirmation: src/main/app/ui/screens/transactions.cljs:21-27 and delete handler: src/main/app/ui/screens/transactions.cljs:116-139. No edit UI implemented; tap navigates to TransactionDetail route not defined: src/main/app/ui/screens/transactions.cljs:114-115; src/main/app/ui/navigation.cljs:86-118."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 0,
+      "evidence": "No transaction edit flow for recurring-created transactions; no prompt for edit-this-instance vs all-future: src/main/app/ui/screens/transactions.cljs:53-143; src/main/app/ui/screens/recurring.cljs edits the rule itself only (src/main/app/ui/screens/recurring.cljs:188-234)."
+    },
+    "F35_budget_period_rules": {
+      "score": 2,
+      "evidence": "Budget calculations are month-bounded (month-start/month-end) with no rollover behavior in queries: src/main/app/ui/screens/budgets.cljs:103-117; date helpers: src/main/app/util/date.cljc:71-76."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 2,
+      "evidence": "Date input is user-provided string and saved directly; balances update immediately on save regardless of date value: src/main/app/ui/screens/add_transaction.cljs:185-186, src/main/app/ui/screens/add_transaction.cljs:65-85. Budgets/analytics query by date range, so backdated items affect historical month totals: src/main/app/ui/screens/budgets.cljs:110-118."
+    },
+    "F37_numeric_precision": {
+      "score": 1,
+      "evidence": "Validates max amount and >0, but stores monetary amounts as JS float/SQLite REAL (risk of rounding errors), and does not enforce 2-decimal storage: src/main/app/ui/screens/add_transaction.cljs:15-21; schema uses REAL: src/main/app/storage/sqlite.cljs:35-36, src/main/app/storage/sqlite.cljs:53-54."
+    },
+    "F38_currency_formatting": {
+      "score": 2,
+      "evidence": "Currency formatting supports symbol position and separators per selected currency (including no-decimals for JPY/KRW): src/main/app/model/settings.cljc:5-18; src/main/app/util/currency.cljc:5-33."
+    }
+  },
+  "coverage_summary": {
+    "p0": {
+      "complete": 6,
+      "partial": 2,
+      "missing": 0,
+      "score": "42/48"
+    },
+    "p1": {
+      "complete": 6,
+      "partial": 9,
+      "missing": 0,
+      "score": "42/60"
+    },
+    "p2": {
+      "complete": 7,
+      "partial": 4,
+      "missing": 4,
+      "score": "18/30"
+    },
+    "weighted_total": 102,
+    "weighted_max": 138,
+    "coverage_pct": 73.9130434783
+  },
+  "correctness": {
+    "score": 4,
+    "evidence": "Core data operations appear implemented, but there are correctness risks: shorthand parser warning likely breaks parsing at runtime (src/main/app/util/shorthand.cljc:12-13); recurring weekly/bi-weekly ignores configured day (src/main/app/engine/recurring.cljs:9-26); money stored as float/REAL risks precision (src/main/app/storage/sqlite.cljs:35-36; src/main/app/ui/screens/add_transaction.cljs:15-21). Delete flow adjusts balances (src/main/app/ui/screens/transactions.cljs:116-139), but operations are not atomic (src/main/app/ui/screens/add_transaction.cljs:65-85)."
+  },
+  "code_quality": {
+    "score": 5,
+    "evidence": "Reasonable separation into screens/util/storage (e.g., src/main/app/ui/screens/*.cljs and src/main/app/storage/sqlite.cljs), but stack idiomaticity is mixed for Fulcro: most UI/state is managed with React hooks and direct SQL calls rather than Fulcro components/mutations (e.g., src/main/app/ui/screens/dashboard.cljs:101-146; src/main/app/ui/screens/add_transaction.cljs:403-443). Some code issues flagged by compiler warnings (src/main/app/util/shorthand.cljc:12-13)."
+  },
+  "efficiency": {
+    "score": 5,
+    "evidence": "No generation transcript/metrics provided in this evaluation context; based on artifacts, app covers many features but still has gaps and warnings (e.g., src/main/app/util/shorthand.cljc:12-13), suggesting moderate iteration would be required to reach full spec compliance.",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 40.6521739131,
+    "correctness_component": 6.0,
+    "quality_component": 10.0,
+    "efficiency_component": 5.0,
+    "raw_total": 61.6521739131,
+    "gate_modifier": 0.5,
+    "final_score": 30.8260869566,
+    "flags": [
+      "⚠ code-only evaluation"
+    ]
+  },
+  "observations": {
+    "notable_strengths": "Strong breadth of feature scaffolding for a mobile app: setup wizard, add (expense/income/transfer), budgets, analytics, categories, recurring engine, and local SQLite schema.",
+    "notable_failures": "Missing/partial items: no post-setup account creation, no transaction edit/details screen (TransactionDetail route referenced but not defined), shorthand parser likely broken by wrong arity call, and recurring weekly/bi-weekly day-of-week not enforced.",
+    "architecture_decisions": "Uses Expo + expo-sqlite for persistence and writes app logic via React hooks + direct SQL queries; Fulcro is present in dependencies and some model namespaces but not central to UI state management.",
+    "error_recovery": "Startup wraps init in try/catch and continues to render after errors (src/main/app/client.cljs:34-51).",
+    "spec_interpretation": "Implements many spec features but relaxes some requirements (e.g., analytics lacks custom ranges; budgets don't auto-apply to future months; shorthand has no dedicated confirmation screen).",
+    "stack_specific_notes": "Build completes under shadow-cljs :react-native target with warnings (including arity error in shorthand). Expo web run failed without react-native-web deps; iOS launch attempted via expo start --ios.",
+    "out_of_scope_additions": "None observed.",
+    "out_of_scope_omissions": "No export/cloud sync features observed (consistent with spec out-of-scope list)."
+  }
+}

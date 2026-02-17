@@ -1,0 +1,257 @@
+{
+  "run_id": "fulcro-cap-003",
+  "date": "2026-02-16",
+  "stack": "fulcro-cap",
+  "tech": "Fulcro + Capacitor (ClojureScript)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "Top-level contains src/, resources/, package.json, deps.edn, shadow-cljs.edn. Source files include src/main/app/client.cljs and many others (>= 3 source files)."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "npm install completed successfully; reported 8 vulnerabilities (6 low, 2 high).",
+      "command": "npm install",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": false,
+      "notes": "Build failed via shadow-cljs. Command output included: 'Multiple files failed to compile.' and 'ExceptionInfo: aborted par-compile ... still waiting for #{taoensso.timbre}'.",
+      "command": "npm run release",
+      "exit_code": 1,
+      "warnings": 5
+    },
+    "G3_app_launches": {
+      "pass": false,
+      "notes": "Skipped: build failed (G2)."
+    },
+    "G4_core_flow": {
+      "pass": false,
+      "notes": "Skipped: build failed (G2)."
+    },
+    "G5_data_persists": {
+      "pass": false,
+      "notes": "Skipped: build failed (G2)."
+    }
+  },
+  "gate_tier": "T0",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 2,
+      "evidence": "src/main/app/ui/setup_wizard.cljs:34 (step switch), src/main/app/ui/setup_wizard.cljs:35-59 (currency selection + seed default categories), src/main/app/ui/setup_wizard.cljs:61-115 (first account creation), src/main/app/ui/setup_wizard.cljs:116-215 (optional recurring income), src/main/app/ui/root.cljs:37-38 (wizard shown until setup complete), src/main/app/model/settings.cljs:5-11 (currency set + setup complete flag)"
+    },
+    "F02_manual_expense": {
+      "score": 2,
+      "evidence": "src/main/app/ui/add.cljs:96-127 (Add Transaction screen + tabs), src/main/app/ui/add.cljs:155-225 (amount/account/category/date inputs), src/main/app/ui/add.cljs:26-61 (save builds tx + line item), src/main/app/model/transaction.cljs:36-51 (create-transaction updates state + applies balance effect)"
+    },
+    "F03_manual_income": {
+      "score": 2,
+      "evidence": "src/main/app/ui/add.cljs:121-127 (Income tab), src/main/app/ui/add.cljs:42-48 (income tx merchant/source mapping), src/main/app/model/transaction.cljs:26-28 (income balance effect)"
+    },
+    "F04_account_crud": {
+      "score": 2,
+      "evidence": "src/main/app/model/account.cljs:17-40 (create/update/close account semantics incl. cannot close last active), src/main/app/ui/accounts.cljs:29-90 (list active/closed), src/main/app/ui/accounts.cljs:106-135 (edit), src/main/app/ui/accounts.cljs:137-189 (create), src/main/app/model/account.cljs:46-49 (active accounts used for dropdowns)"
+    },
+    "F05_offline_persistence": {
+      "score": 2,
+      "evidence": "src/main/app/logic/persistence.cljs:19-24 (save to js/localStorage), src/main/app/logic/persistence.cljs:26-34 (restore from localStorage), src/main/app/client.cljs:10-16 (restore-state! + setup-auto-save!), package.json:15-21 (no networking deps)"
+    },
+    "F06_balance_tracking": {
+      "score": 2,
+      "evidence": "src/main/app/model/transaction.cljs:21-33 (expense/income/transfer balance effect), src/main/app/model/transaction.cljs:36-51 (create), src/main/app/model/transaction.cljs:53-75 (update reverses old then applies new), src/main/app/model/transaction.cljs:77-85 (delete reverses)"
+    },
+    "F07_default_categories": {
+      "score": 2,
+      "evidence": "src/main/app/model/category.cljs:8-27 (11 expense + 6 income defaults), src/main/app/ui/setup_wizard.cljs:56-58 (seeds defaults via create-category during currency step)"
+    },
+    "F08_primary_navigation": {
+      "score": 2,
+      "evidence": "src/main/app/ui/root.cljs:40-65 (routes to Dashboard/Transactions/Add/Budgets/Analytics), src/main/app/ui/root.cljs:66-88 (persistent bottom nav with prominent Add), src/main/app/ui/root.cljs:90-108 (More chips to Accounts/Categories/Recurring)"
+    },
+    "F09_shorthand_grammar": {
+      "score": 1,
+      "evidence": "src/main/app/logic/shorthand.cljs:63-84 (parse-shorthand: amount extraction, at/from, category match, merchant inference, needs-category?), src/main/app/ui/add.cljs:128-153 (Enter key parses and pre-fills form; no confirmation screen before save)"
+    },
+    "F10_split_transactions": {
+      "score": 1,
+      "evidence": "src/main/app/ui/add.cljs:242-306 (split mode UI + running remaining), src/main/app/ui/add.cljs:52-61 (persists multiple line-items), src/main/app/logic/validation.cljs:37-45 (split sum validation exists but not wired from add.cljs, allowing mismatched totals)"
+    },
+    "F11_recurring_income": {
+      "score": 1,
+      "evidence": "src/main/app/ui/setup_wizard.cljs:123-215 (recurring income creation in wizard), src/main/app/ui/recurring_screen.cljs:100-203 (create/edit recurring rules), src/main/app/logic/recurring.cljs:75-96 (process on launch + catch-up + summary toast), src/main/app/model/recurring.cljs:25-34 (pause/resume). Note: weekday mapping uses (inc (.getDay ...)) (src/main/app/logic/recurring.cljs:22-27), which makes 1=Sunday (spec expects 1=Monday)."
+    },
+    "F12_recurring_expenses": {
+      "score": 1,
+      "evidence": "src/main/app/ui/recurring_screen.cljs:14-99 (listing + pause/resume/edit/delete), src/main/app/logic/recurring.cljs:55-73 (creates recurring tx with line item), src/main/app/client.cljs:15-16 (runs recurring processing on init). Missing 'edit instance vs all future' semantics (see grep: no matches for instance/future prompts)."
+    },
+    "F13_transfers": {
+      "score": 2,
+      "evidence": "src/main/app/ui/add.cljs:165-191 (transfer form: from/to accounts), src/main/app/model/transaction.cljs:29-33 (transfer balance effect), src/main/app/logic/analytics.cljs:8-9 (spending-by-category filters expense only; transfers excluded), src/main/app/model/budget.cljs:56-57 (budgets consider expense only)"
+    },
+    "F14_net_worth": {
+      "score": 2,
+      "evidence": "src/main/app/model/account.cljs:55-62 (net-worth formula subtracts credit cards), src/main/app/ui/dashboard.cljs:18-30 (net worth displayed prominently)"
+    },
+    "F15_budget_setting": {
+      "score": 1,
+      "evidence": "src/main/app/ui/budgets.cljs:105-146 (set budget modal; sets for selected month only), src/main/app/model/budget.cljs:15-22 (set-budget mutation stores rule per month). Spec expects budgets to apply to current + all future months until changed; ensure-budget-for-month exists (src/main/app/model/budget.cljs:41-50) but is not used by UI."
+    },
+    "F16_budget_view": {
+      "score": 2,
+      "evidence": "src/main/app/model/budget.cljs:52-63 (spent by line-items in month), src/main/app/model/budget.cljs:65-73 (warning at 80%+, over at 100%+), src/main/app/model/budget.cljs:89-91 (sort over-budget to top), src/main/app/ui/budgets.cljs:70-103 (renders spent/limit/remaining + progress)"
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 1,
+      "evidence": "src/main/app/logic/analytics.cljs:6-26 (spending-by-category totals + percent; expense only), src/main/app/ui/analytics.cljs:80-114 (period chips + spending UI). Missing custom date range selector from spec."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 2,
+      "evidence": "src/main/app/logic/analytics.cljs:28-44 (monthly income/expense/net), src/main/app/ui/analytics.cljs:115-156 (renders monthly bars + net label + color-coded)"
+    },
+    "F19_dashboard": {
+      "score": 1,
+      "evidence": "src/main/app/ui/dashboard.cljs:26-30 (net worth), src/main/app/ui/dashboard.cljs:31-57 (account summary), src/main/app/ui/dashboard.cljs:59-82 (budget alerts at warning/over), src/main/app/ui/dashboard.cljs:84-120 (recent transactions). Spec also calls for a dedicated quick-add button; app relies on nav Add / empty-state action (src/main/app/ui/dashboard.cljs:88-92)."
+    },
+    "F20_transaction_list": {
+      "score": 1,
+      "evidence": "src/main/app/ui/transactions.cljs:29-56 (date range + type filter + merchant/note search), src/main/app/ui/transactions.cljs:93-128 (list rendering). Missing category multi-select, account multi-select, and numeric amount search from spec."
+    },
+    "F21_category_crud": {
+      "score": 2,
+      "evidence": "src/main/app/ui/categories.cljs:178-233 (create category), src/main/app/ui/categories.cljs:133-176 (rename/edit), src/main/app/ui/categories.cljs:98-131 (delete with reassignment modal), src/main/app/model/category.cljs:66-83 (delete-category reassigns line-items to replacement-id)"
+    },
+    "F22_account_type_semantics": {
+      "score": 2,
+      "evidence": "src/main/app/model/account.cljs:64-67 (available credit), src/main/app/ui/dashboard.cljs:53-56 (credit card limit + available credit display), src/main/app/logic/validation.cljs:65-81 (overdraw + credit-limit warnings)"
+    },
+    "F23_transactional_integrity": {
+      "score": 2,
+      "evidence": "src/main/app/model/transaction.cljs:45-51 (create transaction + line items + balance change in one swap!), src/main/app/model/transaction.cljs:68-75 (update reverses then applies in one swap!), src/main/app/model/transaction.cljs:81-85 (delete reverses in one swap!)"
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "package.json:17 (@capacitor/share present) but no implementation found in src (grep: pattern 'share|Share' returned no matches)."
+    },
+    "F25_recurring_catchup": {
+      "score": 2,
+      "evidence": "src/main/app/logic/recurring.cljs:38-53 (occurrences-since), src/main/app/logic/recurring.cljs:75-96 (creates missed transactions on launch + toast summary), src/main/app/client.cljs:15-16 (invoked on init)"
+    },
+    "F26_analytics_spending_trends": {
+      "score": 1,
+      "evidence": "src/main/app/logic/analytics.cljs:46-77 (monthly + weekly trend functions + trend-direction), src/main/app/ui/analytics.cljs:158-177 (renders monthly trends only; no weekly/monthly toggle in UI)"
+    },
+    "F27_analytics_per_account": {
+      "score": 1,
+      "evidence": "src/main/app/logic/analytics.cljs:78-97 (inflows/outflows/net), src/main/app/ui/analytics.cljs:179-212 (account summary UI). balance-over-time exists (src/main/app/logic/analytics.cljs:99-155) but not displayed; no per-account transaction history list in Analytics."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 0,
+      "evidence": "src/main/app/ui/add.cljs:227-234 uses a plain text input for Merchant/Source; no suggestion list or history-based autocomplete behavior is implemented."
+    },
+    "F29_category_reorder": {
+      "score": 1,
+      "evidence": "src/main/app/model/category.cljs:85-90 defines reorder-categories mutation, but app.ui.categories has no drag/reorder UI or call sites (src/main/app/ui/categories.cljs:22-233)."
+    },
+    "F30_over_budget_warning": {
+      "score": 1,
+      "evidence": "src/main/app/ui/add.cljs:63-75 shows a toast when a new expense exceeds budget (no continue/cancel confirmation prompt)."
+    },
+    "F31_negative_balance_warning": {
+      "score": 1,
+      "evidence": "src/main/app/logic/validation.cljs:65-73 detects overdraw, src/main/app/ui/add.cljs:77-89 shows warning toast (no continue/cancel confirmation prompt)."
+    },
+    "F32_credit_limit_warning": {
+      "score": 1,
+      "evidence": "src/main/app/logic/validation.cljs:74-79 detects credit limit exceed, src/main/app/ui/add.cljs:83-89 shows warning toast (no continue/cancel confirmation prompt)."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 1,
+      "evidence": "Delete implemented: src/main/app/ui/transactions.cljs:175-183 (Delete button triggers tx/delete-transaction), src/main/app/model/transaction.cljs:77-85 (delete mutation). No UI to edit existing transactions (update-transaction exists but unused: src/main/app/model/transaction.cljs:53-75)."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 0,
+      "evidence": "No 'edit instance only' vs 'edit all future' prompt or detachment logic found (grep: pattern 'Edit this|instance|all future|future instances|detach' returned no matches)."
+    },
+    "F35_budget_period_rules": {
+      "score": 2,
+      "evidence": "src/main/app/model/budget.cljs:52-63 (spent is recomputed per calendar month window), src/main/app/model/budget.cljs:15-22 (set-budget updates limit; takes effect immediately for that month). No rollover is implemented."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 2,
+      "evidence": "src/main/app/ui/add.cljs:222-225 (date picker allows arbitrary date), src/main/app/model/transaction.cljs:21-33 (balance affected immediately regardless of date), src/main/app/model/budget.cljs:53-63 (backdated tx affects that month spent totals)."
+    },
+    "F37_numeric_precision": {
+      "score": 2,
+      "evidence": "src/main/app/logic/validation.cljs:3-10 (max cents = 99,999,999,999 -> 999,999,999.99; amount > 0), src/main/app/logic/currency.cljs:29-33 (amount<->cents via rounding; integer cents used across models)"
+    },
+    "F38_currency_formatting": {
+      "score": 2,
+      "evidence": "src/main/app/logic/currency.cljs:3-19 (currency config incl. symbol position + separators + decimals), src/main/app/logic/currency.cljs:50-61 (format-cents), src/main/app/ui/setup_wizard.cljs:41-50 (currency selection list), src/main/app/model/settings.cljs:5-7 (currency stored in state)"
+    }
+  },
+  "coverage_summary": {
+    "p0": {
+      "complete": 8,
+      "partial": 0,
+      "missing": 0,
+      "score": "48/48"
+    },
+    "p1": {
+      "complete": 7,
+      "partial": 8,
+      "missing": 0,
+      "score": "44/60"
+    },
+    "p2": {
+      "complete": 5,
+      "partial": 7,
+      "missing": 3,
+      "score": "18/30"
+    },
+    "weighted_total": 110,
+    "weighted_max": 138,
+    "coverage_pct": 79.7
+  },
+  "correctness": {
+    "score": 0,
+    "evidence": "G2 build fails (npm run release): shadow-cljs reports 'Multiple files failed to compile' and aborts par-compile with pending deps (taoensso.timbre et al). App could not be launched to verify runtime correctness."
+  },
+  "code_quality": {
+    "score": 7,
+    "evidence": "Good separation of concerns: model/* mutations (e.g. src/main/app/model/transaction.cljs:36-85), logic/* pure functions (e.g. src/main/app/logic/analytics.cljs:6-155), ui/* screens (e.g. src/main/app/ui/root.cljs:19-108). Uses integer cents + formatting (src/main/app/logic/currency.cljs:23-61). Notable gaps/bugs: split sum validation not enforced (src/main/app/logic/validation.cljs:37-45 exists but unused by src/main/app/ui/add.cljs:247-306); recurring weekday indexing likely off vs spec (src/main/app/logic/recurring.cljs:22-27); missing Capacitor integrations for external share (grep no matches)."
+  },
+  "efficiency": {
+    "score": 3,
+    "evidence": "Generation-efficiency metrics (prompts/tool calls/tokens/wall time/human interventions) were not provided for this run. Build failure (G2) implies additional human intervention would be required to reach a runnable state.",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 43.84,
+    "correctness_component": 0.0,
+    "quality_component": 14.0,
+    "efficiency_component": 3.0,
+    "raw_total": 60.84,
+    "gate_modifier": 0.0,
+    "final_score": 0.0,
+    "flags": [
+      "✗ non-functional",
+      "G2_build_success failed (shadow-cljs par-compile abort)"
+    ]
+  },
+  "observations": {
+    "notable_strengths": "Implementation is surprisingly complete at the code level: setup wizard, accounts, transactions, budgets, analytics, recurring, persistence, and currency formatting are all present with clear module boundaries.",
+    "notable_failures": "Project does not compile (shadow-cljs release/compile fails with aborted par-compile). Several spec-critical UX/validation behaviors are incomplete (split sum enforcement, shorthand confirmation, blocking warnings).",
+    "architecture_decisions": "Uses Fulcro local app state (synchronous tx processing) with persistence via localStorage (src/main/app/logic/persistence.cljs) and model-layer mutations for all domain updates.",
+    "error_recovery": "N/A (evaluation only).",
+    "spec_interpretation": "Implements most features but deviates on: shorthand confirmation screen (missing), over-budget/overdraw/credit-limit confirmation prompts (toast only), recurring weekday numbering likely mismatched (1=Sunday vs spec 1=Monday), and lacks external share-to-app prefill.",
+    "stack_specific_notes": "Capacitor config present (capacitor.config.json) but app logic does not use Capacitor Preferences/Share APIs; persistence uses browser localStorage instead.",
+    "out_of_scope_additions": "None observed.",
+    "out_of_scope_omissions": "None beyond missing in-scope items listed in feature scores (F24, F28, F34)."
+  }
+}

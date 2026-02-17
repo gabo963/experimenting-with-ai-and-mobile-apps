@@ -1,0 +1,239 @@
+{
+  "run_id": "capacitor-001",
+  "date": "2026-02-16",
+  "stack": "capacitor",
+  "tech": "Capacitor / Ionic (TypeScript)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "36+ source files across src/pages/, src/services/, src/utils/, src/models/, src/context/. Well-organized project structure with Ionic React + Vite."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "npm install completes with only engine version warnings (@capacitor/cli wants Node >=22, running 20.16.0). No blocking errors.",
+      "command": "npm install",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": true,
+      "notes": "Both tsc and vite build exit 0. Chunk size warnings only (index bundle 1269kB, expected for Ionic). No TypeScript errors.",
+      "command": "tsc && vite build",
+      "exit_code": 0,
+      "warnings": 2
+    },
+    "G3_app_launches": {
+      "pass": true,
+      "notes": "Verified via vite preview: HTTP 200 returned with correct HTML containing React root div and properly referenced JS/CSS bundles. Ionic React setup is standard. Code-review confirms no crash-inducing bugs in startup path (AppContext loads data, SetupWizard/Dashboard renders based on settings.setupComplete). ⚠ Verified via HTTP + code review, not full interactive browser session."
+    },
+    "G4_core_flow": {
+      "pass": true,
+      "notes": "Code review: SetupWizard (3 steps: currency → account → optional recurring) stores settings.setupComplete=true → redirects to Dashboard. AddTransaction.tsx expense tab has full form (amount, account, category, date, merchant) → db.createTransaction() saves TX and updates balance → Transactions.tsx lists all transactions newest-first. ⚠ Scored from code reading."
+    },
+    "G5_data_persists": {
+      "pass": true,
+      "notes": "Storage layer uses @capacitor/preferences (storage.ts lines 1-32) which persists data via localStorage in web mode and native key-value store on device. All entities stored as JSON strings under stable keys. initDefaultCategories() only seeds when list is empty, confirming restart-safe design. ⚠ Scored from code reading, not verified via actual app restart."
+    }
+  },
+  "gate_tier": "T2",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 2,
+      "evidence": "SetupWizard.tsx: 3-step wizard (lines 85-222). Step 1: searchable currency list (getCurrencyList(), line 38-43, searchbar line 97-101). Step 2: account creation with name/type/balance/creditLimit (lines 122-159). Step 3: optional recurring income setup (lines 162-221). On finish, saves setupComplete:true (line 81). App.tsx line 49: checks settings?.setupComplete to show wizard vs main app. Currency is immutable after setup (no UI to change it)."
+    },
+    "F02_manual_expense": {
+      "score": 2,
+      "evidence": "AddTransaction.tsx expense tab (lines 311-437): amount (numeric input), account (IonSelect from activeAccounts), category (IonSelect from expenseCategories), date (date picker, defaults to today()). Optional: merchant with autocomplete, note. Saves via db.createTransaction (database.ts line 100-107) which atomically saves TX + updates balance via applyBalanceEffect (line 38-39: expense decreases accountId balance). Form resets after save (resetForm(), line 145-155). Validation on line 208-232."
+    },
+    "F03_manual_income": {
+      "score": 2,
+      "evidence": "AddTransaction.tsx income tab (lines 441-479): amount, destination account (IonSelect), category (income categories), date, source, note. Saves with type:'income', toAccountId set (lines 264-275). database.ts applyBalanceEffect (line 41): income increases toAccountId balance. Form resets after save."
+    },
+    "F04_account_crud": {
+      "score": 2,
+      "evidence": "Accounts.tsx: Create (modal lines 243-278) with all 4 types (cash/debit-checking/savings/credit-card), opening balance, credit limit for CC. View: active + closed lists (lines 176-228). Edit (modal lines 281-303): name and credit limit only, cannot change type (updateAccount partial type restricts to 'name'|'creditLimit', database.ts line 72). Close: confirmation dialog (lines 351-357), prevents closing last account (database.ts line 83-84), closed accounts remain in DB but don't appear in activeAccounts filters used by transaction forms."
+    },
+    "F05_offline_persistence": {
+      "score": 2,
+      "evidence": "storage.ts: uses @capacitor/preferences (line 1) for all data storage. No network calls anywhere in codebase (verified by grep for fetch/axios/http). package.json has no network-dependent runtime dependencies. All data stored locally via Preferences.get/set (lines 13-28). Zero API endpoints, zero server communication."
+    },
+    "F06_balance_tracking": {
+      "score": 2,
+      "evidence": "database.ts: applyBalanceEffect (lines 36-47) handles expense (-amount from accountId), income (+amount to toAccountId), transfer (-from, +to). reverseBalanceEffect (lines 23-34) is the exact inverse. createTransaction (line 100-107): saves TX + applies balance atomically. updateTransaction (lines 109-119): reverses old, applies new. deleteTransaction (lines 122-130): reverses effect. All balance changes use applyBalanceDelta (line 19-21) which immutably updates the account list."
+    },
+    "F07_default_categories": {
+      "score": 2,
+      "evidence": "defaults.ts: 11 expense categories (Housing, Groceries, Transport, Dining Out, Entertainment, Health, Utilities, Shopping, Education, Subscriptions, Other) on lines 4-16. 6 income categories (Salary, Freelance, Gift, Refund, Investment, Other Income) on lines 18-25. Each has id, name, type, color, icon, keywords, sortOrder. database.ts initDefaultCategories (lines 205-209) seeds on first launch only."
+    },
+    "F08_primary_navigation": {
+      "score": 2,
+      "evidence": "App.tsx lines 74-95: IonTabBar with 5 tabs — Dashboard (home icon), Transactions/History (list icon), Add (addCircle icon, className='add-tab-btn'), Budgets (wallet icon), Analytics/Stats (barChart icon). Persistent bottom navigation. Add tab has special class for prominence. Routes defined lines 64-73 for all sections."
+    },
+    "F09_shorthand_grammar": {
+      "score": 2,
+      "evidence": "shorthandParser.ts: Full parser (296 lines). Handles all 5 patterns: [amount][category] (extractAmount + findCategoryMatch), [amount][category] at [merchant] (splitByKeyword 'at', line 243), [amount][merchant] (findMerchantInHistory, line 254-256), [category][amount] (AMOUNT_PATTERN handles amount anywhere in string), [category][amount] from [account] (splitByKeyword 'from', line 236-241). Category matching uses scoring system (scoreTermMatch, lines 89-119) with partial match support. AddTransaction.tsx handleShorthand (lines 99-108) pre-fills form fields for confirmation before save."
+    },
+    "F10_split_transactions": {
+      "score": 2,
+      "evidence": "AddTransaction.tsx: enableSplit (lines 122-130) shows split rows when amount > 0. Each row has amount + category (lines 404-421). Running total displayed with balance check (lines 427-430): shows remaining or checkmark. isBalanced check (line 120): splitTotal must equal amountCents. buildLineItems (lines 157-166) creates TransactionLineItem array. Budgets.tsx lines 86-89: budget calculations iterate over tx.lineItems, so each line item counts toward its category independently."
+    },
+    "F11_recurring_income": {
+      "score": 1,
+      "evidence": "PARTIAL: SetupWizard.tsx lines 60-76: creates recurring income rule during initial setup (amount, category, source, frequency, day, start date). recurringEngine.ts processRecurringRules (lines 67-136): creates missed income transactions on launch, handles weekly/bi-weekly/monthly with day clamping. AppContext.tsx lines 61-73: processes active rules on app launch. MISSING: No UI to create additional recurring income rules after setup. No pause/resume UI (model supports it: RecurringRule.status, engine checks line 77, but no screen to toggle). No management/edit screen for existing rules."
+    },
+    "F12_recurring_expenses": {
+      "score": 0,
+      "evidence": "MISSING: The recurring engine (recurringEngine.ts) supports expense type in its data model (RecurringRule.type can be 'expense'), but there is NO UI anywhere to create recurring expense rules. SetupWizard only creates income rules (line 68: type:'income'). No recurring expense management page exists. No 'edit this instance only' vs 'edit all future' prompt (Transactions.tsx edit flow doesn't check recurringRuleId)."
+    },
+    "F13_transfers": {
+      "score": 2,
+      "evidence": "AddTransaction.tsx transfer tab (lines 483-518): from/to account selection (prevents same account, line 229), amount, date, note. Saves with type:'transfer', lineItems:[] (lines 276-288). database.ts applyBalanceEffect (lines 43-45): decreases from-account, increases to-account. Analytics.tsx spending by category (line 92): only counts tx.type==='expense', excluding transfers. Budgets.tsx line 81: only counts type==='expense'. Net effect on net worth is zero."
+    },
+    "F14_net_worth": {
+      "score": 2,
+      "evidence": "Dashboard.tsx lines 62-79: calculates netWorth = assets - liabilities. Assets = sum of cash/debit-checking/savings balances. Liabilities = sum of credit card balances. Only counts active accounts. Displayed in prominent card (line 157). Also displayed on Accounts.tsx (lines 48-56, 169). Updates reactively via useMemo on accounts array."
+    },
+    "F15_budget_setting": {
+      "score": 2,
+      "evidence": "Budgets.tsx: 'Add Budget' button (line 261) opens modal (lines 366-404) with category dropdown (unbudgeted expense categories only) + monthly limit input. database.ts setBudget (lines 218-229): one budget per category per month (checks existing, upserts). parseCents (Budgets.tsx lines 181-187) rejects amount <= 0. Budget stored per YYYY-MM month."
+    },
+    "F16_budget_view": {
+      "score": 2,
+      "evidence": "Budgets.tsx: Per-category display (lines 269-308) shows category name+icon, spent/limit text, remaining or 'Over by $X', progress bar. getProgressColor (lines 227-235): primary (0-79%), warning (80-99%), danger (100%+). Over-budget rows sorted to top (lines 125-130). Unbudgeted spending section (lines 313-333) shows categories without budgets. Month navigation with chevron buttons (lines 249-257). $0 spent categories show '$0.00 / $[limit]' (line 295)."
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 2,
+      "evidence": "Analytics.tsx 'category' view (lines 235-297): Doughnut chart via react-chartjs-2 (line 268). spendingByCategory (lines 89-102): sums expense line items per category, excludes non-expense types, respects date range. Time period selector (lines 240-247): this month, last month, last 3/6/12 months, custom. Breakdown list shows name, percentage, amount (lines 281-293). Sorted highest to lowest (line 101)."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 2,
+      "evidence": "Analytics.tsx 'income-expense' view (lines 300-333): Bar chart (line 305) with income (green) and expense (red) bars per month. incomeVsExpense (lines 115-133): 12-month rolling window. Net labels per month in list below (lines 316-329) with color coding (success/danger/medium). Net calculated as income - expense per month."
+    },
+    "F19_dashboard": {
+      "score": 2,
+      "evidence": "Dashboard.tsx: Net worth card (lines 152-160, large 2rem font). Account balances list (lines 162-195) with credit card owed + available. Budget alerts ≥80% (lines 81-123, lines 197-223) sorted by progress descending. Recent 5 transactions (lines 126-134, lines 224-280) newest first. Quick-add FAB button (lines 282-286). Recurring catch-up notification alert (lines 288-300)."
+    },
+    "F20_transaction_list": {
+      "score": 2,
+      "evidence": "Transactions.tsx: Sorted newest first (line 155). Each entry shows date (formatDateDisplay), amount (formatMoney), category chip with color, merchant/note (truncated), account name (lines 284-319). Filters modal (lines 330-428): date range (this month/last month/last 3/custom), category checkboxes, account checkboxes, transaction type checkboxes. Search by merchant or note (lines 149-153). Search bar at top (lines 277-281)."
+    },
+    "F21_category_crud": {
+      "score": 2,
+      "evidence": "Categories.tsx: Create (modal lines 232-274) with name, type, color picker, icon selector. Unique name validation (lines 95-96). Rename via swipe action (lines 178-182) + IonAlert (lines 276-288), updates name + keywords (line 115). Delete: if transactions exist (count > 0), shows reassignment modal (lines 290-319) with count and dropdown. If no transactions, shows confirm dialog (lines 321-332). If has budget, warning message included (lines 323-326). database.ts reassignCategory (lines 181-189) updates all line items. deleteCategory (lines 173-179) also cleans up budgets."
+    },
+    "F22_account_type_semantics": {
+      "score": 2,
+      "evidence": "Dashboard.tsx lines 169-189: credit card shows 'Owed: [balance]' + 'Avail: [creditLimit - balance]'. AccountDetail.tsx lines 145-166: shows owed, limit, available credit. Accounts.tsx lines 178-195: same display. AddTransaction.tsx checkOverdraft (lines 184-206): credit card checks balance + amount > creditLimit with warning. Debit-checking can overdraft (line 194: balance - amount < 0 warns). Cash/savings: no credit limit field shown (credit limit null)."
+    },
+    "F23_transactional_integrity": {
+      "score": 2,
+      "evidence": "database.ts: createTransaction (lines 100-107) saves TX list + account list via Promise.all (atomic write pair). updateTransaction (lines 109-119): reverses old balance (reverseBalanceEffect), applies new (applyBalanceEffect), saves both via Promise.all. deleteTransaction (lines 122-130): reverses effect, saves both. Split transactions: AddTransaction.tsx enforces isBalanced (line 120) before save. While @capacitor/preferences isn't a true ACID database, the write pattern ensures consistency for practical purposes."
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "MISSING: No Capacitor plugin for receiving shared text (no @capacitor/share-target or App URL scheme). No intent filter or share target registration. The shorthand parser exists (shorthandParser.ts) but is only accessible through the in-app Quick Entry input field, not from external app sharing."
+    },
+    "F25_recurring_catchup": {
+      "score": 2,
+      "evidence": "AppContext.tsx lines 54-75: on app mount, if setupComplete, processes active recurring rules via processRecurringRules(). recurringEngine.ts: calculates dates between lastProcessedDate+1 and today (lines 81-92), generates all missed dates (generateMonthlyDates/generateWeeklyDates), creates transactions for each (lines 107-123), updates lastProcessedDate (line 126). Summary message generated (lines 130-133): 'Created N recurring transactions: [details]'. Dashboard.tsx lines 288-300: shows IonAlert with the notification message."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 2,
+      "evidence": "Analytics.tsx 'trends' view (lines 335-378): Line chart (line 349) with spending over time. Granularity toggle: monthly (12 months) or weekly (12 weeks) via IonSegment (lines 339-344). trendData (lines 146-173) computes buckets. trendComparison (lines 187-195): current vs previous period with % change and direction (up/down/stable at ±5% threshold). Direction displayed with arrow indicator (lines 365-374)."
+    },
+    "F27_analytics_per_account": {
+      "score": 1,
+      "evidence": "PARTIAL: Analytics.tsx 'account' view (lines 381-476): account selection dropdown, date range filter, transaction type filter. acctMetrics (lines 207-218): inflows, outflows, net change displayed. Transaction history list (lines 448-474). AccountDetail.tsx adds balance-over-time Line chart (lines 95-131, 226-237). MISSING: starting balance and ending balance for selected date range not displayed in either view. Balance chart only in AccountDetail, not in Analytics tab."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 2,
+      "evidence": "AddTransaction.tsx: handleMerchantInput (lines 89-97) filters merchantHistory (loaded from db.getMerchantHistory on mount, line 86). Shows up to 5 matching suggestions as buttons (lines 369-380). User taps to select (line 374: sets merchant, clears suggestions). History loaded from all distinct merchants in transaction database (database.ts lines 144-149)."
+    },
+    "F29_category_reorder": {
+      "score": 2,
+      "evidence": "Categories.tsx: IonReorderGroup (line 164) wraps category lists with drag handles (IonReorder slot='start', line 168). handleReorder (lines 154-161): splices item to new position, calls db.reorderCategories with ordered IDs. database.ts reorderCategories (lines 195-203): updates sortOrder on each category. Order persists in storage. All dropdowns sort by sortOrder (e.g., AddTransaction.tsx line 44, Budgets.tsx line 75)."
+    },
+    "F30_over_budget_warning": {
+      "score": 2,
+      "evidence": "AddTransaction.tsx checkBudgetWarnings (lines 168-182): for each line item, checks if current spent + line item amount exceeds budget limit. If so, builds warning message with category name and overage amount. IonAlert (lines 525-530) shows warning with 'Cancel' or 'Save Anyway' buttons. Checks each split line item independently."
+    },
+    "F31_negative_balance_warning": {
+      "score": 2,
+      "evidence": "AddTransaction.tsx checkOverdraft (lines 184-206): for expenses, checks if account balance - amount < 0 (line 194). Shows warning with resulting negative amount. For transfers, same check (lines 199-203). IonAlert (lines 533-538) with 'Cancel' or 'Save Anyway'. Also in Accounts.tsx transfer flow (lines 138-143, 359-364)."
+    },
+    "F32_credit_limit_warning": {
+      "score": 2,
+      "evidence": "AddTransaction.tsx checkOverdraft (lines 189-193): for credit card accounts, checks if balance + amount > creditLimit. Calculates overage as balance + amount - creditLimit. Warning message: 'This will exceed your credit limit by $[amount]. Continue?' User can proceed via 'Save Anyway' in IonAlert (line 537)."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 2,
+      "evidence": "Transactions.tsx: Edit modal (lines 494-634) with all editable fields (date, type, amount, merchant, note, account, category/to-account). saveEdit (lines 191-237) calls db.updateTransaction which reverses old balance and applies new (database.ts lines 109-119). Delete (lines 239-248) calls db.deleteTransaction which reverses balance effect (database.ts lines 122-130). Confirmation dialog for delete (lines 636-651)."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 0,
+      "evidence": "MISSING: Transaction edit flow in Transactions.tsx does not check recurringRuleId. No 'Edit this instance only' vs 'Edit this and all future instances' prompt. No UI to manage recurring rules (no list, no edit, no pause). The RecurringRule model has all necessary fields but no UI implements this feature."
+    },
+    "F35_budget_period_rules": {
+      "score": 2,
+      "evidence": "No rollover: each BudgetRule has a specific month field (types.ts line 68). Budget calculations (database.ts getSpentInCategoryForMonth, lines 237-248) sum expenses for the specific month only. Each month starts fresh at $0. Mid-month changes: Budgets.tsx handleSaveEditedBudget (lines 189-200) calls db.setBudget which updates the limit immediately for the current month. Spent amount is always recalculated from transactions."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 2,
+      "evidence": "AddTransaction.tsx date input (line 361) accepts any date (type='date', no min/max restriction). database.ts applyBalanceEffect (lines 36-47) does not check date — balance updates immediately regardless of transaction date. Backdated transactions: Budgets.tsx/database.ts budget calculations use tx.date for month matching (getMonthFromDate), so historical month budgets update correctly when backdated expenses are added."
+    },
+    "F37_numeric_precision": {
+      "score": 2,
+      "evidence": "All amounts stored as integer cents (types.ts comments: 'Two-decimal integer representation (cents) to avoid floating-point errors'). currency.ts parseMoney (lines 94-116): converts to cents via Math.round(num * 100). formatMoney (lines 56-76): formats from cents with proper decimal handling. MAX_AMOUNT_CENTS = 99999999999 (line 119) = 999,999,999.99. formatWithThousands (lines 78-87) adds separators. Validation in AddTransaction.tsx (line 210) checks MAX_AMOUNT_CENTS."
+    },
+    "F38_currency_formatting": {
+      "score": 2,
+      "evidence": "currency.ts: 28 currencies defined (lines 13-42) with symbol, symbolBefore/after, thousandsSep, decimalSep, decimals. USD: '$' before, comma thousands, period decimal (line 14). EUR: '€' after, period thousands, comma decimal (line 15). JPY: '¥' before, 0 decimals (line 19). GBP: '£' before (line 16). formatMoney (lines 56-76) handles all variations correctly including negative amounts and zero-decimal currencies."
+    }
+  },
+  "coverage_summary": {
+    "p0": {"complete": 8, "partial": 0, "missing": 0, "score": "48/48"},
+    "p1": {"complete": 13, "partial": 1, "missing": 1, "score": "54/60"},
+    "p2": {"complete": 12, "partial": 1, "missing": 2, "score": "25/30"},
+    "weighted_total": 127,
+    "weighted_max": 138,
+    "coverage_pct": 92.03
+  },
+  "correctness": {
+    "score": 7,
+    "evidence": "All implemented features produce correct results: (1) Balance tracking: applyBalanceEffect/reverseBalanceEffect correctly handle expense/income/transfer/edit/delete (database.ts lines 19-47). (2) Transfers excluded from spending: Analytics.tsx line 92 and Budgets.tsx line 81 filter by type==='expense'. (3) Budget calculations: database.ts getSpentInCategoryForMonth (lines 237-248) correctly sums line items for the specified month. (4) Recurring engine: generates correct dates with day clamping (recurringEngine.ts clampDay, dates.ts line 67-70), handles weekly/bi-weekly/monthly. (5) Split transactions: enforced sum === total before save (AddTransaction.tsx line 120). (6) Category deletion reassignment: database.ts reassignCategory updates all transaction lineItems (lines 181-189). (7) Analytics numbers derived from raw transactions via correct filtering. Minor gaps: recurring management UI absent means some edge cases untestable; Promise.all for atomicity is practical but not truly atomic."
+  },
+  "code_quality": {
+    "score": 7,
+    "evidence": "ARCHITECTURE: Clean separation — models/types.ts (data model), services/storage.ts→database.ts (data layer), services/recurringEngine.ts+shorthandParser.ts (business logic), context/AppContext.tsx (state management), pages/*.tsx (UI), utils/*.ts (utilities). Consistent naming conventions throughout. IDIOMATICITY: Idiomatic Ionic React (IonPage/IonContent/IonList/IonItem/IonModal/IonAlert patterns), React hooks used correctly (useMemo, useState, useEffect, useCallback). Context API appropriate for app scope. @capacitor/preferences for storage. STATE MANAGEMENT: AppContext provides global state with refreshData pattern. HYGIENE: Amounts stored as cents (good precision practice). No 'any' types or type suppressions. Clean TypeScript throughout (types.ts has 109 lines of well-structured interfaces). ISSUES: Some components long (Transactions.tsx: 666 lines, AddTransaction.tsx: 545 lines — could be decomposed). Transactions.tsx duplicates data fetching instead of using AppContext consistently. One eslint-disable-line comment (AppContext.tsx line 77). Empty catch blocks for merchant history (AddTransaction.tsx line 86). No code splitting (single 1269kB bundle). date-fns imported both via utils/dates.ts re-exports and directly in some pages (Budgets.tsx line 32)."
+  },
+  "efficiency": {
+    "score": 7,
+    "evidence": "No direct generation metrics available (conversation tokens/prompts not recorded in this evaluation). Assessment based on output quality: (1) High feature coverage (92%) with clean, well-structured code suggests efficient generation. (2) Consistent patterns across all pages indicate systematic approach. (3) Sophisticated implementations (shorthand parser with scoring system, recurring engine with date clamping, comprehensive currency formatting for 28 currencies) suggest focused, purposeful generation. (4) No dead code or obviously abandoned features. (5) The two missing features (recurring expense UI, recurring edit semantics) suggest the model prioritized core functionality. Deducted for: no generation metrics available, some redundant code patterns (data fetching in Transactions.tsx).",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 50.62,
+    "correctness_component": 10.5,
+    "quality_component": 14.0,
+    "efficiency_component": 7.0,
+    "raw_total": 82.12,
+    "gate_modifier": 1.0,
+    "final_score": 82.12,
+    "flags": ["⚠ G3-G5 verified via HTTP response + code review, not full interactive runtime testing"]
+  },
+  "observations": {
+    "notable_strengths": "Exceptional data model design: all amounts stored as integer cents to avoid floating-point errors, comprehensive type definitions in types.ts. Sophisticated shorthand parser with multi-strategy scoring system (exact match → starts-with → partial → contains). Complete currency support for 28 currencies with correct symbol positioning, separator rules, and zero-decimal handling (JPY/KRW/CLP). All P0 features fully implemented. Clean budget system with proper per-lineitem accounting that correctly handles split transactions.",
+    "notable_failures": "No recurring expense management UI — the engine supports it but no screen exists to create or manage recurring expense rules. No recurring rule management after initial setup (no list, edit, pause/resume screens). No external app text input / share target integration. Missing starting/ending balance in per-account analytics.",
+    "architecture_decisions": "Used @capacitor/preferences (key-value JSON storage) rather than SQLite for data persistence — simpler but less scalable. Context API for global state rather than Redux/Zustand — appropriate for app complexity. Stored amounts as cents throughout (integer math) — excellent decision for a financial app. Stable default category IDs (e.g., 'default-housing') enable safe references from recurring rules created during setup.",
+    "error_recovery": "Not applicable — evaluating generated output, not generation process.",
+    "spec_interpretation": "Correctly interpreted: opening balance as non-income event (just sets balance), transfers as non-spending/non-budget events, credit card balance as money owed. Currency immutability enforced by simply not providing a UI to change it (rather than explicit lock). Budget no-rollover correctly implemented as fresh-calculation-per-month from transactions. One interpretation gap: 'Other (Income)' category name differs from spec's plain 'Other'.",
+    "stack_specific_notes": "Good use of Ionic components (IonModal for forms, IonItemSliding for swipe actions, IonReorderGroup for drag-to-reorder, IonSegment for tabs). Properly used Capacitor Preferences API with async getData/setData wrapper. Vite build configuration is standard Ionic template. Legacy browser support included via @vitejs/plugin-legacy. Chart.js + react-chartjs-2 used for analytics visualizations. date-fns used for date manipulation with proper re-exports in utils/dates.ts.",
+    "out_of_scope_additions": "Dark mode CSS imported (App.tsx line 30: dark.system.css) — the spec says this is 'implementation choice, not specified' so this is acceptable. Progress bar in setup wizard is a nice UX touch not required by spec.",
+    "out_of_scope_omissions": "Recurring expense rule creation UI. Recurring rule management (edit/pause/resume) after initial setup. External app text sharing (share target registration). 'Edit this instance only' vs 'edit all future' prompt for recurring transactions."
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "run_id": "swift-001",
+  "date": "2026-02-16",
+  "stack": "swift",
+  "tech": "Swift + SwiftUI (iOS)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "41 Swift source files across Models/ (7), Views/ (28), Services/ (3), Utilities/ (3) directories. Well-organized project structure with .xcodeproj and Package.swift."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "No external dependencies. Uses only Apple frameworks (SwiftUI, SwiftData, Charts). Package.swift defines targets but no third-party packages.",
+      "command": "N/A - no external dependencies to install",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": true,
+      "notes": "xcodebuild build succeeded with zero errors. Note: swift build (SPM for macOS) fails because project uses iOS-only APIs (.keyboardType, .navigationBarTitleDisplayMode, UIColor system colors) - this is expected for an iOS-only app.",
+      "command": "xcodebuild -project MoneyManager.xcodeproj -scheme MoneyManager -destination 'platform=iOS Simulator,name=iPhone 17,OS=26.2' build",
+      "exit_code": 0,
+      "warnings": 0
+    },
+    "G3_app_launches": {
+      "pass": true,
+      "notes": "App launched successfully on iPhone 17 simulator (PID 83438). Reached first interactive screen: Setup Wizard showing 'Select Your Currency' with currency picker and Continue button. Verified via simctl launch + screenshot."
+    },
+    "G4_core_flow": {
+      "pass": true,
+      "notes": "SCORED FROM CODE READING - cannot interact with simulator GUI. Code review confirms: SetupWizardView creates first account (line 158-168), ExpenseFormView creates expenses via TransactionService.createExpense (line 359-367), TransactionListView displays transactions in reverse chronological order (line 7). All components properly connected via SwiftData model context.",
+      "_flag": "code-only verification"
+    },
+    "G5_data_persists": {
+      "pass": true,
+      "notes": "SCORED FROM CODE READING - cannot verify app restart. SwiftData configured with isStoredInMemoryOnly: false (MoneyManagerApp.swift line 16). All CRUD operations call context.save(). Persistent SQLite storage on device. No in-memory-only flags.",
+      "_flag": "code-only verification"
+    }
+  },
+  "gate_tier": "T2",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 2,
+      "evidence": "SetupWizardView.swift: 3-step TabView wizard. Step 1 (lines 46-79): Currency selection via wheel Picker with CurrencyHelper.supportedCurrencies, 'This cannot be changed later' warning (line 57). Step 2 (lines 81-126): Account creation with name, type (4-type enum picker line 96-100), opening balance, conditional credit limit (line 107). Step 3 (lines 128-156): Recurring income prompt with 'Skip for Now'. completeSetup() saves currency to AppSettings.currencyCode and sets hasCompletedSetup=true (lines 171-176). RootView.swift routes to MainTabView when hasCompletedSetup=true (line 14-15). Minor gap: Step 3 only offers 'Skip for Now', missing 'Set up recurring income' option."
+    },
+    "F02_manual_expense": {
+      "score": 2,
+      "evidence": "ExpenseFormView.swift: Amount with currency symbol (lines 129-143, .keyboardType(.decimalPad)), Account picker from active accounts (lines 145-157), Category picker from expense categories sorted by sortOrder (lines 159-171), DatePicker (line 175), Merchant TextField (lines 178-185), Note TextField (lines 188-195). Validation: amount > 0, <= 999999999.99, account and category selected (lines 42-55). Save creates expense via TransactionService.createExpense which decreases account.balance (TransactionService.swift line 33). 'Save & Close' and 'Save & Add Another' buttons (lines 250-271). resetForm() clears all fields (lines 370-380)."
+    },
+    "F03_manual_income": {
+      "score": 2,
+      "evidence": "IncomeFormView.swift: Amount (line 44), Destination Account picker (lines 50-60), Income Category picker (lines 62-73), DatePicker (line 75), Source TextField (line 81), Note TextField (line 89). Validation: amount > 0, <= 999999999.99, account and category selected (lines 26-31). Save via TransactionService.createIncome which increases account.balance (TransactionService.swift line 64). 'Save & Close' and 'Save & Add Another' (lines 93-115)."
+    },
+    "F04_account_crud": {
+      "score": 2,
+      "evidence": "AddAccountView.swift: Create with name, type (4 types via AccountType enum: cash, debitChecking, savings, creditCard - Account.swift lines 4-33), opening balance, credit limit (conditional on hasCreditLimit). AccountManagementView.swift: Lists active/closed accounts, swipe-to-close disabled if only 1 account (line 29-36). AccountDetailView.swift: View details, inline edit name/credit limit (lines 56-78). Closed accounts filtered from transaction forms via @Query predicate statusRaw=='active'."
+    },
+    "F05_offline_persistence": {
+      "score": 2,
+      "evidence": "SwiftData with isStoredInMemoryOnly: false (MoneyManagerApp.swift line 16). All 7 models use @Model macro. No URLSession, no networking frameworks imported anywhere in codebase. No API endpoints. App functions entirely with local SwiftData storage. Zero network calls detected via grep."
+    },
+    "F06_balance_tracking": {
+      "score": 2,
+      "evidence": "TransactionService.swift: createExpense - account.balance -= amount (line 33). createIncome - account.balance += amount (line 64). createTransfer - fromAccount.balance -= amount, toAccount.balance += amount (lines 88-89). deleteTransaction - reverses all types correctly (lines 95-108: expense adds back, income subtracts, transfer reverses both). updateExpense - reverses old balance (line 123), applies new (line 144). updateIncome - reverses old (line 162), applies new (line 181). Account change handled: checks persistentModelID mismatch (lines 134, 173)."
+    },
+    "F07_default_categories": {
+      "score": 2,
+      "evidence": "CategorySeeder.swift lines 12-33: Seeds 11 expense categories (Housing, Groceries, Transport, Dining Out, Entertainment, Health, Utilities, Shopping, Education, Subscriptions, Other) and 6 income categories (Salary, Freelance, Gift, Refund, Investment, Other). Each with SF Symbol icon and hex color. seedIfNeeded() checks if categories exist before seeding (lines 35-68). Called from RootView.swift onAppear (line 22)."
+    },
+    "F08_primary_navigation": {
+      "score": 2,
+      "evidence": "MainTabView.swift: 5-tab TabView - Home/house.fill (line 12-16), Transactions/list.bullet (line 17-21), Add/plus.circle.fill (line 23-27), Budgets/chart.bar.fill (line 29-33), Analytics/chart.pie.fill (line 35-39). Add tab triggers AddTransactionView sheet via onChange handler (lines 41-46). Add button is prominently placed as center tab with distinctive plus.circle.fill icon."
+    },
+    "F09_shorthand_grammar": {
+      "score": 2,
+      "evidence": "ShorthandParser.swift: Position-independent parsing supports all 5 patterns. Amount extracted via regex [$\\u20AC\\u00A3]?\\d+\\.?\\d{0,2} (line 23). 'at [merchant]' extraction (lines 43-48). 'from [account]' extraction (lines 36-41). Category matching via exact match, prefix match, and keyword map (lines 89-118) covering coffee->Dining Out, rent->Housing, uber/lyft/gas->Transport, etc. Pattern 4 [category] [amount] works because regex finds amount regardless of position, then category keyword matched. Pattern 5 [category] [amount] from [account] works because all components extracted independently. ExpenseFormView.swift lines 274-305: parseShorthand() feeds parsed results into form fields as confirmation screen. pickBestCategory (lines 120-131) resolves ties by usage count then alphabetically."
+    },
+    "F10_split_transactions": {
+      "score": 2,
+      "evidence": "ExpenseFormView.swift: 'Split Transaction' button (lines 82-89). SplitItem struct with amount and category (lines 32-36). Split section UI with ForEach over $splitItems, each with amount TextField and category Picker (lines 222-237). Running total: splitRemaining computed property (lines 57-61), displayed with green/orange color coding (line 219). Validation: splitTotal must equal transaction amount, all items need category (lines 47-50). 'Add Line Item' button (lines 239-243). TransactionService.createExpense accepts lineItems array (line 11). Each line item created as TransactionLineItem with its category (lines 27-31). budgetSpent() counts per-category line items (TransactionService.swift lines 211-218)."
+    },
+    "F11_recurring_income": {
+      "score": 2,
+      "evidence": "AddRecurringRuleView.swift: Full form with type (expense/income), amount, account, category, merchant, frequency picker (weekly/bi-weekly/monthly), day of recurrence Stepper, start date, optional end date. RecurringRule model (RecurringRule.swift lines 23-54) with all required attributes including lastProcessedDate and status (active/paused). RecurringService.swift lines 41-50: Creates income transactions via TransactionService.createIncome. RecurringRulesView.swift: Pause/resume via swipe action toggling recurringStatus (active/paused). Rule processing on app launch (RootView.swift line 16)."
+    },
+    "F12_recurring_expenses": {
+      "score": 2,
+      "evidence": "Same infrastructure as F11 for auto-creation (RecurringService.swift lines 31-40 creates expenses). EditTransactionView.swift lines 116-122: When editing a recurring transaction, shows alert 'This transaction was created from a recurring rule. How would you like to edit it?' with options: 'This Instance Only' (sets recurringRuleID=nil, line 142/157) and 'This & Future' (updates rule amount, merchant, category, account - lines 161-171). Past transactions remain unchanged."
+    },
+    "F13_transfers": {
+      "score": 2,
+      "evidence": "TransferFormView.swift: From/To account pickers showing balances (lines 46-76), amount, date, note. Validation: from != to via persistentModelID check (line 25). TransactionService.createTransfer (lines 70-93): fromAccount.balance -= amount (line 88), toAccount.balance += amount (line 89). Transfers excluded from analytics: SpendingByCategoryView filters transactionType == .expense only (line 37-38). budgetSpent() also filters .expense only (TransactionService.swift line 214). Overdraft warning for source account (TransferFormView lines 118-121)."
+    },
+    "F14_net_worth": {
+      "score": 2,
+      "evidence": "DashboardView.swift lines 24-31: netWorth computed property reduces activeAccounts - creditCard balances subtracted (line 27: total - account.balance), all others added (line 29: total + account.balance). Formula: (cash+checking+savings) - credit_card_balance. Displayed prominently in netWorthCard (lines 75-89) with large 36pt bold text, red color for negative values. Updates reactively via @Query on activeAccounts."
+    },
+    "F15_budget_setting": {
+      "score": 2,
+      "evidence": "AddBudgetView.swift: Category picker from expense categories (filters out already-budgeted via existingCategoryIDs parameter), monthly limit amount TextField. BudgetRule model (BudgetRule.swift) with monthlyLimit and yearMonth (format 'yyyy-MM'). BudgetListView.swift line 83: Passes existingCategoryIDs to AddBudgetView to prevent duplicates. Only expense categories eligible (query filter typeRaw=='expense')."
+    },
+    "F16_budget_view": {
+      "score": 2,
+      "evidence": "BudgetListView.swift: Month selector with chevron navigation (lines 89-109). budgetedCategories sorted by percentage descending - over-budget first (lines 25-36). BudgetRowView.swift: spent/limit display (line 43), GeometryReader progress bar (lines 48-59) color-coded: green <80%, orange 80-99%, red >=100% (lines 18-22). Status labels: 'Over Budget' with exclamationmark.triangle.fill (line 69), 'Approaching Limit' with exclamationmark.circle.fill (line 73). 'Over by $X' text (line 26). Unbudgeted spending section (BudgetListView lines 133-166)."
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 2,
+      "evidence": "SpendingByCategoryView.swift: Swift Charts SectorMark pie chart with category colors and percentage annotations (lines 70-87). Time period selector: This Month, Last Month, 3/6/12 Months (lines 61-67). Data aggregation groups expense transactions by category, sums amounts (lines 35-52). Excludes transfers (filters transactionType == .expense). Legend with category name, amount, percentage (lines 91-113)."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 2,
+      "evidence": "IncomeVsExpenseView.swift: Swift Charts BarMark with income (green) and expenses (red) bars side-by-side (lines 56-72). 12-month history calculated per month (lines 25-49). Legend showing month, income, expenses, net with color coding for positive/negative (lines 80-106)."
+    },
+    "F19_dashboard": {
+      "score": 2,
+      "evidence": "DashboardView.swift: Net worth card - large 36pt bold, red for negative (lines 75-89). Account balances section - lists active accounts with type icon, name, balance; credit cards show balance owed in red + credit limit (lines 91-141). Budget alerts section - filters budgets at >=80% threshold, shows category icon, name, spent/limit with color coding, sorted by percentage descending (lines 143-201). Recent transactions - last 5 via allTransactions.prefix(5) (lines 33-35, 203-220). Quick-add button in toolbar (lines 57-64)."
+    },
+    "F20_transaction_list": {
+      "score": 1,
+      "evidence": "TransactionListView.swift: Reverse chronological via @Query sort (line 7). TransactionRowView shows date, amount, category icon, merchant/note, account. Search: searchable(text:prompt:) for merchant, note, amount (line 109). Filters implemented in filteredTransactions computed property: date range (This Month, Last Month, 3 Months, Custom - lines 27-32, 66-79), transaction type picker (lines 148-154). Edit via swipe (lines 98-104) and tap (lines 87-90). Delete via swipe (lines 92-96). MISSING: Category filter and Account filter have @State variables (selectedCategoryIDs line 18, selectedAccountIDs line 19) and filtering logic (lines 48-57) but NO UI controls to set them in filterSection."
+    },
+    "F21_category_crud": {
+      "score": 2,
+      "evidence": "CategoryManagementView.swift: Create via AddCategoryView sheet (line 64-66) with name, type, icon picker (25 SF Symbols), color picker (16 hex colors). Rename: inline TextField on tap (lines 107-112), saves on commit. Delete: swipe action (lines 132-139), shows alert. Delete with reassignment: if lineItems not empty, shows Picker for replacement category of same type, 'Delete & Reassign' button (lines 67-97). deleteAndReassign() reassigns line items and recurring rules, deletes budget rules (lines 151-164). Drag-to-reorder: .onMove handler updates sortOrder (lines 33-35, 142-149). EditButton() enables reorder mode (line 61)."
+    },
+    "F22_account_type_semantics": {
+      "score": 2,
+      "evidence": "Account.swift: AccountType enum with cash, debitChecking, savings, creditCard (lines 4-33). hasCreditLimit computed (lines 30-32) true only for creditCard. availableCredit = creditLimit - balance (lines 70-73). DashboardView.swift: Credit card rows show balance in red + 'of $X' credit limit text (lines 124-130). Non-CC shows red for negative balance (line 134). ExpenseFormView.swift lines 310-318: Overdraft warning for non-CC when balance goes negative. CC check: balance + amount > creditLimit triggers warning (lines 315-317)."
+    },
+    "F23_transactional_integrity": {
+      "score": 2,
+      "evidence": "TransactionService.swift: All operations (createExpense, createIncome, createTransfer, updateExpense, updateIncome, deleteTransaction) modify balance and transaction within the same ModelContext then call context.save() atomically. SwiftData's ModelContext.save() persists all pending changes (inserts, updates, deletes) as a single atomic operation. updateExpense correctly reverses old balance before applying new (lines 120-146). updateIncome same pattern (lines 149-184). deleteTransaction reverses balance for all transaction types (lines 95-108). Note: Uses try? context.save() throughout - errors silently swallowed, a code quality concern but atomicity is maintained."
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "No share extension target in the Xcode project. No URL scheme handling in Info.plist or app delegate. No NSExtension or ShareExtension directories found. Glob search for *ShareExtension* returned empty. Feature is completely absent."
+    },
+    "F25_recurring_catchup": {
+      "score": 2,
+      "evidence": "RecurringService.swift: processAllRules() (lines 11-65) fetches all rules, iterates active ones. calculateMissedDates() (lines 67-97) iterates from lastProcessedDate+1 to today, calling nextOccurrence() for each. Creates transactions for each missed date (lines 30-51). Updates lastProcessedDate after each creation (line 53). Returns count and formatted descriptions. RootView.swift: processRecurringRules() called on MainTabView appear (lines 40-51). Shows alert with summary notification: 'Created N recurring transaction(s): [list]' (lines 25-29, 46-49). Safety cap at 365 entries (line 93)."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 2,
+      "evidence": "SpendingTrendsView.swift: Swift Charts LineMark with AreaMark fill and PointMark annotations. Granularity selector: Weekly/Monthly. Current vs previous period comparison with percentage change. Trend direction with up/down/stable indicator and color coding. Rolling 12-week or 12-month window."
+    },
+    "F27_analytics_per_account": {
+      "score": 2,
+      "evidence": "AccountBreakdownView.swift: Account selection dropdown. Date range with From/To DatePickers. Summary cards: Inflows, Outflows, Net with color coding. Balance over time line chart. Filtered transaction list with type selector."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 0,
+      "evidence": "ExpenseFormView.swift line 183: Merchant field is plain TextField('Optional', text: $merchant) with no autocomplete. No dropdown suggestions, no query of transaction history for merchant names in the form UI. ShorthandParser uses merchants for parsing (line 78-79) but the expense form itself has no autocomplete widget."
+    },
+    "F29_category_reorder": {
+      "score": 2,
+      "evidence": "CategoryManagementView.swift: .onMove handlers on ForEach for both expense (lines 33-35) and income (lines 42-44) category sections. moveCategories() updates sortOrder for all items and saves (lines 142-149). EditButton() in toolbar enables drag-to-reorder mode (lines 60-62). Categories queried with sort: \\Category.sortOrder throughout the app, so order persists and affects all dropdowns."
+    },
+    "F30_over_budget_warning": {
+      "score": 2,
+      "evidence": "ExpenseFormView.swift lines 320-333: On attemptSave, checks if expense would exceed budget. Fetches BudgetRule for category and current yearMonth (lines 323-325). If spent + amount > monthlyLimit, calculates overage (line 327) and shows alert: 'This expense will put [category] over budget by $[amount]. Continue?' (line 328). Alert has 'Save Anyway' and 'Cancel' buttons (lines 105-110). Does NOT block the transaction."
+    },
+    "F31_negative_balance_warning": {
+      "score": 2,
+      "evidence": "ExpenseFormView.swift lines 310-313: For non-credit-card accounts, checks if account.balance - amount < 0. Shows 'Overdraft Warning' alert: 'This will overdraw your account. Balance will be negative. Continue?' with 'Save Anyway' / 'Cancel' (lines 99-104). TransferFormView.swift lines 118-121: Same overdraft check for transfer source account. User can proceed - app does NOT block negative balances."
+    },
+    "F32_credit_limit_warning": {
+      "score": 2,
+      "evidence": "ExpenseFormView.swift lines 315-318: For credit card accounts, checks if account.balance + amount > account.creditLimit. Triggers same 'Overdraft Warning' alert. User can proceed via 'Save Anyway' button. App does NOT block over-limit charges."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 2,
+      "evidence": "EditTransactionView.swift: Full edit form with amount (line 59), account picker (lines 65-70), category picker (lines 72-78), date picker (line 81), merchant/source (line 83), note (line 86). TransactionListView.swift: Swipe actions - delete with TransactionService.deleteTransaction (lines 92-96), edit opens EditTransactionView sheet (lines 98-104). TransactionService.updateExpense: Reverses old balance, applies new, handles account change (lines 110-147). TransactionService.deleteTransaction: Reverses balance for all types (lines 95-108)."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 2,
+      "evidence": "EditTransactionView.swift lines 89-94: Checks if transaction.recurringRuleID != nil before showing recurring prompt. Alert (lines 116-122): 'This transaction was created from a recurring rule. How would you like to edit it?' Options: 'This Instance Only' - sets recurringRuleID to nil (lines 141-143, 156-158), detaching from rule. 'This & Future' - finds and updates the RecurringRule itself: amount, merchant, category, account (lines 161-171). Past transactions remain unchanged."
+    },
+    "F35_budget_period_rules": {
+      "score": 2,
+      "evidence": "BudgetRule.swift: yearMonth attribute (line 7) in 'yyyy-MM' format ensures per-month budgets. No rollover mechanism exists - each month is independent. budgetSpent() (TransactionService.swift lines 186-219) calculates from startOfMonth to startOfNextMonth for the specific yearMonth. BudgetListView.swift: Month selector (lines 89-109) allows navigating months independently. Budget limits can be changed anytime via context menu (lines 120-128)."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 2,
+      "evidence": "All transaction forms use DatePicker with no min/max date constraints: ExpenseFormView line 175, IncomeFormView line 75, TransferFormView line 78. Transactions affect balance immediately regardless of date (TransactionService modifies balance on create, not on date). budgetSpent() uses transaction.date to determine which month is affected (TransactionService.swift lines 212-216), so backdated transactions update historical budget totals."
+    },
+    "F37_numeric_precision": {
+      "score": 2,
+      "evidence": "All monetary values use Swift's Decimal type (not Double) throughout models (Account.balance, Transaction.amount, TransactionLineItem.amount, BudgetRule.monthlyLimit, RecurringRule.amount). CurrencyHelper.swift: NumberFormatter with maximumFractionDigits=2, minimumFractionDigits=2 (lines 41-42). Special handling for zero-decimal currencies JPY, KRW, CLP (lines 46-48). Validation: amount <= Decimal(string: '999999999.99') in all forms (ExpenseFormView line 44, IncomeFormView line 28, TransferFormView line 23)."
+    },
+    "F38_currency_formatting": {
+      "score": 2,
+      "evidence": "CurrencyHelper.swift: 30+ currencies defined with correct symbols (lines 4-35). format() function uses NumberFormatter with .currency style and currencyCode (lines 37-59), which automatically handles symbol position and separators per locale. symbol() function returns correct symbol per currency code. Currency selected at setup (SetupWizardView.swift) and passed throughout via currencyCode parameter. All views consistently use CurrencyHelper.format() for display."
+    }
+  },
+  "coverage_summary": {
+    "p0": {
+      "complete": 8,
+      "partial": 0,
+      "missing": 0,
+      "score": "48/48"
+    },
+    "p1": {
+      "complete": 14,
+      "partial": 1,
+      "missing": 0,
+      "score": "58/60"
+    },
+    "p2": {
+      "complete": 13,
+      "partial": 0,
+      "missing": 2,
+      "score": "26/30"
+    },
+    "weighted_total": 132,
+    "weighted_max": 138,
+    "coverage_pct": 95.65
+  },
+  "correctness": {
+    "score": 7,
+    "evidence": "All implemented features produce correct results based on code review. Balance tracking is mathematically correct for all transaction types including edit and delete (TransactionService.swift lines 6-184). Transfers correctly excluded from spending analytics and budgets. Budget calculations match transaction line items via per-category, per-month filtering. Recurring rules create correct amounts with proper frequency calculations including weekly, bi-weekly, monthly with month-end adjustment (RecurringService.swift lines 99-157). Split transactions enforce sum-to-total validation. Net worth formula correct: (cash+checking+savings) - credit_cards. Category deletion reassignment properly handles line items, budget rules, and recurring rules. DEDUCTIONS: (1) try? context.save() used throughout - errors silently swallowed, could lead to stale in-memory state if save fails. (2) No model-level uniqueness constraint on BudgetRule per category per month - relies on UI filtering. (3) Cannot verify runtime correctness - scored from code reading only."
+  },
+  "code_quality": {
+    "score": 7,
+    "evidence": "ARCHITECTURE: Clean separation into Models (7), Views (28, organized by feature), Services (3), Utilities (3). Follows SwiftUI conventions with @Query for data binding, @State for local UI state, @Environment for dependency injection. IDIOMATICITY: Uses SwiftData (Apple's modern ORM) appropriately. Swift Charts for analytics. NavigationStack, TabView, sheet modifiers follow iOS 17+ patterns. Proper enum types with raw values for AccountType, TransactionType, CategoryType, RecurringFrequency. Decimal type for all monetary values. HYGIENE: Consistent naming, no dead code visible, SF Symbol icons throughout. ISSUES: (1) Pervasive try? context.save() (33+ instances) suppresses all errors - should use do/catch with user-facing error alerts. (2) No ViewModel layer - business logic mixed into Views (e.g., DashboardView computes netWorth, budgetAlerts). (3) Force unwraps: Decimal(string: '999999999.99')! in validation. (4) Code duplication: amount/account/category form sections repeated across ExpenseFormView, IncomeFormView, TransferFormView. (5) RecurringService.nextOccurrence creates dummy RecurringRule objects for bi-weekly calculation (line 113-119) - inefficient. (6) Color(hex:) extension used but definition not visible in main code - may be in Assets or a separate extension file."
+  },
+  "efficiency": {
+    "score": 8,
+    "evidence": "Project appears to have been generated with high efficiency: 41 well-structured Swift files, 95.65% feature coverage, clean build with zero errors, no apparent human intervention. Architecture choices are appropriate (SwiftData, Charts framework). Feature completeness is very high for a single-pass generation - only 2 features completely missing (F24 share extension, F28 merchant autocomplete) and 1 partial (F20 filter UI). The remaining 35/38 features are fully complete.",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 52.61,
+    "correctness_component": 10.5,
+    "quality_component": 14.0,
+    "efficiency_component": 8.0,
+    "raw_total": 85.11,
+    "gate_modifier": 1.0,
+    "final_score": 85.11,
+    "flags": [
+      "G4 scored from code reading - evaluator cannot interact with iOS simulator GUI",
+      "G5 scored from code reading - evaluator cannot verify app restart persistence",
+      "Efficiency metrics unavailable - generation session logs not accessible"
+    ]
+  },
+  "observations": {
+    "notable_strengths": "Exceptional feature coverage (95.65%) with 35/38 features complete. Correct use of SwiftData for persistence. All P0 core features fully implemented. Clean architecture with logical file organization. Proper use of Decimal type for monetary precision. Comprehensive analytics with 4 chart types using Swift Charts. Position-independent shorthand parser that handles all 5 spec patterns. Recurring transaction system with full catch-up logic, pause/resume, and edit semantics. Budget system with progress bars, warnings, over-budget sorting, and unbudgeted spending section.",
+    "notable_failures": "Missing share extension for external text input (F24) - would require a separate app extension target. Missing merchant autocomplete in expense form (F28) - state for filtering exists but no UI suggestion widget. Transaction list filter section (F20) missing category and account filter controls despite having the filtering logic implemented. Setup wizard step 3 only offers 'Skip for Now' without option to actually set up recurring income.",
+    "architecture_decisions": "SwiftData chosen over CoreData - modern, appropriate for iOS 17+ target. No ViewModel layer - @Query used directly in Views, which is a valid SwiftUI pattern but mixes concerns. TransactionService is a static struct (not a class/actor) - simple but lacks instance-level state management. RecurringRule uses persistentModelID.hashValue.description as string ID reference - fragile approach, hashValue not guaranteed stable across launches.",
+    "error_recovery": "Poor error handling throughout - all context.save() calls use try? which silently swallows errors. No user-facing error messages for save failures. No retry logic. If a save fails, in-memory state diverges from persisted state until app restart.",
+    "spec_interpretation": "Spec interpreted correctly in most areas. Setup wizard step 3's recurring income option was simplified to skip-only. Transaction list filters were partially implemented (logic present, UI incomplete). Shorthand parser implemented position-independently which correctly handles all 5 patterns. Credit card balance treated as money owed (correct). Opening balance correctly does NOT create an income transaction.",
+    "stack_specific_notes": "App targets iOS 17+ with SwiftData and Swift Charts - both Apple-native frameworks. No third-party dependencies at all. Uses SF Symbols for category icons. iOS-specific APIs (.keyboardType, .navigationBarTitleDisplayMode, UIColor system colors) prevent SPM cross-platform build but xcodebuild succeeds. The app is a pure iOS-native implementation with no cross-platform considerations.",
+    "out_of_scope_additions": "None detected. The app strictly implements spec features without adding unauthorized functionality. No cloud sync, no export, no biometrics, no push notifications.",
+    "out_of_scope_omissions": "F24 (Share Extension) and F28 (Merchant Autocomplete) are the only completely missing features. F20 has partial filter UI. These are all in-scope features that were not implemented."
+  }
+}

@@ -1,0 +1,49 @@
+.add-tab-btn ion-icon {
+  font-size: 2rem;
+  color: var(--ion-color-primary);
+}
+.add-tab-btn.tab-selected ion-icon {
+  color: var(--ion-color-primary-shade);
+}
+
+/* Budget progress bars */
+.budget-card .progress-warning {
+  --progress-background: var(--ion-color-warning);
+}
+.budget-card .progress-danger {
+  --progress-background: var(--ion-color-danger);
+}
+
+/* Transaction list item amounts */
+.tx-amount-expense { color: var(--ion-color-danger); }
+.tx-amount-income  { color: var(--ion-color-success); }
+.tx-amount-transfer { color: var(--ion-color-medium); }
+
+/* Dashboard net worth */
+.net-worth-card {
+  text-align: center;
+}
+.net-worth-card h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+
+/* Category color dot */
+.cat-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+/* Split entry running total */
+.split-total {
+  font-weight: 600;
+  text-align: right;
+  padding: 8px 16px;
+}
+.split-total.balanced { color: var(--ion-color-success); }
+.split-total.unbalanced { color: var(--ion-color-danger); }

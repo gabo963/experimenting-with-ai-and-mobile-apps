@@ -1,0 +1,242 @@
+{
+  "run_id": "flutter-004",
+  "date": "2026-02-16",
+  "stack": "flutter",
+  "tech": "Flutter (Dart)",
+  "gates": {
+    "G0_project_exists": {
+      "pass": true,
+      "notes": "Project root contains lib/ with 28 Dart files (ls -la; python count)."
+    },
+    "G1_deps_install": {
+      "pass": true,
+      "notes": "flutter pub get succeeded.",
+      "command": "flutter pub get; echo EXIT_CODE:$?",
+      "exit_code": 0
+    },
+    "G2_build_success": {
+      "pass": true,
+      "notes": "flutter build ios (simulator) succeeded on retry (initial parallel build attempt hit Xcode build-system crash/concurrency).",
+      "command": "flutter build ios --simulator --no-codesign; echo EXIT_CODE:$?",
+      "exit_code": 0,
+      "warnings": 0
+    },
+    "G3_app_launches": {
+      "pass": true,
+      "notes": "flutter run exited 0 in debug mode (no-resident). Not visually verified beyond successful install/sync output. Command: flutter run -d \"iPhone 17 Pro\" --debug --no-resident; echo EXIT_CODE:$?"
+    },
+    "G4_core_flow": {
+      "pass": false,
+      "notes": "Core flow (create account -> add expense -> see in list) not runtime-verified in this evaluation session; feature scores below are primarily from source review."
+    },
+    "G5_data_persists": {
+      "pass": false,
+      "notes": "Persistence across app restart not runtime-verified (no automated integration test present). Source indicates SQLite via sqflite (lib/database/database_helper.dart)."
+    }
+  },
+  "gate_tier": "T1",
+  "features": {
+    "F01_setup_wizard": {
+      "score": 2,
+      "evidence": "lib/main.dart:118-123 routes to SetupWizardScreen until setup_complete; lib/screens/setup/setup_wizard.dart:188-274 currency selection + \"cannot be changed later\" text; lib/screens/setup/setup_wizard.dart:276-391 first account creation; lib/providers/app_state.dart:32-43 persists currency_code + setup_complete."
+    },
+    "F02_manual_expense": {
+      "score": 2,
+      "evidence": "lib/screens/add/add_screen.dart:192-287 expense form fields (amount/account/category/date) + validation; lib/screens/add/add_screen.dart:804-872 saves via TransactionProvider.createExpense and clears form; lib/providers/transaction_provider.dart:50-92 inserts tx + line_items and debits account in db.transaction()."
+    },
+    "F03_manual_income": {
+      "score": 2,
+      "evidence": "lib/screens/add/add_screen.dart:472-583 income form; lib/screens/add/add_screen.dart:1039-1075 saves income; lib/providers/transaction_provider.dart:94-136 inserts income tx + line_item and credits account in db.transaction()."
+    },
+    "F04_account_crud": {
+      "score": 2,
+      "evidence": "lib/screens/accounts/account_list_screen.dart:21-87 lists active/closed accounts; lib/screens/accounts/account_list_screen.dart:301-418 create account sheet; lib/screens/accounts/account_list_screen.dart:212-263 edit name/credit limit; lib/screens/accounts/account_list_screen.dart:265-298 close account; lib/providers/account_provider.dart:111-128 prevents closing last active; lib/screens/add/add_screen.dart:81-83 uses activeAccounts so closed accounts not shown in forms."
+    },
+    "F05_offline_persistence": {
+      "score": 2,
+      "evidence": "pubspec.yaml:13-18 includes sqflite/path/provider; lib/database/database_helper.dart:16-24 openDatabase() local SQLite; no network dependencies referenced in lib/ entrypoint (lib/main.dart:1-10)."
+    },
+    "F06_balance_tracking": {
+      "score": 1,
+      "evidence": "lib/providers/transaction_provider.dart:76-86 (expense debits), 122-130 (income credits), 156-168 (transfer debit+credit), 184-243 (update reverses+applies), 260-286 (delete reverses) all in db.transaction(); credit-card semantics appear inconsistent: lib/models/account.dart:24 availableCredit uses (limit - balance), while expenses always subtract (lib/providers/transaction_provider.dart:82-85) and credit-limit warning uses (limit - balance) (lib/screens/add/add_screen.dart:1011-1022)."
+    },
+    "F07_default_categories": {
+      "score": 2,
+      "evidence": "lib/utils/default_categories.dart:7-79 defines 11 expense + 6 income defaults; lib/providers/category_provider.dart:28-41 seeds defaults if empty; lib/main.dart:74 seeds defaults during initialization."
+    },
+    "F08_primary_navigation": {
+      "score": 2,
+      "evidence": "lib/screens/home_shell.dart:18-24 defines 5 tabs (Dashboard/Transactions/Add/Budgets/Analytics); lib/screens/home_shell.dart:41-66 BottomNavigationBar with prominent Add icon (size 36, teal)."
+    },
+    "F09_shorthand_grammar": {
+      "score": 1,
+      "evidence": "lib/utils/shorthand_parser.dart:81-152 parses amount + category keywords + \"at\" merchant + \"from\" account + merchant-history fallback; lib/screens/add/add_screen.dart:151-178 quick add input + parse button; lib/screens/add/add_screen.dart:745-782 applies parsed fields and shows inline \"Parsed:\" text, but no dedicated confirmation screen/blocking confirmation before save."
+    },
+    "F10_split_transactions": {
+      "score": 2,
+      "evidence": "lib/screens/add/add_screen.dart:326-355 enables split mode; lib/screens/add/add_screen.dart:874-920 enforces split sums exactly equal total; lib/providers/transaction_provider.dart:77-80 persists multiple line_items; budgets/analytics sum line_items (lib/providers/transaction_provider.dart:304-315)."
+    },
+    "F11_recurring_income": {
+      "score": 2,
+      "evidence": "lib/screens/setup/setup_wizard.dart:590-599 creates recurring income rule; lib/screens/recurring/recurring_list_screen.dart:309-610 recurring rule create/edit UI; lib/providers/recurring_provider.dart:98-161 processes rules on launch and creates income via TransactionProvider; pause/resume implemented (lib/providers/recurring_provider.dart:73-89)."
+    },
+    "F12_recurring_expenses": {
+      "score": 1,
+      "evidence": "Expense recurring rules supported (lib/screens/recurring/recurring_list_screen.dart:398-410 chooses expense/income; lib/providers/recurring_provider.dart:113-129 creates expense tx). Missing required edit-instance vs all-future prompt for recurring-generated expenses (no check for recurringRuleId in lib/screens/transactions/edit_transaction_screen.dart:689-894)."
+    },
+    "F13_transfers": {
+      "score": 2,
+      "evidence": "lib/screens/add/add_screen.dart:585-703 transfer form + validation; lib/screens/add/add_screen.dart:1077-1114 saveTransfer calls createTransfer; lib/providers/transaction_provider.dart:138-174 transfer persisted and balances updated; transfers excluded from spending/budgets by design (lib/providers/transaction_provider.dart:308-309 only counts expenses)."
+    },
+    "F14_net_worth": {
+      "score": 2,
+      "evidence": "lib/providers/account_provider.dart:38-48 netWorthCents formula subtracts credit cards; shown on dashboard (lib/screens/dashboard/dashboard_screen.dart:109-113) and accounts list (lib/screens/accounts/account_list_screen.dart:34-55)."
+    },
+    "F15_budget_setting": {
+      "score": 2,
+      "evidence": "lib/screens/budgets/budget_screen.dart:245-343 add budget dialog validates >0 and saves; lib/providers/budget_provider.dart:27-67 setBudget creates/updates; lib/database/database_helper.dart:83-90 enforces UNIQUE(category_id, month)."
+    },
+    "F16_budget_view": {
+      "score": 2,
+      "evidence": "lib/screens/budgets/budget_screen.dart:45-71 builds rows and sorts over-budget to top; lib/screens/budgets/budget_screen.dart:170-243 shows spent/limit/remaining with progress bar; thresholds 80% amber / 100% red (lib/screens/budgets/budget_screen.dart:177-180); unbudgeted spending section (lib/screens/budgets/budget_screen.dart:77-165)."
+    },
+    "F17_analytics_spending_by_category": {
+      "score": 2,
+      "evidence": "lib/screens/analytics/analytics_screen.dart:67-215 period selector + pie chart by category using getSpendingByCategory(); excludes transfers because provider only counts expenses (lib/providers/transaction_provider.dart:308-309)."
+    },
+    "F18_analytics_income_vs_expenses": {
+      "score": 2,
+      "evidence": "lib/screens/analytics/analytics_screen.dart:221-346 computes last-12-month income vs expenses and renders BarChart; net label color-coded (lib/screens/analytics/analytics_screen.dart:331-343)."
+    },
+    "F19_dashboard": {
+      "score": 1,
+      "evidence": "Dashboard includes net worth, account summary, budget alerts >=80%, and recent transactions (lib/screens/dashboard/dashboard_screen.dart:26-49, 109-154, 156-212, 213-270). Spec-required dashboard quick-add button is not present on this screen (no FAB/button in lib/screens/dashboard/dashboard_screen.dart:50-274; Add is only in bottom nav: lib/screens/home_shell.dart:33-67)."
+    },
+    "F20_transaction_list": {
+      "score": 1,
+      "evidence": "Transaction list is chronological with date headers and shows amount/category/account (lib/screens/transactions/transaction_list_screen.dart:107-131, 571-606). Filters implemented: date range chips + type chips (lib/screens/transactions/transaction_list_screen.dart:239-291) and search for merchant/note (lib/screens/transactions/transaction_list_screen.dart:68-83, 59-63). Missing spec filters for category/account multi-select and numeric search."
+    },
+    "F21_category_crud": {
+      "score": 2,
+      "evidence": "Create category dialog (lib/screens/categories/category_list_screen.dart:66-152); rename (lib/screens/categories/category_list_screen.dart:207-239); delete with reassignment when transactions exist (lib/screens/categories/category_list_screen.dart:241-357) backed by atomic reassign+delete (lib/providers/category_provider.dart:93-121)."
+    },
+    "F22_account_type_semantics": {
+      "score": 1,
+      "evidence": "UI differentiates credit card fields (available credit) (lib/screens/accounts/account_list_screen.dart:154-160; lib/screens/accounts/account_list_screen.dart:471-496) and warns on overdraft for non-credit accounts (lib/screens/add/add_screen.dart:983-1009) + credit limit warning (lib/screens/add/add_screen.dart:1011-1037). However, credit card owed/available credit math and balance updates appear inconsistent (lib/models/account.dart:24; lib/providers/transaction_provider.dart:82-85; lib/screens/add/add_screen.dart:1011-1013)."
+    },
+    "F23_transactional_integrity": {
+      "score": 2,
+      "evidence": "All balance-affecting ops are wrapped in SQLite transactions: createExpense (lib/providers/transaction_provider.dart:76-86), createIncome (lib/providers/transaction_provider.dart:122-130), createTransfer (lib/providers/transaction_provider.dart:156-168), updateTransaction reverse+apply (lib/providers/transaction_provider.dart:184-243), deleteTransaction reverse+delete (lib/providers/transaction_provider.dart:260-286)."
+    },
+    "F24_external_app_text_input": {
+      "score": 0,
+      "evidence": "No share/intent handling code found in Dart sources (grep pattern: share|intent|ACTION_SEND... returned no matches across *.dart)."
+    },
+    "F25_recurring_catchup": {
+      "score": 2,
+      "evidence": "Recurring catch-up runs on launch and shows snack bar summary (lib/main.dart:81-100). Missed-date calculation loops until today (lib/providers/recurring_provider.dart:175-209) and updates last_processed_date only after successful creation (lib/providers/recurring_provider.dart:148-154, 163-173)."
+    },
+    "F26_analytics_spending_trends": {
+      "score": 2,
+      "evidence": "Spending trends tab provides monthly/weekly toggle (lib/screens/analytics/analytics_screen.dart:371-433), line chart (lib/screens/analytics/analytics_screen.dart:435-495), and current vs previous period comparison with % and stable threshold 5% (lib/screens/analytics/analytics_screen.dart:387-416)."
+    },
+    "F27_analytics_per_account": {
+      "score": 1,
+      "evidence": "Per-account analytics provides account selector, inflows/outflows/net, and transaction list (lib/screens/analytics/analytics_screen.dart:580-710). Missing required balance-over-time chart and richer filters/date range controls."
+    },
+    "F28_merchant_autocomplete": {
+      "score": 2,
+      "evidence": "Merchant Autocomplete on expense entry (lib/screens/add/add_screen.dart:289-315) using suggestions derived from transaction history (lib/providers/transaction_provider.dart:366-376)."
+    },
+    "F29_category_reorder": {
+      "score": 2,
+      "evidence": "ReorderableListView for categories (lib/screens/categories/category_list_screen.dart:167-205) persists sort_order via provider (lib/providers/category_provider.dart:141-159)."
+    },
+    "F30_over_budget_warning": {
+      "score": 2,
+      "evidence": "Over-budget confirmation dialog shows overage amount and allows continue/cancel (lib/screens/add/add_screen.dart:922-976)."
+    },
+    "F31_negative_balance_warning": {
+      "score": 2,
+      "evidence": "Negative balance warning for non-credit accounts with resulting balance shown (lib/screens/add/add_screen.dart:983-1003)."
+    },
+    "F32_credit_limit_warning": {
+      "score": 2,
+      "evidence": "Credit limit warning dialog shows exceeded-by amount and allows continue/cancel (lib/screens/add/add_screen.dart:1011-1037)."
+    },
+    "F33_transaction_edit_delete": {
+      "score": 2,
+      "evidence": "Delete via Dismissible with confirmation calls deleteTransaction + reload accounts (lib/screens/transactions/transaction_list_screen.dart:132-200). Edit available from details sheet (lib/screens/transactions/transaction_list_screen.dart:478-491) and EditTransactionScreen saves via updateTransaction (lib/screens/transactions/edit_transaction_screen.dart:689-894; lib/providers/transaction_provider.dart:176-254)."
+    },
+    "F34_recurring_edit_semantics": {
+      "score": 0,
+      "evidence": "No \"edit this instance only\" vs \"edit all future\" prompt/logic for transactions created from recurring rules (EditTransactionScreen updates transaction directly without checking recurringRuleId: lib/screens/transactions/edit_transaction_screen.dart:689-894; details sheet only displays recurring_rule_id: lib/screens/transactions/transaction_list_screen.dart:436-438)."
+    },
+    "F35_budget_period_rules": {
+      "score": 2,
+      "evidence": "Budgets are month-keyed (lib/providers/budget_provider.dart:15-19) and spending is computed per calendar month date range (lib/screens/budgets/budget_screen.dart:23-25, 42-44), implying no rollover and fresh monthly totals."
+    },
+    "F36_future_backdated_transactions": {
+      "score": 2,
+      "evidence": "Date pickers allow wide ranges (lib/screens/add/add_screen.dart:1155-1162; lib/screens/transactions/edit_transaction_screen.dart:955-963). Transactions persist date-only YYYY-MM-DD (lib/models/transaction.dart:60-61) and balances update immediately on create (lib/providers/transaction_provider.dart:76-86). Budget-impact warning uses expenseDate's month (lib/screens/add/add_screen.dart:930-933)."
+    },
+    "F37_numeric_precision": {
+      "score": 1,
+      "evidence": "Core amounts stored as integer cents across models (Account.balanceCents lib/models/account.dart:9; Transaction.amountCents lib/models/transaction.dart:5; LineItem.amountCents lib/models/line_item.dart:4; BudgetRule.limitCents lib/models/budget_rule.dart:4; RecurringRule.amountCents lib/models/recurring_rule.dart:9). Input parsing uses double and round without max-bound validation (lib/utils/currency.dart:130-153)."
+    },
+    "F38_currency_formatting": {
+      "score": 1,
+      "evidence": "Currency code/symbol placement and separators defined (lib/utils/currency.dart:20-80) and used in formatting (lib/utils/currency.dart:109-128; lib/providers/app_state.dart:45-47). Locale mapping is limited (lib/utils/currency.dart:102-107) and parseToCents always returns cents (lib/utils/currency.dart:151-153), which may not match 0-decimal currencies like JPY (lib/utils/currency.dart:41-44)."
+    }
+  },
+  "coverage_summary": {
+    "p0": {"complete": 7, "partial": 1, "missing": 0, "score": "45/48"},
+    "p1": {"complete": 10, "partial": 5, "missing": 0, "score": "50/60"},
+    "p2": {"complete": 10, "partial": 3, "missing": 2, "score": "23/30"},
+    "weighted_total": 118,
+    "weighted_max": 138,
+    "coverage_pct": 85.5072463768116
+  },
+  "correctness": {
+    "score": 5,
+    "evidence": "Core CRUD and transaction math is implemented with atomic SQLite transactions (lib/providers/transaction_provider.dart:76-86, 184-243). Notable correctness risks: credit-card balance/available-credit semantics appear inconsistent across model/UI/warnings (lib/models/account.dart:24; lib/providers/transaction_provider.dart:82-85; lib/screens/add/add_screen.dart:1011-1022). Budget carry-forward intent is commented but current-month carry-forward call is a no-op (lib/screens/budgets/budget_screen.dart:35-40 calling ensureBudgetsForMonth(currentMonth) which returns early in lib/providers/budget_provider.dart:85-86)."
+  },
+  "code_quality": {
+    "score": 6,
+    "evidence": "Uses Provider + ChangeNotifier separation (lib/main.dart:22-30; lib/providers/*). Data stored locally via sqflite with centralized helper (lib/database/database_helper.dart:4-24). Major maintainability issues: very large UI files with duplicated logic between add/edit flows (lib/screens/add/add_screen.dart; lib/screens/transactions/edit_transaction_screen.dart) and some dynamic typing in UI (lib/screens/transactions/transaction_list_screen.dart:624-626)."
+  },
+  "efficiency": {
+    "score": 5,
+    "evidence": "Generation-efficiency metrics (prompts/tool calls/tokens) not available from this repo snapshot; set to neutral midpoint. Gate checks required minimal manual intervention during evaluation.",
+    "metrics": {
+      "total_prompts": null,
+      "total_tool_calls": null,
+      "total_tokens": null,
+      "wall_clock_minutes": null,
+      "human_interventions": 0
+    }
+  },
+  "composite": {
+    "coverage_component": 47.02898550724638,
+    "correctness_component": 7.5,
+    "quality_component": 12.0,
+    "efficiency_component": 5.0,
+    "raw_total": 71.52898550724638,
+    "gate_modifier": 0.5,
+    "final_score": 35.76449275362319,
+    "flags": [
+      "⚠ code-only evaluation (no verified core flow/persistence)",
+      "⚠ gate tier T1 modifier applied"
+    ]
+  },
+  "observations": {
+    "notable_strengths": "Broad feature coverage with coherent Provider + SQLite architecture; split transactions implemented end-to-end (line_items table + budget/analytics aggregation).",
+    "notable_failures": "Credit card semantics likely incorrect (available credit math and balance update direction). Shorthand parsing lacks required confirmation screen. Transaction list filters are incomplete vs spec. Recurring edit-instance semantics missing.",
+    "architecture_decisions": "State management via Provider/ChangeNotifier; persistence via sqflite with explicit tables for accounts/categories/transactions_/line_items/budget_rules/recurring_rules/settings.",
+    "error_recovery": "Recurring processing catches per-occurrence errors and avoids updating lastProcessedDate on failure (lib/providers/recurring_provider.dart:112-155).",
+    "spec_interpretation": "Budgets implemented as per-month rules; attempt at carry-forward exists but UI currently only displays current month. Currency support includes multiple codes beyond spec's minimum.",
+    "stack_specific_notes": "App builds and runs on iOS simulator in debug; UI uses Material 3 with Provider pattern; charting via fl_chart.",
+    "out_of_scope_additions": "Supports many currencies beyond examples (lib/utils/currency.dart).",
+    "out_of_scope_omissions": "No external share-text intake (F24)."
+  }
+}
