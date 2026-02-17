@@ -1,0 +1,81 @@
+# === Dependencies ===
+node_modules/
+.pnp/
+.pnp.js
+
+# === Build outputs ===
+dist/
+build/
+out/
+expo-dist/
+*.hbc
+
+# === Flutter / Dart ===
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+pubspec.lock
+**/ios/Pods/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/.symlinks/
+**/android/**/build/
+**/android/.gradle/
+
+# === iOS / Xcode ===
+*.xcworkspace
+!*.xcworkspace/contents.xcworkspacedata
+xcuserdata/
+DerivedData/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# === Android / Gradle ===
+*.apk
+*.aab
+*.iml
+.gradle/
+local.properties
+gradle-wrapper.jar
+
+# === Clojure / Shadow-CLJS ===
+.shadow-cljs/
+.cpcache/
+.nrepl-port
+.nrepl-history
+target/
+.clj-kondo/.cache/
+.lsp/
+
+# === IDE / Editor ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# === AI / Tooling artifacts ===
+.opencode/
+.sisyphus/
+.prompts/
+.ignore
+*.timestamp-*
+
+# === Environment / Secrets ===
+.env
+.env.*
+!.env.example
+
+# === Logs ===
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# === Test / Coverage ===
+coverage/
+.nyc_output/
